@@ -926,7 +926,7 @@ const puanEkle=async(id,p)=>{
  const D=window.DEPO;if(D||!window.claude)YOK='Biraz sonra tekrar dene.';
  if(!D&&!window.claude?.use){kapali();return}
  const gec=setTimeout(kapali,10000);
- const [d,u]=await (D?[D.db,D.user]:Promise.all([claude.use('db'),claude.use('user')])).catch(()=>[]);
+ const [d,u]=await Promise.all(D?[D.db,D.user]:[claude.use('db'),claude.use('user')]).catch(()=>[]);
  if(!d){clearTimeout(gec);kapali();return}
  db=d;ben=await u?.id()??null;sahip=await u?.isOwner()??false;yonetici=sahip||(await u?.canEdit()??false);yazar=await u?.can('data.write')??null;
  const izle=(ad,f)=>db.collection(ad).limit(1000).onSnapshot(s=>{clearTimeout(gec);f(s.docs)},()=>{clearTimeout(gec);kapali()});
