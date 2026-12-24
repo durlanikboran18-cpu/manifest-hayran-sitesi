@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//manifest hayran sitesi//TR
+BEGIN:VEVENT
+UID:2027-05-25@manifest-hayran-sitesi
+DTSTAMP:20261224T000000Z
+DTSTART:20270525T180000Z
+DURATION:PT2H
+SUMMARY:manifest\, Amsterdam
+LOCATION:Ziggo Dome\, Amsterdam
+DESCRIPTION:Kapı 18.30\, konser 20.00 (konser şehrinin saati)
+URL:https://www.eventim.nl/en/event/manifest-ziggo-dome-22474761/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:manifest konseri yarın
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

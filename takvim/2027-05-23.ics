@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//manifest hayran sitesi//TR
+BEGIN:VEVENT
+UID:2027-05-23@manifest-hayran-sitesi
+DTSTAMP:20261224T000000Z
+DTSTART:20270523T180000Z
+DURATION:PT2H
+SUMMARY:manifest\, Berlin
+LOCATION:Uber Arena\, Berlin
+DESCRIPTION:Kapı 18.00\, konser 20.00 (konser şehrinin saati)
+URL:https://www.axs.com/events/1734531
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:manifest konseri yarın
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>manifest hayran sitesi</title>
-<meta name="description" content="Kız grubu manifest için hayran sitesi: üyeler, şarkılar, konserler, biletler, quiz ve oyunlar. Türkçe, English, Deutsch, Français. Resmî site değildir.">
+<meta name="description" content="Kız grubu manifest için hayran sitesi: biyografiler, şarkılar, 2027 Avrupa turnesi, turne rehberi, quizler ve hayran duvarı. Resmî site değildir.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="manifest hayranları">
+<meta property="og:title" content="manifest hayran sitesi">
+<meta property="og:description" content="Altı üye, 2027 turnesi, quizler, haftanın düellosu ve hayran duvarı.">
+<meta property="og:url" content="https://durlanikboran18-cpu.github.io/manifest-hayran-sitesi/">
+<meta property="og:image" content="https://durlanikboran18-cpu.github.io/manifest-hayran-sitesi/onizleme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yarış pistinde altı renkli kart ve üzerinde manifest yazan başlangıç takı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc9dd">
+<meta name="apple-mobile-web-app-title" content="manifest">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="simge/192.png" type="image/png">
+<link rel="apple-touch-icon" href="simge/180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Unbounded:wght@600;800&display=swap">
 <style>
 /* Toz pembe tek palet: açık ve koyu temada aynı kalır */
@@ -275,12 +290,62 @@ h1,h2,h3,.kat b{overflow-wrap:break-word}.facts dd{overflow-wrap:break-word;hyph
 #kart .sonuc{margin:0;justify-content:center}
 #kart .dugme{background:#fff;color:var(--hot)}#kart .dugme:hover{background:var(--butter)}
 #kart p{text-align:center;min-height:0}
-@media(max-width:1000px){.rozetler{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.tour{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.qs{display:none}.kiz,.ikili{grid-template-columns:minmax(0,1fr)}.kiz .pic{max-width:230px;margin-inline:auto}.hafiza{grid-template-columns:repeat(4,minmax(0,1fr))}.album2{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kats{grid-template-columns:minmax(0,1fr)}:is(#quiz,#gunun,#sureli) .kat{min-height:0}.kat i{margin-top:14px}
+.kats.dort{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dort .kat{min-height:270px;padding:26px}.dort .kat b{font-size:23px}
+.ticket .islem{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.islem button,.islem a{display:inline-flex;align-items:center;width:auto;height:auto;min-height:44px;padding:8px 18px;border-radius:22px;background:var(--soft);color:var(--wine);font:700 15px/1.25 Figtree,sans-serif;text-decoration:none}
+.islem button:hover,.islem a:hover{background:var(--butter)}
+.islem [aria-pressed=true]{background:var(--wine);color:#fff}
+.gelen{margin-top:10px!important;font-weight:700;color:var(--hot);min-height:1.55em}
+.rehber{display:grid;gap:18px}
+.rehber article{background:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.rehber .bas{background:var(--c);color:var(--t);padding:clamp(22px,3vw,34px)}
+.rehber h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px;outline:0}
+.rehber dl{margin:0;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.rehber dt{font-weight:800}.rehber dd{margin:4px 0 0}
+.rehber .son{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px}.rehber .son a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--hot)}
+.liste{list-style:none;margin:0;padding:0;counter-reset:s}
+.liste li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:13px 0;border-top:2px solid var(--pink)}
+.liste li:first-child{border-top:0}
+.liste li:before{content:counter(s);font:800 20px Unbounded,sans-serif;color:var(--hot)}
+.liste b{font:600 19px/1.25 Unbounded,sans-serif}
+.tek{grid-template-columns:minmax(0,1fr);margin:0}.tek [aria-pressed=true]{background:var(--butter)}
+#toast{width:max-content}
+.kapisma{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,2vw,24px);align-items:center;margin-top:30px}
+.kapisma button{width:100%;height:auto;min-height:clamp(210px,26vw,330px);border-radius:32px;padding:clamp(18px,3vw,40px);background:var(--c);color:var(--t);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:20px;text-align:start;font:700 17px/1.4 Figtree,sans-serif;border:6px solid transparent}
+.kapisma button:hover:not(:disabled){border-color:#fff;background:var(--c)}
+.kapisma button:disabled{cursor:default}
+.kapisma [aria-pressed=true]{border-color:var(--wine)}
+.kapisma strong{font:800 clamp(24px,4.6vw,60px)/1.08 Unbounded,sans-serif;overflow-wrap:anywhere}
+.kapisma>span{font:800 clamp(20px,3vw,40px) Unbounded,sans-serif}
+.kapisma .oran{font:800 clamp(28px,4vw,52px)/1 Unbounded,sans-serif}
+.tur{margin-top:34px}.tur h3{margin-bottom:12px}
+.tur ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.tur li{background:#fff;color:var(--wine);border-radius:18px;padding:14px 18px}
+.tur li.simdi{background:var(--butter)}
+.tur small{display:block;font-size:14px;font-weight:700;color:var(--hot)}.tur s{opacity:.62}
+.bekler{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:12px;background:var(--butter);font-weight:700;font-size:15px}
+footer .ekle{margin-top:22px}footer .ekle summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;text-decoration:underline;text-underline-offset:4px}footer .ekle summary::-webkit-details-marker{display:none}
+.duz{display:inline-flex;align-items:center;width:auto;height:auto;min-height:48px;padding:8px 24px;border-radius:24px;background:var(--hot);color:#fff;font:800 17px Figtree,sans-serif;margin-top:14px}.duz:hover{background:var(--wine);color:#fff}
+footer .duz:hover{background:#fff;color:var(--wine)}
+#acilis[open]{position:fixed;inset:0;display:block;overflow:hidden;background:var(--pink)}
+#acilis::backdrop{background:none}
+#acilis canvas{position:absolute;inset:0;width:100%;height:100%}
+#acilis button{width:auto;height:auto;font:800 17px/1.2 Figtree,sans-serif}
+.ac-alt{position:absolute;inset:auto 0 max(6dvh,24px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px}
+.ac-alt div,.ac-ust{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#acilis .ac-bas{font:800 clamp(20px,2.4vw,28px)/1.15 Unbounded,sans-serif;min-height:74px;padding:14px 38px;border-radius:37px;background:var(--butter);color:var(--wine)}
+#acilis .ac-bas:hover{background:#fff}
+#acilis .ac-yan{min-height:48px;padding:10px 22px;border-radius:24px;background:#fff;color:var(--wine)}
+#acilis .ac-yan:hover{background:var(--butter)}
+#acilis :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ac-ust{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px}
+@media(max-width:1000px){.kats.dort{grid-template-columns:repeat(2,minmax(0,1fr))}.rozetler{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.tour{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.rehber article{grid-template-columns:minmax(0,1fr)}.qs{display:none}.kiz,.ikili{grid-template-columns:minmax(0,1fr)}.kiz .pic{max-width:230px;margin-inline:auto}.hafiza{grid-template-columns:repeat(4,minmax(0,1fr))}.album2{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kats{grid-template-columns:minmax(0,1fr)}:is(#quiz,#gunun,#sureli) .kat{min-height:0}.kat i{margin-top:14px}
 .bhead .in{grid-template-columns:minmax(0,1fr)}
 .ticket{grid-template-columns:116px minmax(0,1fr);-webkit-mask:none;mask:none;overflow:hidden}.ticket time{grid-row:span 2;padding:18px 16px}.ticket time b{font-size:42px}.ticket .yer{padding:20px 18px 6px}.ticket .al{margin:8px 18px 20px}
 .shead .in{grid-template-columns:minmax(0,1fr)}.songs{grid-template-columns:repeat(2,minmax(0,1fr))}.song:first-child{grid-column:span 2}.album li{grid-template-columns:32px minmax(0,1fr) 48px}.album .go{grid-column:2/-1}.other li{grid-template-columns:minmax(0,1fr)}.bio{grid-template-columns:minmax(0,1fr)}.bio .pic{width:min(300px,78%);margin-inline:auto}.hero .in,footer .in{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.box{grid-column:span 3}.w4,.w6{grid-column:span 6}}
-@media(max-width:560px){.hafiza{grid-template-columns:repeat(3,minmax(0,1fr))}.hafiza button{aspect-ratio:1}.oylar,.haber,.sonuclar,.rozetler{grid-template-columns:minmax(0,1fr)}.gecmis li{grid-template-columns:minmax(0,1fr)}.dogum{grid-template-columns:minmax(0,1fr)}.dogum img{max-width:150px}.haber li:first-child{grid-column:auto}.mesajlar{columns:1}.tablo th,.tablo td{padding:11px 6px;font-size:14px}.sec{grid-template-columns:minmax(0,1fr)}nav a{font-size:15px}.tour b{font-size:16px}.songs{grid-template-columns:minmax(0,1fr)}.song:first-child{grid-column:auto}.logo{display:none}.box{grid-column:span 6}.box .big{font-size:44px}.steps,.cards,.tour{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kats.dort,.rehber dl{grid-template-columns:minmax(0,1fr)}.dort .kat{min-height:0}.kapisma{grid-template-columns:minmax(0,1fr)}.kapisma>span{text-align:center}.kapisma button{min-height:150px}.hafiza{grid-template-columns:repeat(3,minmax(0,1fr))}.hafiza button{aspect-ratio:1}.oylar,.haber,.sonuclar,.rozetler{grid-template-columns:minmax(0,1fr)}.gecmis li{grid-template-columns:minmax(0,1fr)}.dogum{grid-template-columns:minmax(0,1fr)}.dogum img{max-width:150px}.haber li:first-child{grid-column:auto}.mesajlar{columns:1}.tablo th,.tablo td{padding:11px 6px;font-size:14px}.sec{grid-template-columns:minmax(0,1fr)}nav a{font-size:15px}.tour b{font-size:16px}.songs{grid-template-columns:minmax(0,1fr)}.song:first-child{grid-column:auto}.logo{display:none}.box{grid-column:span 6}.box .big{font-size:44px}.steps,.cards,.tour{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .pic,.kat,.oylar i{transition:none}}
 </style>
 </head>
@@ -297,7 +362,7 @@ h1,h2,h3,.kat b{overflow-wrap:break-word}.facts dd{overflow-wrap:break-word;hyph
 <main id="ana">
 <section class="hero">
 <div class="in"><h1>manifest</h1>
-<p>Big5 Türkiye yarışmasından çıkan altı kişilik kız grubu. İlk şarkılarını Şubat 2025’te yayımladılar, Ekim 2026’da Wembley’de sahneye çıktılar. Burası hayranların hazırladığı bir site, resmî site değil.</p></div>
+<p>Big5 Türkiye yarışmasından çıkan altı kişilik kız grubu. İlk şarkılarını Şubat 2025’te yayımladılar, Ekim 2026’da Wembley’de sahneye çıktılar. Burası hayranların hazırladığı bir site, resmî site değil.<br><button class="duz" id="tekrar" type="button">Yarış sahnesini izle</button></p></div>
 <svg class="stage" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Altı mikrofonun durduğu ışıklı bir konser sahnesi ve önünde seyirciler">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffc9dd"/><stop offset="1" stop-color="#f0589c"/></linearGradient>
@@ -340,13 +405,15 @@ h1,h2,h3,.kat b{overflow-wrap:break-word}.facts dd{overflow-wrap:break-word;hyph
 <a class="pill" href="#quiz" style="background:var(--hot);color:#fff;margin-top:36px">Kızları ne kadar tanıyorsun? Quizi çöz</a>
 </div></section>
 
-<section class="band mid" id="oyunlar"><div class="in"><h2>Oyunlar</h2><div class="kats" style="margin-top:32px">
-<a class="kat" href="#quiz" style="--c:#fff0a3;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="4" width="48" height="64" rx="12" fill="#43061f"/><path d="M27 28a9 9 0 1 1 13 8c-3 2-4 3-4 7" fill="none" stroke="#fff0a3" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="54" r="4" fill="#fff0a3"/></svg><b>Quiz</b><span>Üç kategoride 90 soru.</span><i>Çöz</i></a>
+<section class="band mid" id="oyunlar"><div class="in"><h2>Oyunlar</h2><div class="kats dort" style="margin-top:32px">
+<a class="kat" href="#quiz" style="--c:#fff0a3;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="4" width="48" height="64" rx="12" fill="#43061f"/><path d="M27 28a9 9 0 1 1 13 8c-3 2-4 3-4 7" fill="none" stroke="#fff0a3" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="54" r="4" fill="#fff0a3"/></svg><b>Quiz</b><span>Üç kategoride 150 soru.</span><i>Çöz</i></a>
 <a class="kat" href="#test" style="--c:#fff;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 64C10 46 6 34 6 24a15 15 0 0 1 30-4 15 15 0 0 1 30 4c0 10-4 22-30 40z" fill="#d6006c"/><path d="M16 24a7 7 0 0 1 7-7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><b>Hangi manifest kızısın?</b><span>Altı soruda sana en yakın üye.</span><i>Teste başla</i></a>
 <a class="kat" href="#kartlar" style="--c:#43061f;--t:#fff"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="14" width="34" height="48" rx="8" fill="#ff8dbb" transform="rotate(-8 25 38)"/><rect x="30" y="10" width="34" height="48" rx="8" fill="#fff0a3" transform="rotate(8 47 34)"/></svg><b>Kart eşleştirme</b><span>Altı çifti en az hamlede bul.</span><i>Oyna</i></a>
 <a class="kat" href="#gunun" style="--c:#ff8dbb;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="12" width="60" height="54" rx="12" fill="#fff"/><path d="M6 24a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v6H6z" fill="#43061f"/><path d="M22 6v12M50 6v12" stroke="#43061f" stroke-width="6" stroke-linecap="round"/><path d="m24 47 9 9 16-18" fill="none" stroke="#d6006c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Günün sorusu</b><span>Her gün herkese aynı tek soru.</span><i>Bugünkünü çöz</i></a>
 <a class="kat" href="#sureli" style="--c:#fff;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M30 4h12M36 4v10" stroke="#43061f" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="41" r="27" fill="#d6006c"/><path d="M36 41V24M36 41l11 7" stroke="#fff0a3" stroke-width="6" stroke-linecap="round"/></svg><b>60 saniye</b><span>Süre bitmeden kaç soru bilirsin?</span><i>Süreyi başlat</i></a>
-<a class="kat" href="#rozetler" style="--c:#fff0a3;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M22 38 14 68l12-5 8 8 4-30zM50 38l8 30-12-5-8 8-4-30z" fill="#43061f"/><circle cx="36" cy="28" r="24" fill="#d6006c"/><path d="m25 28 8 8 14-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Rozetler</b><span>On iki rozetten kaçı sende?</span><i>Rozetlerine bak</i></a>
+<a class="kat" href="#rozetler" style="--c:#fff0a3;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M22 38 14 68l12-5 8 8 4-30zM50 38l8 30-12-5-8 8-4-30z" fill="#43061f"/><circle cx="36" cy="28" r="24" fill="#d6006c"/><path d="m25 28 8 8 14-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Rozetler</b><span>On beş rozetten kaçı sende?</span><i>Rozetlerine bak</i></a>
+<a class="kat" href="#duello" style="--c:#fff;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="24" cy="36" r="22" fill="#d6006c"/><circle cx="48" cy="36" r="22" fill="#43061f"/><path d="M36 17.600a22 22 0 0 1 0 36.800 22 22 0 0 1 0-36.800z" fill="#fff0a3"/></svg><b>Haftanın düellosu</b><span>İki şarkı kapışır, kazanan tur atlar.</span><i>Oyunu ver</i></a>
+<a class="kat" href="#setlist" style="--c:#ff8dbb;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="4" width="52" height="64" rx="12" fill="#fff"/><path d="M22 20h28M22 33h28M22 46h12" stroke="#43061f" stroke-width="6" stroke-linecap="round"/><circle cx="47" cy="49" r="7" fill="#d6006c"/><path d="M54 49V30" stroke="#d6006c" stroke-width="5" stroke-linecap="round"/></svg><b>Setlist tahmini</b><span>2027 turnesinde hangi şarkılar çalınır?</span><i>10 şarkı seç</i></a>
 </div></div></section>
 </main>
 
@@ -366,7 +433,7 @@ h1,h2,h3,.kat b{overflow-wrap:break-word}.facts dd{overflow-wrap:break-word;hyph
 <g id="kapmic"></g></svg>
 </div></section>
 <section class="band"><div class="in"><h2>Tekliler</h2><div class="songs" id="tekli"></div></div></section>
-<section class="band album"><div class="in"><h2>Manifestival</h2><p style="margin-top:12px">İlk albüm, 13 Haziran 2025. 11 parça, 26 dakika.</p><ol id="album"></ol></div></section>
+<section class="band album"><div class="in"><h2>Manifestival</h2><p style="margin-top:12px">İlk albüm, 13 Haziran 2025. 11 parça, 28 dakika.</p><ol id="album"></ol></div></section>
 <section class="band other"><div class="in"><h2>Remiksler ve özel sürümler</h2><ul id="remiks"></ul></div></section>
 </main>
 
@@ -376,10 +443,28 @@ h1,h2,h3,.kat b{overflow-wrap:break-word}.facts dd{overflow-wrap:break-word;hyph
 <div class="kalan" id="kalan"></div>
 </div></section>
 <section class="band"><div class="in"><ul class="tickets" id="bilet"></ul>
+<p class="durum" id="gdurum" role="status" style="margin-top:20px"></p>
+<a class="pill" href="#rehber" style="background:var(--hot);color:#fff">Turne rehberini aç</a>
 <p class="not">“Bilet al” seni konser salonunun ya da yetkili satıcının sayfasına götürür. Ödeme orada yapılır, bu site bilet satmaz. Fiyat ve yer durumu değişebilir, saatler konserin yapıldığı şehrin saatidir.</p>
 <p class="not">Türkiye’de satışta olan yeni bir konser 24 Aralık 2026’da bulunamadı. Duyurulursa buraya eklenecek.</p>
 </div></section>
 <section class="band mid"><div class="in"><h2>Geçmiş konserler</h2><p style="margin-top:12px">Tarihini ve yerini doğrulayabildiğimiz konserler. Eksik gördüğünü öneri sayfasından yazabilirsin.</p><div class="gecmis" id="gecmis"></div></div></section>
+</main>
+
+<main id="rehber" hidden>
+<section class="bhead"><div class="in"><div><a class="back" href="#biletler">Biletlere dön</a><h1 tabindex="-1">Turne rehberi</h1><p>Altı salona nasıl gidilir, kapı kaçta açılır, içeri hangi çanta girer.</p></div></div></section>
+<section class="band"><div class="in"><div class="rehber" id="rehberlist"></div>
+<p class="not">Herkese açık bilgiler 24 Aralık 2026’da kontrol edildi. Organizatör konser gününe özel kural koyabilir, yola çıkmadan önce salonun sayfasına bak.</p></div></section>
+</main>
+
+<main id="duello" hidden>
+<section class="bhead"><div class="in"><div><a class="back" href="#ana">Anasayfaya dön</a><h1 tabindex="-1">Haftanın düellosu</h1><p>16 şarkı, her hafta bir eşleşme. Çok oy alan tur atlar, sona kalan hayranların şampiyonu olur.</p></div></div></section>
+<section class="band"><div class="in" id="duelloalan"></div></section>
+</main>
+
+<main id="setlist" hidden>
+<section class="bhead"><div class="in"><div><a class="back" href="#ana">Anasayfaya dön</a><h1 tabindex="-1">Setlist tahmini</h1><p>2027 turnesinde kesin çalınır dediğin en fazla 10 şarkıyı seç. En çok seçilenler hayranların setlistini oluşturur.</p></div></div></section>
+<section class="band"><div class="in"><p class="durum" id="sdurum" role="status">Tahminler yükleniyor.</p><div class="ikili"><div><h2 style="font-size:28px;margin-bottom:18px">Senin tahminin</h2><ul class="oylar tek" id="ssec"></ul></div><div><h2 style="font-size:28px;margin-bottom:18px">Hayranların setlisti</h2><ol class="liste" id="slist"></ol></div></div></div></section>
 </main>
 
 <main id="quiz" hidden>
@@ -422,7 +507,7 @@ h1,h2,h3,.kat b{overflow-wrap:break-word}.facts dd{overflow-wrap:break-word;hyph
 <section class="bhead"><div class="in"><div><a class="back" href="#ana">Anasayfaya dön</a><h1 tabindex="-1">Hayranlar</h1><p>Favori şarkına oy ver, duvara mesaj bırak, quiz tablosunda yerini gör.</p></div></div></section>
 <section class="band"><div class="in"><h2>Favori şarkın hangisi?</h2><p class="durum" id="oydurum" role="status">Oylar yükleniyor.</p><ul class="oylar" id="oylar"></ul></div></section>
 <section class="band mid"><div class="in"><h2>Hayran duvarı</h2><div class="ikili">
-<form class="form" id="duvarform"><label for="d-ad">Takma adın<input id="d-ad" maxlength="24" autocomplete="off" required></label><label for="d-mesaj">Mesajın<textarea id="d-mesaj" maxlength="200" required></textarea></label><button class="dugme" id="d-gonder">Duvara yaz</button><p class="durum" id="d-durum" role="status">Mesajını siteyi açan herkes görür. Gerçek adını veya iletişim bilgini yazma.</p></form>
+<form class="form" id="duvarform"><label for="d-ad">Takma adın<input id="d-ad" maxlength="24" autocomplete="off" required></label><label for="d-mesaj">Mesajın<textarea id="d-mesaj" maxlength="200" required></textarea></label><button class="dugme" id="d-gonder">Duvara yaz</button><p class="durum" id="d-durum" role="status">Mesajın onaylanınca duvarda görünür. Gerçek adını veya iletişim bilgini yazma.</p></form>
 <div><ul class="mesajlar" id="mesajlar"></ul><p id="mesajyok">Duvar yükleniyor.</p></div></div></div></section>
 <section class="band"><div class="in"><h2>Quiz puan tablosu</h2><p style="margin-top:12px">Her kategoride en iyi puanın sayılır, toplam en fazla 30. Quizi bitirince sonucunu buraya ekleyebilirsin.</p><div id="tablo"></div><a class="pill" href="#quiz" style="background:var(--hot);color:#fff">Quizi çöz</a></div></section>
 </main>
@@ -446,12 +531,14 @@ h1,h2,h3,.kat b{overflow-wrap:break-word}.facts dd{overflow-wrap:break-word;hyph
 </main>
 
 <footer><div class="in">
-<div><b>Hayran sitesi</b><p>Bu site manifest, Hypers New Media veya grup üyeleri tarafından hazırlanmadı ve onlarla resmî bir bağı yok.</p><a href="#oneri">Öneri gönder</a></div>
+<div><b>Hayran sitesi</b><p>Bu site manifest, Hypers New Media veya grup üyeleri tarafından hazırlanmadı ve onlarla resmî bir bağı yok.</p><a href="#oneri">Öneri gönder</a>
+<details class="ekle"><summary>Siteyi telefonuna ekle</summary><button class="duz" id="kur" type="button" hidden>Uygulama gibi ekle</button><p>iPhone: Safari’de Paylaş düğmesine, sonra “Ana Ekrana Ekle”ye dokun.</p><p style="margin-top:8px">Android: Chrome’da sağ üstteki üç noktaya, sonra “Ana ekrana ekle”ye dokun.</p></details></div>
 <div><b>Bilgilerin kaynağı</b><p>Son kontrol: 24 Aralık 2026</p><p id="src"></p></div>
 </div></footer>
 <dialog id="kart" aria-label="Paylaşım kartı"><img id="k-img" alt="Paylaşım kartı"><div class="sonuc"><button class="dugme" id="k-indir">Görseli indir</button><button class="dugme" id="k-kapat">Kapat</button></div><p id="k-durum" role="status"></p></dialog>
 <div id="toast" role="status"></div>
 
+<script src="acilis.js"></script>
 <script src="depo.js"></script>
 <script src="dil.js"></script>
 <script>
@@ -481,8 +568,8 @@ const canli=new Map();
 const yz=(el,...p)=>{canli.set(el,p);el.textContent=p.map(x=>Array.isArray(x)?t(...x):t(x)).join(' ')};
 // HTML'deki sabit metinler
 const sabit=[];
-{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>n.parentElement.closest('script,style,svg,#dil')||!n.nodeValue.trim()?2:1);while(w.nextNode()){const n=w.currentNode,v=n.nodeValue.trim();sabit.push(()=>{n.nodeValue=t(v)})}
-for(const a of['aria-label','placeholder','alt'])document.querySelectorAll(`[${a}]:not([${a}=""],#dil *)`).forEach(e=>{const v=e.getAttribute(a);sabit.push(()=>e.setAttribute(a,t(v)))})}
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>n.parentElement.closest('script,style,svg,#dil,#acilis')||!n.nodeValue.trim()?2:1);while(w.nextNode()){const n=w.currentNode,v=n.nodeValue.trim();sabit.push(()=>{n.nodeValue=t(v)})}
+for(const a of['aria-label','placeholder','alt'])document.querySelectorAll(`[${a}]:not([${a}=""],#dil *,#acilis,#acilis *)`).forEach(e=>{const v=e.getAttribute(a);sabit.push(()=>e.setAttribute(a,t(v)))})}
 
 // Her üyenin sayfası adresin sonundaki id ile açılır: #sueda, #hilal ...
 const kizlar=[
@@ -547,6 +634,14 @@ const gecmis=[
  ['2025-07-19','','İstanbul','Türkiye','Harbiye Cemil Topuzlu Açıkhava Tiyatrosu','Burs fonu bu konserde duyuruldu.'],
  ['2025-06-28','2025-06-29','İstanbul','Türkiye','Life Park','İlk Manifestival. Yaklaşık 25.000 bilet.'],
  ['2025-02-16','','İstanbul','Türkiye','Jolly Joker Arena','İlk konser.']];
+// Turne rehberi, konser tarihine göre: adres, ulaşım, çanta, bilinmesi iyi olanlar, salonun sayfaları
+const rehber={
+ '2027-05-16':{adres:'Hellgrundweg 50, 22525 Hamburg',yol:'S3 veya S5 ile Stellingen durağına git, oradan arenaya servis otobüsü kalkıyor. Konser biletin o gün toplu taşımada da geçerli.',canta:'En uzun kenarı 29,7 cm’yi (A4) geçen çanta ve sırt çantası giremez. Büyükler için E2 girişinin önünde 4 €’luk emanet var, yeri sınırlı.',ek:'Bavul, kask ve bebek arabası hiç alınmıyor.',site:[['Ulaşım','https://www.barclays-arena.de/besuch-planen/anreise'],['Giriş kuralları','https://www.barclays-arena.de/besuch-planen/einlass-sicherheit']]},
+ '2027-05-17':{adres:'Willy-Brandt-Platz 1, 50679 Köln',yol:'Köln Messe/Deutz garında in. S-Bahn, bölge trenleri ve hızlı trenler burada duruyor. Tramvayda Bahnhof Deutz/LANXESS arena durağını kullan.',canta:'A4’ten (21 x 29,7 cm) büyük çanta, sırt çantası ve bez torba giremez. Çoğu etkinlikte Kuzey girişinin karşısında ücretli emanet oluyor.',ek:'Arenanın büyük bölümünde nakit geçmiyor, kart getir. Vestiyer 3 €.',site:[['Giriş kuralları','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Sık sorulanlar','https://www.lanxess-arena.de/besucherinfos/faq']]},
+ '2027-05-20':{adres:'Friedrich-Ebert-Anlage, 60308 Frankfurt, Messeturm’un yanı',yol:'Merkez garından U4 ile tek durak: Festhalle/Messe. 16 ve 17 numaralı tramvaylar da gidiyor, yürüyerek yaklaşık 10 dakika.',canta:'Sırt çantası ve A4’ten büyük çanta giremez. Salonda kilitli dolap yok.',ek:'Vestiyer 3 €. Kapı ve konser saati henüz bulunamadı, biletini kontrol et.',site:[['Ulaşım','https://festhalle.messefrankfurt.com/frankfurt/en/arrival.html'],['Ziyaretçi bilgisi','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html']]},
+ '2027-05-23':{adres:'Mildred-Harnack-Straße, 10243 Berlin',yol:'S+U Warschauer Straße durağından yürüyerek yaklaşık 5 dakika (S3, S5, S7, S9, S75, U1, U3). Ostbahnhof yaklaşık 12 dakika.',canta:'Yanına en fazla A4 boyunda tek bir küçük çanta al, sırt çantası giremez. Büyükler için 6 €’luk emanet var, yeri sınırlı.',ek:'Yiyecek, vestiyer ve ürün satışında yalnız kart geçiyor.',site:[['Sık sorulanlar','https://www.uber-arena.de/en/faqs']]},
+ '2027-05-25':{adres:'De Passage 100, 1101 AX Amsterdam',yol:'Tren veya metroyla Amsterdam Bijlmer ArenA durağına git, salon durağın yakınında.',canta:'Büyük çanta getirme. Başka bir konserde A4 boyunu ve 10 cm kalınlığı geçen çantalar alınmamıştı, kural değişebilir.',ek:'Nakit yerine kart getir. Ücretli kilitli dolap var.',site:[['Bilmen gerekenler','https://www.ziggodome.nl/belangrijk/'],['Dolaplar','https://www.ziggodome.nl/belangrijk/lockers/']]},
+ '2027-05-26':{adres:'Avenue de Miramar, 1020 Bruxelles',yol:'Metro 6 ile Heysel durağında in. 7 ve 62 numaralı tramvaylar da Heysel’de duruyor, 83 numaralı otobüs salonun önüne (Palais 12) gidiyor.',canta:'Sırt çantası, bavul ve seyahat çantası giremez.',ek:'Fotoğraf makinesi ve dışarıdan yiyecek içecek yasak. Dolaplar 1 € depozitoyla çalışıyor, sayısı az.',site:[['Ulaşım','https://ing.arena.brussels/plan-dacces/'],['Sık sorulanlar','https://ing.arena.brussels/helpdesk-faq/']]}};
 const gunu=k=>{const[y,a,g]=k.gun.split('-');return new Date(y,a-1,g)};
 const bugun=new Date();bugun.setHours(0,0,0,0);
 const sirada=konser.filter(k=>gunu(k)>=bugun).sort((a,b)=>gunu(a)-gunu(b));
@@ -584,7 +679,7 @@ const remiks=[
  {ad:'Outro (Extended Version)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'',sp:''}];
 // Soru eklemek için ilgili kategorinin sorular listesine satır ekle: [soru, doğru cevap, [üç yanlış], açıklama]
 // Her oyunda 10 soru gelir, önce çözülmemiş olanlar. Soru ve cevaplar düz metindir.
-const sayfalar=['sarkilar','biletler','quiz','test','kartlar','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara'];
+const sayfalar=['sarkilar','biletler','quiz','test','kartlar','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist'];
 const quiz=[
  {id:'sarki',ad:'Şarkıyı tamamla',alt:'Boşluğu doldur, hikâyesinden şarkıyı bul.',c:'#d6006c',t:'#fff',sorular:[
   ['KTS’nin açılımını tamamla: “Kalbimin Tek ___”','Sahibi',['Sırrı','Sesi','Sözü'],'KTS, “Kalbimin Tek Sahibi” demek.'],
@@ -616,7 +711,27 @@ const quiz=[
   ['Hangisinin Arem & Arman remiksi ayrı tekli olarak çıktı?','Manifest',['Durma','Snap','Tralala'],'Remiks 27 Şubat 2026’da çıktı.'],
   ['Hangisi Türkiye listesinde bir numaraya çıktı?','Toz Pembe',['Snap','KTS','Amatör'],'“Daha İyi” ve “Hileli” de zirveyi gördü.'],
   ['“Yaşanacaksa” Türkiye listesinde en fazla kaçıncı oldu?','2',['1','5','8'],'Zirveyi bir sırayla kaçırdı.'],
-  ['Deluxe albümde hangi parçanın uzatılmış sürümü var?','Outro',['Intro','Snap','KTS'],'Adı “Outro (Extended Version)”.']]},
+  ['Deluxe albümde hangi parçanın uzatılmış sürümü var?','Outro',['Intro','Snap','KTS'],'Adı “Outro (Extended Version)”.'],
+  ['Manifestival’in üçüncü parçası hangisi?','KTS',['Snap','Zehir','Durma'],'“KTS” albümde “Snap”ten sonra geliyor.'],
+  ['Albümde “Arıyo”dan hemen sonra hangi şarkı geliyor?','Manifest',['KTS','Hayır','Zehir'],'“Manifest” albümün beşinci parçası.'],
+  ['Albümde “Outro”dan hemen önce hangi şarkı var?','Durma',['Yaşanacaksa','Hayır','Zehir'],'“Durma” onuncu, “Outro” on birinci parça.'],
+  ['Manifestival’in sekizinci parçası hangisi?','Zamansızdık',['Arıyo','Snap','KTS'],'Grubun ilk şarkısı albümde sekizinci sırada.'],
+  ['Albümde üç dakikayı geçen iki parça var: “Durma” ve hangisi?','Zehir',['Snap','Manifest','KTS'],'“Zehir” 3 dakika 3 saniye.'],
+  ['Manifestival’in en kısa parçası hangisi?','Intro',['Outro','Hayır','Arıyo'],'“Intro” 1 dakika 10 saniye.'],
+  ['“Snap” ne kadar sürüyor?','2:57',['1:31','2:16','3:11'],'“Snap” üç dakikanın hemen altında.'],
+  ['Wembley konserinden bir hafta önce hangi şarkı çıktı?','Tralala',['Toz Pembe','Rüya','Amatör'],'“Tralala” 9 Ekim 2026’da, konser 16 Ekim’deydi.'],
+  ['8 Mayıs 2026’da hangi şarkı çıktı?','Hileli',['Daha İyi','Toz Pembe','Başrol Sensin'],'Şarkıda Ajda Pekkan da söylüyor.'],
+  ['2026’nın ilk yeni şarkısı hangisiydi?','Başrol Sensin',['Daha İyi','Hileli','Toz Pembe'],'“Başrol Sensin” 13 Şubat 2026’da geldi.'],
+  ['Bu şarkılardan hangisi en son çıktı?','Toz Pembe',['Hileli','Daha İyi','Rüya'],'“Toz Pembe” Temmuz 2026 şarkısı.'],
+  ['Hangi şarkı Manifestival’den sonra çıktı?','Rüya',['Zehir','Durma','Hayır'],'“Rüya” albümden yaklaşık dört ay sonra geldi.'],
+  ['Hangisi Manifestival albümünde yer alıyor?','Hayır',['Amatör','Rüya','Hileli'],'“Hayır” albümün yedinci parçası.'],
+  ['Adını gruptan alan “Manifest” albümde kaçıncı sırada?','5',['2','7','9'],'“Manifest”, “Arıyo” ile “Zehir”in arasında.'],
+  ['Deluxe sürümde remiksi olan hangi şarkı, albümün ilk halinde yer almıyordu?','Rampapapam',['Arıyo','Zehir','Hayır'],'“Rampapapam” remiksini Arem & Arman yaptı.'],
+  ['Manifestival’in ilk sürümünde kaç parça var?','11',['8','10','14'],'İlk parça “Intro”, son parça “Outro”.'],
+  ['Grubun ikinci şarkısı hangisi?','Arıyo',['Snap','KTS','Rüya'],'“Zamansızdık”tan yaklaşık iki ay sonra çıktı.'],
+  ['Nisan ayında çıkan iki şarkı var: “Arıyo” ve hangisi?','Daha İyi',['Hileli','Rüya','Snap'],'“Arıyo” 2025’in, “Daha İyi” 2026’nın nisanında çıktı.'],
+  ['Bu dört parçadan en kısası hangisi?','KTS',['Snap','Zehir','Zamansızdık'],'“KTS” 2 dakika 46 saniye.'],
+  ['“Amatör” Türkiye listesinde en fazla kaçıncı oldu?','5',['1','3','10'],'Şarkı Aralık 2025’te çıktı.']]},
  {id:'uye',ad:'Ben kimim?',alt:'Üyeler hakkında bilmeceler.',c:'#fff0a3',t:'#43061f',sorular:[
   ['Gruptan önce Pinkeu adıyla solo şarkılar yaptım. Ben kimim?','Hilal Yelekçi',['Lidya Pınar','Mina Solak','Sueda Uluca'],'Kliplerinde Mina ve Zeynep de dans etmişti.'],
   ['Altı kız içinde İzmir’de doğan tek kişiyim. Ben kimim?','Mina Solak',['Esin Bahat','Zeynep Sude Oktay','Lidya Pınar'],'Diğer beş üye İstanbul doğumlu.'],
@@ -647,7 +762,27 @@ const quiz=[
   ['Stilimi “eforsuz iddialı” diye tanımlıyorum. Ben kimim?','Mina Solak',['Lidya Pınar','Zeynep Sude Oktay','Hilal Yelekçi'],'Mina siyah, beyaz ve kırmızıdan vazgeçmiyor.'],
   ['Pastel tonları, fırfırı ve danteli seviyorum. Ben kimim?','Lidya Pınar',['Esin Bahat','Zeynep Sude Oktay','Sueda Uluca'],'Lidya’nın rengi de pembe.'],
   ['Doğum günüm 20 Mayıs. Ben kimim?','Hilal Yelekçi',['Mina Solak','Sueda Uluca','Esin Bahat'],'Hilal 2001 doğumlu.'],
-  ['Doğum günüm 18 Nisan. Ben kimim?','Zeynep Sude Oktay',['Hilal Yelekçi','Lidya Pınar','Esin Bahat'],'Zeynep 2001 doğumlu.']]},
+  ['Doğum günüm 18 Nisan. Ben kimim?','Zeynep Sude Oktay',['Hilal Yelekçi','Lidya Pınar','Esin Bahat'],'Zeynep 2001 doğumlu.'],
+  ['Üniversitede İletişim Tasarımı okudum. Ben kimim?','Sueda Uluca',['Hilal Yelekçi','Zeynep Sude Oktay','Mina Solak'],'Sueda’nın üniversitesi Özyeğin.'],
+  ['Stilim “street chic”. Ben kimim?','Sueda Uluca',['Esin Bahat','Lidya Pınar','Hilal Yelekçi'],'Zeynep’inki ise rahat ve salaş sokak stili.'],
+  ['2023’ten beri dans eğitmenliği de yapıyorum. Ben kimim?','Sueda Uluca',['Lidya Pınar','Zeynep Sude Oktay','Hilal Yelekçi'],'Sueda’nın yaklaşık on yıllık dans geçmişi var.'],
+  ['Doğum günüm 23 Ağustos. Ben kimim?','Sueda Uluca',['Esin Bahat','Lidya Pınar','Zeynep Sude Oktay'],'Esin’in doğum günü de ağustosta, ayın 9’unda.'],
+  ['Dans geçmişimde high heels ve street jazz’ın yanında K-pop da var. Ben kimim?','Hilal Yelekçi',['Zeynep Sude Oktay','Mina Solak','Esin Bahat'],'Hilal’in solo şarkıları da K-pop tarzındaydı.'],
+  ['Frankfurt konseri tam doğum günüme denk geliyor. Ben kimim?','Hilal Yelekçi',['Mina Solak','Esin Bahat','Sueda Uluca'],'Konser 20 Mayıs 2027’de, Hilal o gün 26 yaşına giriyor.'],
+  ['Hamburg konseri tam doğum günüme denk geliyor. Ben kimim?','Mina Solak',['Hilal Yelekçi','Zeynep Sude Oktay','Lidya Pınar'],'Konser 16 Mayıs 2027’de, Mina o gün 27 yaşına giriyor.'],
+  ['Küçük yaşta piyano ve solfej dersi aldım. Ben kimim?','Lidya Pınar',['Sueda Uluca','Hilal Yelekçi','Esin Bahat'],'Lidya grubun lider vokali.'],
+  ['Doğum günüm 24 Haziran. Ben kimim?','Lidya Pınar',['Sueda Uluca','Zeynep Sude Oktay','Mina Solak'],'Lidya 2003 doğumlu.'],
+  ['Gruptan önce müzikallerde sahneye çıktım. Ben kimim?','Lidya Pınar',['Mina Solak','Hilal Yelekçi','Esin Bahat'],'Müzikaller Lidya’nın müzik geçmişinin bir parçası.'],
+  ['Kart numaram 3. Ben kimim?','Lidya Pınar',['Zeynep Sude Oktay','Sueda Uluca','Esin Bahat'],'Amatör kartlarında 3 numara Lidya’nın.'],
+  ['En çok dinlediklerim arasında alternatif rock ve Latin pop var. Ben kimim?','Mina Solak',['Esin Bahat','Hilal Yelekçi','Sueda Uluca'],'Mina pop ve R&B de dinliyor.'],
+  ['Stilim rahat ve salaş sokak stili. Ben kimim?','Zeynep Sude Oktay',['Mina Solak','Esin Bahat','Lidya Pınar'],'Zeynep’in dans tarzı da sokaktan geliyor: hip hop.'],
+  ['Marmara Üniversitesi’nde okudum. Ben kimim?','Zeynep Sude Oktay',['Esin Bahat','Lidya Pınar','Mina Solak'],'Diğer üyelerin hepsi başka üniversitelerde okudu.'],
+  ['Kart numaram 5. Ben kimim?','Zeynep Sude Oktay',['Hilal Yelekçi','Lidya Pınar','Mina Solak'],'Zeynep’in kartının rengi mavi.'],
+  ['Kart numaram 2. Ben kimim?','Hilal Yelekçi',['Sueda Uluca','Zeynep Sude Oktay','Esin Bahat'],'Hilal’in kartının rengi mor.'],
+  ['Doğum günüm 9 Ağustos. Ben kimim?','Esin Bahat',['Sueda Uluca','Mina Solak','Zeynep Sude Oktay'],'Esin 2000 doğumlu.'],
+  ['Stilimi “sade ama cesur” diye anlatıyorum. Ben kimim?','Esin Bahat',['Sueda Uluca','Lidya Pınar','Zeynep Sude Oktay'],'“Eforsuz iddialı” diyen ise Mina.'],
+  ['En çok alternatif R&B dinliyorum. Ben kimim?','Esin Bahat',['Mina Solak','Lidya Pınar','Zeynep Sude Oktay'],'Esin pop da dinliyor.'],
+  ['Lisede hem salsa hem bachata yaptım. Ben kimim?','Esin Bahat',['Hilal Yelekçi','Zeynep Sude Oktay','Sueda Uluca'],'Esin dansa ilkokulda halk oyunlarıyla başlamıştı.']]},
  {id:'genel',ad:'manifest bilgisi',alt:'Kuruluş, albüm, konserler ve fazlası.',c:'#43061f',t:'#fff',sorular:[
   ['manifest hangi yarışmayla kuruldu?','Big5 Türkiye',['O Ses Türkiye','Popstar','X Factor'],'Yarışma YouTube’da yayımlandı.'],
   ['Grup ilk planda kaç kişilik olacaktı?','5',['4','6','7'],'Finalde plan değişti ve altı kişi seçildi.'],
@@ -678,7 +813,27 @@ const quiz=[
   ['2027 Avrupa turnesinin konuk grubu kim?','XO',['Hepsi','Little Mix','Katseye'],'XO, turnede manifest’ten önce sahneye çıkacak.'],
   ['İlk albüm hangi ay çıktı?','Haziran 2025',['Şubat 2025','Ekim 2025','Aralık 2025'],'Tarih 13 Haziran 2025’ti.'],
   ['Manifestival’in deluxe sürümü ne zaman çıktı?','Eylül 2025',['Temmuz 2025','Aralık 2025','Şubat 2026'],'Deluxe sürüme remiksler eklendi.'],
-  ['2027 Avrupa turnesi hangi ayda?','Mayıs',['Ocak','Mart','Eylül'],'İlk ve son konser arasında 10 gün var.']]}];
+  ['2027 Avrupa turnesi hangi ayda?','Mayıs',['Ocak','Mart','Eylül'],'İlk ve son konser arasında 10 gün var.'],
+  ['2027 Avrupa turnesi kaç ülkeye uğruyor?','3',['2','4','6'],'Almanya, Hollanda ve Belçika.'],
+  ['Köln konseri hangi salonda?','LANXESS Arena',['Festhalle','Uber Arena','ING Arena'],'Konser 17 Mayıs 2027’de.'],
+  ['Frankfurt konseri hangi salonda?','Festhalle',['Barclays Arena','Ziggo Dome','Uber Arena'],'Konser 20 Mayıs 2027’de.'],
+  ['Brüksel konseri hangi salonda?','ING Arena',['LANXESS Arena','Ziggo Dome','Festhalle'],'Konser 26 Mayıs 2027’de.'],
+  ['2027 turnesinde Hamburg’dan bir gün sonra hangi şehir var?','Köln',['Berlin','Frankfurt','Amsterdam'],'Hamburg 16, Köln 17 Mayıs’ta.'],
+  ['2027 turnesinde Almanya’da kaç konser var?','4',['2','3','5'],'Hamburg, Köln, Frankfurt ve Berlin.'],
+  ['Mayıs 2026’da Ülker Arena’da art arda kaç gece sahneye çıktılar?','4',['1','2','6'],'Dört gecede toplam 50.000’den fazla kişi geldi.'],
+  ['24 Aralık 2026’daki Münih konseri hangi salondaydı?','Zenith',['Olympiahalle','Festhalle','Tonhalle'],'Düsseldorf konserinden 12 gün sonraydı.'],
+  ['12 Aralık 2026’da hangi şehirde sahneye çıktılar?','Düsseldorf',['Münih','Köln','Hamburg'],'Salon Mitsubishi Electric Halle’ydi.'],
+  ['Haziran 2026’da Hollanda’nın hangi şehrinde konser verdiler?','Rotterdam',['Amsterdam','Utrecht','Eindhoven'],'Konser 13 Haziran 2026’da Ahoy’daydı.'],
+  ['2026 yazında Manifestival İstanbul’dan başka hangi şehirde yapıldı?','İzmir',['Ankara','Bodrum','Adana'],'İzmir’deki festival ağustosun sonunda üç gün sürdü.'],
+  ['İzmir’deki Manifestival nerede yapıldı?','Kültürpark',['İzmir Arena','Life Park','Festival Park Yenikapı'],'Tarih 28-30 Ağustos 2026’ydı.'],
+  ['İlk Manifestival nerede yapıldı?','Life Park',['Kültürpark','Ülker Arena','KüçükÇiftlik Park'],'28 ve 29 Haziran 2025’te, İstanbul’da.'],
+  ['Burs fonu hangi sahnedeki konserde duyuruldu?','Harbiye Cemil Topuzlu Açıkhava Tiyatrosu',['Life Park','Ülker Arena','Jolly Joker Arena'],'Konser 19 Temmuz 2025’teydi.'],
+  ['Belediyeye göre İzmir’deki Manifestival’e yaklaşık kaç kişi geldi?','30.000',['10.000','50.000','90.000'],'Festival 2026 ağustosundaydı.'],
+  ['Wembley’de çekilen Netflix belgeseli kaç bölüm olacak?','6',['3','8','10'],'Çekimler Ekim 2026’daki konserde yapılıyordu.'],
+  ['Ağustos 2026’da grubun hangi şehre taşınacağı açıklandı?','Londra',['Berlin','New York','Paris'],'Haberi Tolga Akış duyurdu.'],
+  ['Big5 Türkiye elemeleri ses ve dansta kaç aşamadan oluşuyordu?','3',['1','5','7'],'Elemeleri geçen 15 yarışmacı kampa girdi.'],
+  ['Grubu hangi şirket kurdu?','Hypers',['Netflix','Sony Music','Universal Music'],'Hypers, Tolga Akış’ın medya şirketi.'],
+  ['Yenikapı’daki Manifestival XL ne zaman yapıldı?','Temmuz 2026',['Haziran 2025','Mart 2026','Ekim 2026'],'Tarih 10-12 Temmuz 2026’ydı.']]}];
 // Test: her sorunun altı cevabı sırasıyla kizlar listesindeki üyelere yazılır (Sueda, Hilal, Lidya, Mina, Zeynep, Esin)
 const test=[
  ['Hangi renk seni anlatıyor?',['Yeşil','Mor','Pembe','Kırmızı','Mavi','Sarı']],
@@ -697,7 +852,7 @@ const haberler=[
  ['2026-08-03','Grubun Londra’ya taşınacağı açıklandı','Tolga Akış, üyelerin eylülde Londra’ya taşınacağını duyurdu.','NTV','https://www.ntv.com.tr/yasam/galeri-manifest-grubu-turkiyeden-ayriliyor-surpriz-karari-menajerleri-acikladi-1735794'],
  ['2026-08-02','Sunny Hill’de Katy Perry’den önce sahnedeydiler','Grup, Priştine’deki festivalde Katy Perry’den hemen önce çaldı.','Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494']];
 const tum=galeri.flatMap(g=>g.foto);
-const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
+const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['LANXESS arena','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Festhalle','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html'],['Uber Arena','https://www.uber-arena.de/en/faqs'],['Ziggo Dome','https://www.ziggodome.nl/belangrijk/'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
 
 const pic=k=>`<img class="pic" src="photos/${k.id}.webp" width="740" height="1190" alt="${t('{0} kartı',k.ad)}">`;
 const ikon={YouTube:'<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 0h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zm5 4.500v7l6-3.500z"/></svg>',Spotify:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5 7.500q5-1.500 10 .8M5.700 10.600q4.300-1.200 8.300.7M6.400 13.500q3.500-.9 6.500.6"/></svg>'};
@@ -707,6 +862,14 @@ const aralik=g=>{const o={day:'numeric',month:'long'},f=new Intl.DateTimeFormat(
 // Üyelerin doğum günleri biyografideki "Doğum" satırından okunur
 const dogumlar=()=>kizlar.map(k=>{const[,g,a,y]=/^(\d+) (\S+) (\d+)/.exec(k.bilgi['Doğum']),d=new Date(bugun.getFullYear(),aylar.indexOf(a),+g);if(d<bugun)d.setFullYear(d.getFullYear()+1);return{k,d,kalan:Math.round((d-bugun)/864e5),yas:d.getFullYear()-y}}).sort((a,b)=>a.d-b.d);
 const kac=sirada[0]&&Math.round((gunu(sirada[0])-bugun)/864e5);
+// iPhone ve bilgisayar takvim/ klasöründeki dosyayı açar. Android bu dosyayı her zaman açamadığı için orada Google Takvim'e gidilir.
+const ANDROID=/Android/i.test(navigator.userAgent);
+const takvim=k=>{
+ if(!ANDROID)return`takvim/${k.gun}.ics`;
+ const g=k.gun.replace(/-/g,''),s=/onser (\d+)\.(\d+)/.exec(k.saat);
+ const ert=new Date(Date.parse(k.gun)+864e5).toISOString().slice(0,10).replace(/-/g,'');
+ return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`manifest, ${t(k.sehir)}`,location:`${k.salon}, ${t(k.sehir)}`,ctz:'Europe/Berlin',dates:s?`${g}T${s[1]}${s[2]}00/${g}T${+s[1]+2}${s[2]}00`:`${g}/${ert}`}).toString().replace(/&/g,'&amp;');
+};
 // Veriden çizilen her şey; dil değişince yeniden çalışır
 const veriCiz=()=>{
  $('cards').innerHTML=kizlar.map(k=>`<a class="card" href="#${k.id}">${pic(k)}<h3>${k.ad}</h3><span>${t('Biyografisi')}</span></a>`).join('');
@@ -714,7 +877,8 @@ const veriCiz=()=>{
  $('dogum').innerHTML=`<img src="photos/${ilk[0].k.id}.webp" width="740" height="1190" alt=""><div><h3>${t(ilk[0].kalan?'Sıradaki doğum günü':'Bugün doğum günü')}: <a href="#${ilk[0].k.id}">${ilk[0].k.ad}</a></h3><p class="big">${ilk[0].kalan?adet(ilk[0].kalan,'gün'):t('İyi ki doğdun!')}</p><p>${t('{0}, {1} yaşına giriyor.',gm(ilk[0].d),ilk[0].yas)}</p><ul>${dg.slice(1).map(d=>`<li><b>${d.k.ad.split(' ')[0]}</b> ${gm(d.d)}</li>`).join('')}</ul></div>`;
  $('line').innerHTML=yol.map(y=>`<li><time>${t(y[0])}</time><h3>${t(y[1])}</h3><p>${t(y[2])}</p></li>`).join('');
  $('tour').innerHTML=konser.map(k=>`<li>${yaz(k,{day:'numeric',month:'long'})}<b>${t(k.sehir)}</b>${k.salon}</li>`).join('');
- $('bilet').innerHTML=sirada.map(k=>`<li class="ticket" data-ad="${k.gun}"><time datetime="${k.gun}" style="--c:${k.c};--t:${k.t}"><b>${gunu(k).getDate()}</b>${yaz(k,{month:'long',year:'numeric'})}<br>${yaz(k,{weekday:'long'})}</time><div class="yer"><h2>${t(k.sehir)}</h2><p>${k.salon}, ${t(k.ulke)}</p>${k.saat?`<p>${t(k.saat)}</p>`:''}${k.fiyat?`<p>${t(k.fiyat)}</p>`:''}</div><div class="al"><a href="${k.link}" target="_blank" rel="noopener" aria-label="${t('{0} konseri için bilet al, {1}',t(k.sehir),k.satici)}">${t('Bilet al')}</a>${t('{0} sitesinde',k.satici)}</div></li>`).join('')||`<li>${t('Şu an duyurulmuş yeni bir konser yok.')}</li>`;
+ $('bilet').innerHTML=sirada.map(k=>`<li class="ticket" data-ad="${k.gun}"><time datetime="${k.gun}" style="--c:${k.c};--t:${k.t}"><b>${gunu(k).getDate()}</b>${yaz(k,{month:'long',year:'numeric'})}<br>${yaz(k,{weekday:'long'})}</time><div class="yer"><h2>${t(k.sehir)}</h2><p>${k.salon}, ${t(k.ulke)}</p>${k.saat?`<p>${t(k.saat)}</p>`:''}${k.fiyat?`<p>${t(k.fiyat)}</p>`:''}<div class="islem"><button type="button" data-gel="${k.gun}" aria-pressed="false">${t('Ben de geliyorum')}</button><a href="${takvim(k)}"${ANDROID?' target="_blank" rel="noopener"':` download="manifest-${k.gun}.ics"`}>${t('Takvime ekle')}</a><a href="#rehber" data-rehber="${k.gun}">${t('Şehir rehberi')}</a></div><p class="gelen" data-gelen="${k.gun}"></p></div><div class="al"><a href="${k.link}" target="_blank" rel="noopener" aria-label="${t('{0} konseri için bilet al, {1}',t(k.sehir),k.satici)}">${t('Bilet al')}</a>${t('{0} sitesinde',k.satici)}</div></li>`).join('')||`<li>${t('Şu an duyurulmuş yeni bir konser yok.')}</li>`;
+ $('rehberlist').innerHTML=sirada.filter(k=>rehber[k.gun]).map(k=>{const h=rehber[k.gun];return`<article data-ad="r${k.gun}"><div class="bas" style="--c:${k.c};--t:${k.t}"><h2>${t(k.sehir)}</h2><p><b>${yaz(k,{day:'numeric',month:'long',weekday:'long'})}</b></p><p>${k.salon}</p><p>${k.saat?t(k.saat):''}</p></div><dl>${[['Ulaşım',h.yol],['Çanta',h.canta],['Bil diye',h.ek],['Adres',h.adres]].map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}<div class="son">${h.site.map(([a,l])=>`<a href="${l}" target="_blank" rel="noopener">${t('{0}: salonun sayfası',t(a))}</a>`).join('')}</div></dl></article>`}).join('')||`<p>${t('Şu an duyurulmuş yeni bir konser yok.')}</p>`;
  $('gecmis').innerHTML=[...new Set(tumGecmis.map(g=>g[0].slice(0,4)))].map(y=>`<h3>${y}</h3><ul>${tumGecmis.filter(g=>g[0].startsWith(y)).map(g=>`<li data-ad="${g[0]}"><time datetime="${g[0]}">${aralik(g)}</time><b>${t(g[2])}</b><span>${t(g[4])}, ${t(g[3])}${g[5]?`. ${t(g[5])}`:''}</span></li>`).join('')}</ul>`).join('');
  $('kalan').hidden=!sirada[0];
  if(sirada[0])$('kalan').innerHTML=`${t('Sıradaki konser: {0}',t(sirada[0].sehir))}<b>${kac?adet(kac,'gün'):t('Bugün')}</b>${kac?t('kaldı'):''}`;
@@ -725,6 +889,7 @@ const veriCiz=()=>{
  $('galerialan').innerHTML=galeri.map(g=>`<h2>${t(g.ad)}</h2><div class="album2">${g.foto.map(p=>`<button data-g="${tum.indexOf(p)}" aria-label="${t('{0}, büyüt',t(p.yazi))}"><img src="${p.yol}" alt="" loading="lazy"></button>`).join('')}</div>`).join('');
  $('haber').innerHTML=haberler.map(n=>`<li data-ad="${n[1].replace(/"/g,'&quot;')}"><time datetime="${n[0]}">${yaz({gun:n[0]},{day:'numeric',month:'long',year:'numeric'})}</time><h2>${t(n[1])}</h2><p>${t(n[2])}</p><a href="${n[4]}" target="_blank" rel="noopener">${t('Kaynak: {0}',n[3])}</a></li>`).join('');
 };
+$('bilet').addEventListener('click',e=>{const a=e.target.closest('[data-rehber]');if(a)hedef='r'+a.dataset.rehber});
 $('bekle').hidden=[...tekli,...album,...remiks].every(s=>s.yt&&s.sp);
 $('kapmic').innerHTML=[0,1,2,3,4,5].map(i=>`<use href="#mic" transform="translate(${80+i*50} ${[190,205,215,215,205,190][i]}) scale(.72)"/>`).join('');
 
@@ -846,29 +1011,80 @@ $('g-once').onclick=()=>gGoster(gi-1);$('g-sonra').onclick=()=>gGoster(gi+1);$('
 $('buyuk').onclick=e=>{if(e.target===$('buyuk'))$('buyuk').close()};
 $('buyuk').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)gGoster(gi+d)};
 
-// Ortak kayıt: oylar, duvar ve puan tablosu. Herkes yalnız kendi kaydını yazar, site sahibi hepsini silebilir.
+// Ortak kayıt (depo.js). Herkes yalnız kendi kaydını yazar ve siler. Duvar mesajlarını yonetim.html onaylar.
 const aday=[...tekli,...album].map(s=>s.ad).filter(a=>a!=='Intro'&&a!=='Outro');
 $('oylar').innerHTML=aday.map((a,i)=>`<li><button data-o="${i}" aria-pressed="false" disabled><i></i><span>${a}</span><span class="n"></span></button></li>`).join('');
-let db=null,ben=null,sahip=false,yazar=null,satir=[],puanSatir=[];
-let YOK='Buraya kayıt bırakmak için Claude hesabınla giriş yapmış ve yazma izni almış olman gerekiyor.';
+let db=null,ben=null,satir=[],puanSatir=[];
+const YOK='Biraz sonra tekrar dene.';
 const metin=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 const sayi=v=>Number.isInteger(v)&&v>=0&&v<=10?v:0;
 let oySon=null;
-const oyCiz=docs=>{
- oySon=docs;
- const say=aday.map(()=>0);let benim=-1;
- for(const d of docs){const n=aday.indexOf(d.data()?.sarki);if(n>=0){say[n]++;if(d.id===ben)benim=n}}
- const top=say.reduce((a,b)=>a+b,0);
- [...$('oylar').querySelectorAll('button')].forEach((b,i)=>{b.disabled=!ben||yazar===false;b.setAttribute('aria-pressed',i===benim);b.querySelector('i').style.width=top?say[i]/top*100+'%':0;b.querySelector('.n').textContent=top?adet(say[i],'oy'):''});
- yz($('oydurum'),top?['Toplam oy: {0}.',top]:'Henüz oy yok, ilk oyu sen ver.',!ben||yazar===false?YOK:benim>=0?['Senin oyun: {0}. Başka şarkıya tıklayarak değiştirebilirsin.',aday[benim]]:'');
+const oyCiz=o=>{
+ oySon=o;
+ const say=aday.map(a=>o.say[a]||0),benim=aday.indexOf(o.benim[0]),top=say.reduce((a,b)=>a+b,0);
+ [...$('oylar').querySelectorAll('button')].forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-pressed',i===benim);b.querySelector('i').style.width=top?say[i]/top*100+'%':0;b.querySelector('.n').textContent=top?adet(say[i],'oy'):''});
+ yz($('oydurum'),top?['Toplam oy: {0}.',top]:'Henüz oy yok, ilk oyu sen ver.',benim>=0?['Senin oyun: {0}. Başka şarkıya tıklayarak değiştirebilirsin.',aday[benim]]:'');
  if(benim>=0){sakla('oy-verildi',1);rozetBak()}
 };
-$('oylar').onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled||!ben)return;try{await db.doc('oylar/'+ben).set({sarki:aday[+b.dataset.o]})}catch{yz($('oydurum'),'Oyun kaydedilemedi.',YOK)}};
+$('oylar').onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;try{await db.yaz('oylar',{sarki:aday[+b.dataset.o]})}catch{yz($('oydurum'),'Oyun kaydedilemedi.',YOK)}};
+
+// Seçimi hemen gösterir, arkadan kaydeder. Peş peşe tıklamalarda yalnız son hali gider.
+const secici=(tur,ciz,hata)=>{
+ const s={son:null,sec:null,sira:Promise.resolve(),no:0};
+ s.gelen=o=>{s.son=o;if(!s.no)s.sec=o.benim;ciz()};
+ s.say=x=>{const o=s.son;return o?Math.max(0,(o.say[x]||0)-o.benim.includes(x)+s.sec.includes(x)):0};
+ s.degis=yeni=>{s.sec=yeni;s.no++;ciz();const n=s.no;s.sira=s.sira.then(async()=>{if(n!==s.no)return;try{await db.yaz(tur,{secim:yeni});if(n===s.no)s.no=0}catch{if(n===s.no){s.no=0;s.sec=s.son.benim;ciz();hata()}}})};
+ return s;
+};
+// Ben de geliyorum
+const katilCiz=()=>{for(const b of document.querySelectorAll('[data-gel]')){const g=b.dataset.gel,v=!!katil.sec?.includes(g),n=katil.say(g);b.setAttribute('aria-pressed',v);b.disabled=!katil.son;b.textContent=t(v?'Geliyorum':'Ben de geliyorum');document.querySelector(`[data-gelen="${g}"]`).textContent=n?adet(n,'hayran geliyor'):''}
+ if(katil.sec?.length){sakla('katil',1);rozetBak()}};
+const katil=secici('katilim',()=>katilCiz(),()=>yz($('gdurum'),'Kaydedilemedi.',YOK));
+$('bilet').addEventListener('click',e=>{const b=e.target.closest('[data-gel]');if(!b||!katil.son)return;const g=b.dataset.gel;yz($('gdurum'),'');katil.degis(katil.sec.includes(g)?katil.sec.filter(x=>x!==g):[...katil.sec,g])});
+// Setlist tahmini
+$('ssec').innerHTML=aday.map((a,i)=>`<li><button data-s="${i}" type="button" aria-pressed="false" disabled><span>${a}</span></button></li>`).join('');
+const setCiz=()=>{
+ const n=set.sec?.length||0;
+ $('ssec').querySelectorAll('button').forEach((b,i)=>{const v=!!set.sec?.includes(aday[i]);b.setAttribute('aria-pressed',v);b.disabled=!set.son||(!v&&n>=10)});
+ const l=aday.map(a=>[a,set.say(a)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ $('slist').innerHTML=l.map(([a,k])=>`<li><b>${a}</b><span>${adet(k,'kişi seçti')}</span></li>`).join('')||`<li style="display:block">${t('Henüz tahmin yok, ilk listeyi sen yap.')}</li>`;
+ if(set.son)yz($('sdurum'),['Seçtiğin şarkı: {0} / 10.',n],n>=10?'Yenisini eklemek için birini çıkar.':'');
+ if(n>=10){sakla('setlist-tam',1);rozetBak()}
+};
+const set=secici('setlist',()=>setCiz(),()=>yz($('sdurum'),'Kaydedilemedi.',YOK));
+$('ssec').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=aday[+b.dataset.s],v=set.sec.filter(x=>aday.includes(x));set.degis(v.includes(a)?v.filter(x=>x!==a):[...v,a])};
+
+// Haftanın düellosu: 16 şarkı, 15 hafta. Her pazartesi 00.00'da (Türkiye) sıradaki eşleşme açılır.
+// Başlangıç günü ve hafta sayısı veritabanındaki manifest_duello_no ve manifest_yaz işlevleriyle aynı olmalı.
+const DBAS='2026-12-21',dsarki=['Amatör','Zehir','Daha İyi','Durma','Snap','Başrol Sensin','Toz Pembe','Yaşanacaksa','KTS','Rüya','Hileli','Hayır','Arıyo','Manifest','Tralala','Zamansızdık'];
+const DTUR=[['Son 16',1,8],['Çeyrek final',9,12],['Yarı final',13,14],['Final',15,15]];
+const dNo=()=>Math.floor((gunNo(bugunTR())-gunNo(DBAS))/7)+1;
+let dSon=null,dHata='';
+const dOy=(n,a)=>dSon?.say[n+':'+a]||0;
+// Eşleşmenin iki şarkısı; önceki tur bitmediyse boş. Eşitlikte listede önce gelen kazanır.
+const dEs=n=>n<=8?[dsarki[n*2-2],dsarki[n*2-1]]:n<=12?[dKaz(n*2-17),dKaz(n*2-16)]:n<=14?[dKaz(n*2-17),dKaz(n*2-16)]:[dKaz(13),dKaz(14)];
+const dKaz=n=>{if(n>=dNo()||!dSon)return null;const[a,b]=dEs(n);return dOy(n,b)>dOy(n,a)?b:a};
+const duelloCiz=()=>{
+ const el=$('duelloalan'),n=dNo(),odak=el.contains(document.activeElement)&&document.activeElement.dataset.d;
+ if(!dSon){el.innerHTML=`<p class="durum">${t(dHata||'Düello yükleniyor.')}</p>`;return}
+ let u='';
+ if(n>15){const s=dKaz(15);u=`<div class="kalan" style="text-align:center">${t('Hayranların şampiyonu')}<b>${s}</b></div>`}
+ else{
+  const[a,b]=dEs(n),ka=dOy(n,a),kb=dOy(n,b),top=ka+kb,ben_=dSon.benim.find(x=>x.startsWith(n+':'))?.slice((n+':').length),gun=7-((gunNo(bugunTR())-gunNo(DBAS))%7),tur=DTUR.find(x=>n>=x[1]&&n<=x[2]);
+  u=`<div class="skor"><span>${t(tur[0])}</span><span>${t('Hafta {0} / 15',n)}</span><span>${gun===1?t('Oylama bugün bitiyor'):t('Oylamanın bitmesine {0} gün var',gun)}</span></div><div class="kapisma">${[[a,ka,'#d6006c','#fff'],[b,kb,'#43061f','#fff']].map(([s,k,c,y],i)=>`${i?`<span aria-hidden="true">${t('ya da')}</span>`:''}<button type="button" data-d="${s}" aria-pressed="${ben_===s}" style="--c:${c};--t:${y}"><strong>${s}</strong>${ben_?`<span><span class="oran">${(k/top).toLocaleString(yerel[dil],{style:'percent',maximumFractionDigits:0})}</span><br>${adet(k,'oy')}</span>`:`<span>${t('Buna oy ver')}</span>`}</button>`).join('')}</div><p class="durum" role="status" style="margin-top:20px">${dHata?t(dHata):ben_?t('Oyun: {0}. Hafta bitene kadar değiştirebilirsin.',ben_):t('Sonucu görmek için oyunu ver.')}</p>`;
+ }
+ const g=k=>new Date(Date.parse(DBAS)+(k-1)*7*864e5).toLocaleDateString(yerel[dil],{day:'numeric',month:'long',timeZone:'UTC'});
+ el.innerHTML=u+DTUR.map(([ad,x,y])=>`<div class="tur"><h3>${t(ad)}</h3><ul>${Array.from({length:y-x+1},(_,i)=>x+i).map(k=>{const[a,b]=dEs(k),w=dKaz(k),yy=s=>s?(w&&w!==s?`<s>${s}</s>`:w===s?`<b>${s}</b>`:s):t('belli değil');return`<li class="${k===n?'simdi':''}"><small>${k===n?t('Bu hafta'):g(k)}</small>${yy(a)}, ${yy(b)}${w?`<br>${dOy(k,a)} - ${dOy(k,b)}`:''}</li>`}).join('')}</ul></div>`).join('');
+ if(odak)[...el.querySelectorAll('[data-d]')].find(b=>b.dataset.d===odak)?.focus({preventScroll:true});
+ if(dSon.benim.length){sakla('duello-oy',1);rozetBak()}
+};
+$('duelloalan').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;try{await db.yaz('duello',{sarki:b.dataset.d});dHata=''}catch{dHata='Oyun kaydedilemedi.';duelloCiz()}};
 const duvarCiz=()=>{
- const l=satir.map(d=>({id:d.id,...d.data()})).map(d=>({id:d.id,ad:metin(d.ad,24)||t('İsimsiz'),mesaj:metin(d.mesaj,200),t:Number(d.t)||0})).filter(d=>d.mesaj).sort((a,b)=>b.t-a.t);
+ const l=satir.map(d=>({...d.veri,id:d.id})).map(d=>({id:d.id,ad:metin(d.ad,24)||t('İsimsiz'),mesaj:metin(d.mesaj,200),t:Number(d.t)||0,onay:d.onay})).filter(d=>d.mesaj).sort((a,b)=>b.t-a.t);
  $('mesajlar').replaceChildren(...l.map(d=>{
   const li=document.createElement('li'),p=document.createElement('p'),b=document.createElement('b');p.textContent=d.mesaj;b.textContent=d.ad;li.append(p,b);
-  if(sahip||d.id===ben){const s=document.createElement('button');s.type='button';s.textContent=t('Sil');s.setAttribute('aria-label',t('Mesajı sil: {0}',d.ad));let emin=0;s.onclick=async()=>{if(!emin){emin=1;s.textContent=t('Silmek için tekrar tıkla');return}try{await db.doc('duvar/'+d.id).delete()}catch{s.textContent=t('Silinemedi')}};li.append(s)}
+  if(!d.onay){const o=document.createElement('span');o.className='bekler';o.textContent=t('Onay bekliyor, şimdilik yalnız sen görüyorsun');li.append(o,document.createElement('br'))}
+  if(d.id===ben){const s=document.createElement('button');s.type='button';s.textContent=t('Sil');s.setAttribute('aria-label',t('Mesajı sil: {0}',d.ad));let emin=0;s.onclick=async()=>{if(!emin){emin=1;s.textContent=t('Silmek için tekrar tıkla');return}try{await db.sil('duvar')}catch{s.textContent=t('Silinemedi')}};li.append(s)}
   return li}));
  $('mesajyok').hidden=!!l.length;yz($('mesajyok'),'Duvar boş. İlk mesajı sen bırak.');
  const v=l.some(d=>d.id===ben);$('d-gonder').textContent=t(v?'Mesajımı değiştir':'Duvara yaz');
@@ -878,37 +1094,36 @@ $('d-ad').value=takma();
 $('duvarform').onsubmit=async e=>{
  e.preventDefault();const ad=metin($('d-ad').value,24),mesaj=metin($('d-mesaj').value,200),s=$('d-durum');
  if(!ad||!mesaj){yz(s,'Takma ad ve mesaj boş olamaz.');return}
- if(!db||!ben||yazar===false){yz(s,YOK);return}
+ if(!db||!ben){yz(s,YOK);return}
  $('d-gonder').disabled=true;yz(s,'Kaydediliyor.');
- try{await db.doc('duvar/'+ben).set({ad,mesaj,t:Date.now()});sakla('takma-ad',ad);$('d-mesaj').value='';yz(s,'Mesajın duvarda. Yenisini yazarsan bunun yerine geçer.')}catch{yz(s,'Kaydedilemedi.',YOK)}
+ try{await db.yaz('duvar',{ad,mesaj});sakla('takma-ad',ad);$('d-mesaj').value='';yz(s,'Mesajın ulaştı, onaylanınca duvarda görünecek. Yenisini yazarsan bunun yerine geçer.')}catch{yz(s,'Kaydedilemedi.',YOK)}
  $('d-gonder').disabled=false;
 };
-// Öneriler: kişi başı bir kayıtta liste halinde durur. Yönetenler hepsini, diğerleri yalnız kendininkini görür.
-let oneriSatir=[],yonetici=false;
+// Öneriler: kişi başı bir kayıtta liste halinde durur. Herkes yalnız kendininkini görür, hepsi yonetim.html'de okunur.
+let oneriSatir=[];
 const oneriListe=v=>Array.isArray(v?.liste)?v.liste.filter(x=>x&&metin(x.metin,500)):[];
 const oneriCiz=()=>{
- const l=oneriSatir.filter(d=>yonetici||d.id===ben).flatMap(d=>oneriListe(d.data()).map(x=>({id:d.id,tur:metin(x.tur,40),metin:metin(x.metin,500),t:Number(x.t)||0}))).sort((a,b)=>b.t-a.t);
- yz($('o-baslik'),yonetici?'Gelen öneriler':'Gönderdiğin öneriler');
+ const l=oneriSatir.filter(d=>d.id===ben).flatMap(d=>oneriListe(d.veri).map(x=>({id:d.id,tur:metin(x.tur,40),metin:metin(x.metin,500),t:Number(x.t)||0}))).sort((a,b)=>b.t-a.t);
  $('oneriler').replaceChildren(...l.map(x=>{
   const li=document.createElement('li'),p=document.createElement('p'),b=document.createElement('b');p.textContent=x.metin;b.textContent=t(x.tur)+(x.t?', '+new Date(x.t).toLocaleDateString(yerel[dil],{day:'numeric',month:'long'}):'');li.append(p,b);
-  if(sahip||x.id===ben){const s=document.createElement('button');s.type='button';s.textContent=t('Sil');let emin=0;s.onclick=async()=>{if(!emin){emin=1;s.textContent=t('Silmek için tekrar tıkla');return}try{const r=db.doc('oneriler/'+x.id),v=(await r.get()).data();await r.set({liste:oneriListe(v).filter(y=>y.t!==x.t||y.metin!==x.metin)})}catch{s.textContent=t('Silinemedi')}};li.append(s)}
+  {const s=document.createElement('button');s.type='button';s.textContent=t('Sil');let emin=0;s.onclick=async()=>{if(!emin){emin=1;s.textContent=t('Silmek için tekrar tıkla');return}try{const v=await db.benim('oneriler');await db.yaz('oneriler',{liste:oneriListe(v).filter(y=>y.t!==x.t||y.metin!==x.metin)})}catch{s.textContent=t('Silinemedi')}};li.append(s)}
   return li}));
- $('o-yok').hidden=!!l.length;yz($('o-yok'),yonetici?'Henüz öneri gelmedi.':'Henüz bir öneri göndermedin.');
+ $('o-yok').hidden=!!l.length;yz($('o-yok'),'Henüz bir öneri göndermedin.');
 };
 $('oneriform').onsubmit=async e=>{
  e.preventDefault();const m=metin($('o-metin').value,500),s=$('o-durum');
  if(!m){yz(s,'Önerini yaz, boş gönderilemez.');return}
- if(!db||!ben||yazar===false){yz(s,YOK);return}
+ if(!db||!ben){yz(s,YOK);return}
  $('o-gonder').disabled=true;yz(s,'Gönderiliyor.');
- try{const r=db.doc('oneriler/'+ben),l=oneriListe((await r.get()).data());
+ try{const l=oneriListe(await db.benim('oneriler'));
   if(l.length>=20)yz(s,'En fazla 20 öneri tutulur. Yenisi için eskilerden birini sil.');
-  else{await r.set({liste:[...l,{tur:$('o-tur').value,metin:m,t:Date.now()}]});$('o-metin').value='';yz(s,'Önerin bize ulaştı, teşekkürler!')}
+  else{await db.yaz('oneriler',{liste:[...l,{tur:$('o-tur').value,metin:m,t:Date.now()}]});$('o-metin').value='';yz(s,'Önerin bize ulaştı, teşekkürler!')}
  }catch{yz(s,'Gönderilemedi.',YOK)}
  $('o-gonder').disabled=false;
 };
 const tabloBos=m=>{const p=document.createElement('p');p.style='margin-top:20px;font-weight:600';yz(p,m);$('tablo').replaceChildren(p)};
 const tabloCiz=()=>{
- const l=puanSatir.map(d=>{const v=d.data()||{};const p=quiz.map(q=>sayi(v[q.id]));return{id:d.id,ad:metin(v.ad,24)||t('İsimsiz'),p,t:p[0]+p[1]+p[2]}}).filter(d=>d.t).sort((a,b)=>b.t-a.t).slice(0,20);
+ const l=puanSatir.map(d=>{const v=d.veri||{};const p=quiz.map(q=>sayi(v[q.id]));return{id:d.id,ad:metin(v.ad,24)||t('İsimsiz'),p,t:p[0]+p[1]+p[2]}}).filter(d=>d.t).sort((a,b)=>b.t-a.t).slice(0,20);
  if(!l.length){tabloBos('Tabloda henüz kimse yok.');return}
  const tb=document.createElement('table');tb.className='tablo';tb.innerHTML=`<thead><tr>${['Sıra','Takma ad','Şarkı','Üye','Bilgi','Toplam'].map(x=>`<th>${t(x)}</th>`).join('')}</tr></thead><tbody></tbody>`;
  l.forEach(d=>{const tr=tb.tBodies[0].insertRow();if(d.id===ben)tr.className='ben';[1+l.findIndex(x=>x.t===d.t),d.ad,...d.p,d.t].forEach(x=>{tr.insertCell().textContent=x})});
@@ -916,21 +1131,18 @@ const tabloCiz=()=>{
 };
 const puanEkle=async(id,p)=>{
  const s=$('p-durum'),ad=metin($('p-ad').value,24);if(!ad){yz(s,'Bir takma ad yaz.');return}
- if(!db||!ben||yazar===false){yz(s,YOK);return}
+ if(!db||!ben){yz(s,YOK);return}
  yz(s,'Kaydediliyor.');
- try{const r=db.doc('puanlar/'+ben),v=(await r.get()).data()||{},y={ad};for(const q of quiz)y[q.id]=sayi(v[q.id]);y[id]=Math.max(y[id],p);await r.set(y);sakla('takma-ad',ad);yz(s,'Eklendi. Tabloyu Hayranlar sayfasında görebilirsin.')}catch{yz(s,'Kaydedilemedi.',YOK)}
+ try{const v=await db.benim('puanlar')||{},y={ad};for(const q of quiz)y[q.id]=sayi(v[q.id]);y[id]=Math.max(y[id],p);await db.yaz('puanlar',y);sakla('takma-ad',ad);yz(s,'Eklendi. Tabloyu Hayranlar sayfasında görebilirsin.')}catch{yz(s,'Kaydedilemedi.',YOK)}
 };
 (async()=>{
- const kapali=()=>{yz($('oydurum'),'Oylama şu an kullanılamıyor.',YOK);yz($('mesajyok'),'Duvar şu an kullanılamıyor.');yz($('o-yok'),'Öneri kutusu şu an kullanılamıyor.');tabloBos('Tablo şu an kullanılamıyor.')};
- // Site kendi adresinde açılınca depo.js window.DEPO verir, önizlemede Claude'un ortak kaydı kullanılır
- const D=window.DEPO;if(D||!window.claude)YOK='Biraz sonra tekrar dene.';
- if(!D&&!window.claude?.use){kapali();return}
- const gec=setTimeout(kapali,10000);
- const [d,u]=await Promise.all(D?[D.db,D.user]:[claude.use('db'),claude.use('user')]).catch(()=>[]);
- if(!d){clearTimeout(gec);kapali();return}
- db=d;ben=await u?.id()??null;sahip=await u?.isOwner()??false;yonetici=sahip||(await u?.canEdit()??false);yazar=await u?.can('data.write')??null;
- const izle=(ad,f)=>db.collection(ad).limit(1000).onSnapshot(s=>{clearTimeout(gec);f(s.docs)},()=>{clearTimeout(gec);kapali()});
+ const kapali={oylar:()=>yz($('oydurum'),'Oylama şu an kullanılamıyor.',YOK),duvar:()=>yz($('mesajyok'),'Duvar şu an kullanılamıyor.'),oneriler:()=>yz($('o-yok'),'Öneri kutusu şu an kullanılamıyor.'),puanlar:()=>tabloBos('Tablo şu an kullanılamıyor.'),
+  katilim:()=>{},setlist:()=>yz($('sdurum'),'Tahminler şu an kullanılamıyor.',YOK),duello:()=>{dHata='Düello şu an kullanılamıyor.';duelloCiz()}};
+ try{db=window.DEPO;ben=await db.kimlik()}catch{Object.values(kapali).forEach(f=>f());return}
+ // Bir kez açılmış bölüm, sonraki yenileme başarısız olursa eldeki haliyle kalır
+ const izle=(ad,f)=>{let geldi=false;db.izle(ad,v=>{geldi=true;f(v)},()=>{if(!geldi)kapali[ad]()})};
  izle('oylar',oyCiz);izle('oneriler',x=>{oneriSatir=x;oneriCiz()});izle('duvar',x=>{satir=x;duvarCiz()});izle('puanlar',x=>{puanSatir=x;tabloCiz()});
+ izle('katilim',katil.gelen);izle('setlist',set.gelen);izle('duello',o=>{dSon=o;duelloCiz()});
 })();
 
 // Rozetler. Kazanma koşulu tarayıcıda tutulan kayıtlardan hesaplanır, kazanılan rozet bir daha gitmez.
@@ -949,7 +1161,10 @@ const rozet=[
  {id:'test',ad:'Aynadaki üye',nasil:'“Hangi manifest kızısın?” testini bitir.',s:kalp,c:'#43061f',t:'#ff8dbb',v:()=>!!sakla('test-bitti')},
  {id:'oy',ad:'Oyunu verdin',nasil:'Favori şarkına oy ver.',s:'<path d="m31 51 13 13 25-29" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>',c:'#d6006c',t:'#fff',v:()=>!!sakla('oy-verildi')},
  {id:'duvar',ad:'Duvarda izin var',nasil:'Hayran duvarına bir mesaj bırak.',s:'<path d="M36 31h28a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9H49L36 74V63a9 9 0 0 1-9-9V40a9 9 0 0 1 9-9z"/>',c:'#fff0a3',t:'#43061f',v:()=>!!sakla('duvar-yazildi')},
- {id:'dil4',ad:'Dört dilli',nasil:'Siteyi dört dilde de aç.',s:'Aa',c:'#ff8dbb',t:'#43061f',v:()=>(sakla('diller')||'').split(',').length>=4}];
+ {id:'dil4',ad:'Dört dilli',nasil:'Siteyi dört dilde de aç.',s:'Aa',c:'#ff8dbb',t:'#43061f',v:()=>(sakla('diller')||'').split(',').length>=4},
+ {id:'katil',ad:'Yerim hazır',nasil:'Bir turne konserinde “Ben de geliyorum”a bas.',s:'<path d="M24 36h52v9a6 6 0 0 0 0 12v9H24v-9a6 6 0 0 0 0-12z"/>',c:'#d6006c',t:'#fff',v:()=>!!sakla('katil')},
+ {id:'setlist',ad:'Setlist kâhini',nasil:'Setlist tahmininde 10 şarkının hepsini seç.',s:'<path d="M30 35h40M30 50h40M30 65h22" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>',c:'#43061f',t:'#fff0a3',v:()=>!!sakla('setlist-tam')},
+ {id:'duello',ad:'Taraf tuttun',nasil:'Haftanın düellosunda oy ver.',s:'VS',c:'#fff0a3',t:'#43061f',v:()=>!!sakla('duello-oy')}];
 const madalyon=(r,var_)=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="color:${var_?r.t:'#43061f'}"><g fill="${var_?r.c:'#ffc9dd'}">${[0,30,60].map(a=>`<rect x="13" y="13" width="74" height="74" rx="14" transform="rotate(${a} 50 50)"/>`).join('')}</g><g fill="currentColor" ${var_?'':'opacity=".45"'}>${r.s.startsWith('<')?r.s:`<text x="50" y="61" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="${r.s.length>2?24:32}">${r.s}</text>`}</g></svg>`;
 const rozetCiz=()=>{const v=js('rozetler');$('rozetlist').innerHTML=rozet.map(r=>{const g=typeof v[r.id]==='string'&&v[r.id];return`<li class="${g?'':'kilit'}">${madalyon(r,g)}<h2>${t(r.ad)}</h2><p>${t(r.nasil)}${g?`<small>${t('Kazandın')}</small>`:''}</p></li>`}).join('')};
 let toastSaat;
@@ -1007,7 +1222,7 @@ $('suralan').onclick=e=>{
 };
 
 // Paylaşım kartı: 1080×1920 görsel. Üye görselleri kartfoto.js içinden gelir, çünkü çizime ancak sayfanın içindeki veri konabilir.
-let kartVeri=null,indirici;
+let kartVeri=null;
 const kartFoto=()=>window.KARTFOTO?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='kartfoto.js';s.onload=ok;s.onerror=no;document.head.append(s)});
 const resim=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
 const kartCiz=async v=>{
@@ -1031,19 +1246,16 @@ const kartCiz=async v=>{
 const paylas=async v=>{
  const c=await kartCiz(v);kartVeri={blob:await new Promise(o=>c.toBlob(o,'image/png')),ad:v.ad+'.png'};
  $('k-img').src=c.toDataURL('image/png');
- const kayitYok=window.claude&&!indirici;$('k-indir').hidden=!!kayitYok;
- yz($('k-durum'),kayitYok?'Kaydetmek için görsele basılı tut ya da sağ tıkla.':'');
+ yz($('k-durum'),'');
  if(!$('kart').open)$('kart').showModal();
 };
-if(window.claude?.use)claude.use('downloads').then(d=>{indirici=d}).catch(()=>{});
 $('k-kapat').onclick=()=>$('kart').close();
 $('k-indir').onclick=async()=>{
  const{blob,ad}=kartVeri;
  try{
-  if(indirici)await indirici.save({filename:ad,data:blob});
-  else{const f=new File([blob],ad,{type:'image/png'});
-   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
-   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+  const f=new File([blob],ad,{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   yz($('k-durum'),'Görsel hazır, indirilenlere bak.');
  }catch(e){if(e?.name!=='AbortError')yz($('k-durum'),'İndirilemedi. Kaydetmek için görsele basılı tut ya da sağ tıkla.')}
 };
@@ -1057,7 +1269,7 @@ const araDizin=()=>[
  ...sirada.map(k=>({tur:'Konser',ad:t(k.sehir),alt:`${yaz(k,{day:'numeric',month:'long',year:'numeric'})}, ${k.salon}`,l:'biletler',h:k.gun,ek:`${k.sehir} ${k.ulke} ${t(k.ulke)} bilet ticket`})),
  ...tumGecmis.map(g=>({tur:'Geçmiş konser',ad:t(g[2]),alt:`${aralik(g)} ${g[0].slice(0,4)}, ${t(g[4])}`,l:'biletler',h:g[0],ek:`${g[2]} ${g[3]} ${t(g[3])} ${g[5]} ${t(g[5])}`})),
  ...haberler.map(n=>({tur:'Haber',ad:t(n[1]),alt:yaz({gun:n[0]},{day:'numeric',month:'long',year:'numeric'}),l:'haberler',h:n[1],ek:`${n[1]} ${n[2]} ${t(n[2])}`})),
- ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri']].map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
+ ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri']].map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
 let araSon=[];
 const araCiz=()=>{
  const k=sade($('ara-k').value).split(/\s+/).filter(Boolean);
@@ -1068,13 +1280,7 @@ const araCiz=()=>{
 $('ara-k').oninput=araCiz;
 $('ara-s').onclick=e=>{const a=e.target.closest('a');if(a)hedef=araSon[a.dataset.i].h||''};
 
-// Sayfa yeni sürüme geçerse yarım kalan quiz, test ve yazılmış mesaj korunur
-const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({oyun,tst,ad:$('d-ad').value,mesaj:$('d-mesaj').value,oneri:$('o-metin').value,tur:$('o-tur').selectedIndex}));
-const kur=d=>{
- const o=d?.oyun,q=o&&quiz.find(k=>k.id===o.id);oyun=q&&o.sira.every((n,i)=>q.sorular[n]&&o.sik[i].includes(q.sorular[n][1]))?o:null;ciz();
- if(d?.tst?.length){tst=d.tst;testCiz()}if(d?.ad)$('d-ad').value=d.ad;if(d?.mesaj)$('d-mesaj').value=d.mesaj;if(d?.oneri)$('o-metin').value=d.oneri;if(d?.tur>0)$('o-tur').selectedIndex=d.tur};
-ciz();testCiz();if(hot?.ready)hot.ready(kur);else if(hot?.data)kur(hot.data);
+ciz();testCiz();
 
 // Anasayfa ile üye sayfaları arasında geçiş
 let onceki='';
@@ -1092,10 +1298,11 @@ const ac=ilk=>{
  if(id==='gunun')gunCiz();
  if(id==='sureli'&&!sur)surCiz();
  if(id==='rozetler')rozetCiz();
+ if(id==='duello')duelloCiz();
  onceki=id;
  $('ana').hidden=!!(k||say);u.hidden=!k;
  for(const s of sayfalar)$(s).hidden=s!==id;
- document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['quiz','test','kartlar','gunun','sureli','rozetler'].includes(id)?'oyunlar':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['quiz','test','kartlar','gunun','sureli','rozetler','duello','setlist'].includes(id)?'oyunlar':id==='rehber'?'biletler':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const ak=document.querySelector('header [aria-current]');if(ak)ak.parentElement.scrollLeft=ak.offsetLeft-ak.parentElement.offsetLeft-60;
  if(say){scrollTo({top:0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
  if(!k){if(id==='ana')scrollTo({top:0,behavior:'instant'});else if(id&&$(id))$(id).scrollIntoView({behavior:'instant'});return}
@@ -1109,6 +1316,7 @@ const dilUygula=()=>{
  sabit.forEach(f=>f());veriCiz();ciz();testCiz();gunCiz();surCiz();rozetCiz();araCiz();haf.k.forEach((_,i)=>hafKart(i));
  for(const[el,p]of canli)el.isConnected?yz(el,...p):canli.delete(el);
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
+ katilCiz();setCiz();duelloCiz();
  const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);
 };
 $('dil').onchange=e=>{dil=e.target.value;sakla('dil',dil);const g=new Set((sakla('diller')||'').split(',').filter(d=>yerel[d]));g.add(dil);sakla('diller',[...g].join());dilUygula();rozetBak()};
@@ -1116,6 +1324,10 @@ dilUygula();rozetBak(true);
 addEventListener('hashchange',()=>ac());ac(true);
 
 const go=d=>$('line').scrollBy({left:d*286,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('tekrar').onclick=()=>window.ACILIS?.oyna();
+// Chrome kurulum izni verirse footer'daki düğme görünür
+let kurulum;addEventListener('beforeinstallprompt',e=>{e.preventDefault();kurulum=e;$('kur').hidden=false});
+$('kur').onclick=async()=>{await kurulum?.prompt();$('kur').hidden=true};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('line').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
 }

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//manifest hayran sitesi//TR
+BEGIN:VEVENT
+UID:2027-05-26@manifest-hayran-sitesi
+DTSTAMP:20261224T000000Z
+DTSTART:20270526T180000Z
+DURATION:PT2H
+SUMMARY:manifest\, Brüksel
+LOCATION:ING Arena\, Brüksel
+DESCRIPTION:Konser 20.00 (konser şehrinin saati)
+URL:https://ing.arena.brussels/en/show/manifest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:manifest konseri yarın
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
