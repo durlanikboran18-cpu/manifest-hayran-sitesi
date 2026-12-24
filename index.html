@@ -328,16 +328,19 @@ h1,h2,h3,.kat b{overflow-wrap:break-word}.facts dd{overflow-wrap:break-word;hyph
 footer .ekle{margin-top:22px}footer .ekle summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;text-decoration:underline;text-underline-offset:4px}footer .ekle summary::-webkit-details-marker{display:none}
 .duz{display:inline-flex;align-items:center;width:auto;height:auto;min-height:48px;padding:8px 24px;border-radius:24px;background:var(--hot);color:#fff;font:800 17px Figtree,sans-serif;margin-top:14px}.duz:hover{background:var(--wine);color:#fff}
 footer .duz:hover{background:#fff;color:var(--wine)}
-#acilis[open]{position:fixed;inset:0;display:block;overflow:hidden;background:var(--pink)}
+#acilis[open]{position:fixed;inset:0;display:block;overflow:hidden;background:#000;transition:opacity .45s}
+#acilis.ac-son{opacity:0;pointer-events:none}
 #acilis::backdrop{background:none}
-#acilis canvas{position:absolute;inset:0;width:100%;height:100%}
+#acilis img,#acilis video{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
+#acilis video{opacity:0}
+#acilis.ac-oynuyor video{opacity:1}
 #acilis button{width:auto;height:auto;font:800 17px/1.2 Figtree,sans-serif}
 .ac-alt{position:absolute;inset:auto 0 max(6dvh,24px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px}
 .ac-alt div,.ac-ust{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #acilis .ac-bas{font:800 clamp(20px,2.4vw,28px)/1.15 Unbounded,sans-serif;min-height:74px;padding:14px 38px;border-radius:37px;background:var(--butter);color:var(--wine)}
 #acilis .ac-bas:hover{background:#fff}
-#acilis .ac-yan{min-height:48px;padding:10px 22px;border-radius:24px;background:#fff;color:var(--wine)}
-#acilis .ac-yan:hover{background:var(--butter)}
+#acilis .ac-yan{min-height:48px;padding:10px 22px;border-radius:24px;background:rgba(0,0,0,.72);color:#fff}
+#acilis .ac-yan:hover{background:#fff;color:#000}
 #acilis :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ac-ust{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px}
 @media(max-width:1000px){.kats.dort{grid-template-columns:repeat(2,minmax(0,1fr))}.rozetler{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.tour{grid-template-columns:repeat(3,minmax(0,1fr))}}
