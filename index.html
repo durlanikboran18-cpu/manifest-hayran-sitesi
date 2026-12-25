@@ -385,7 +385,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 /* Karşılama: garaj sahnesi */
 .hero{position:relative;padding:0;min-height:min(860px,calc(100svh - 60px));display:grid;align-items:end;overflow:hidden;isolation:isolate}
 .hero video,.hero .durgun{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero picture{display:contents}
+.hero picture{position:absolute;inset:0;z-index:-2}
 .hero video{opacity:0;transition:opacity .6s}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#07050800 38%,#070508 96%)}
 .hero .in{padding-block:0 clamp(28px,5vw,64px);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
