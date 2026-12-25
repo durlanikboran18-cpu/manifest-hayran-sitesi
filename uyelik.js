@@ -6,7 +6,13 @@ const HATA={cok_deneme:'Çok fazla deneme oldu. Biraz bekleyip tekrar dene.',ad_
 const cagir=async(ad,v)=>{const r=await window.DEPO.uye(ad,v);if(r?.hata){if(r.hata==='giris_gerek')unut();throw Error(HATA[r.hata]||'Bir şey ters gitti. Biraz sonra tekrar dene.')}return r};
 const unut=()=>{jeton='';kip='giris';ben=null;acik=null;sakla('uye-jeton','');ustYaz();blogYukle();gelYukle()};
 const gir=r=>{jeton=r.jeton;ben={ad:r.ad,yetiskin:r.yetiskin};kod=r.kurtarma||'';sakla('uye-jeton',jeton);ustYaz();ciz();blogYukle();gelYukle();if(!kod&&donus){const d=donus;donus='';location.hash=d}};
-const ustYaz=()=>{$('uyelik-ad').textContent=ben?ben.ad:t('Giriş yap')};
+const ustYaz=()=>{
+ $('uyelik-ad').textContent=ben?ben.ad:t('Giriş yap');$('hesapac-ad').textContent=ben?ben.ad:t('Üye ol');
+ // Ana sayfadaki çağrı: üye olmayana iki düğme, üyeye selam
+ const c=$('uyecagri');
+ c.innerHTML=ben?`<b></b><a class="dugme ikinci" href="#hesap">${t('Hesabım')}</a><a class="dugme" href="#blog">${t('Bloga yaz')}</a>`:`<b>${t('Bloga yaz, gideceğin konseri işaretle.')}</b><a class="dugme" href="#hesap" data-kipac="yeni">${t('Üye ol')}</a><a class="dugme ikinci" href="#hesap" data-kipac="giris">${t('Giriş yap')}</a>`;
+ if(ben)c.querySelector('b').textContent=t('Merhaba {0}',ben.ad)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-kipac]');if(a&&!ben){kip=a.dataset.kipac;ciz()}});
 const hata=(e,x)=>{e.textContent=t(x.message in{}||Object.values(HATA).includes(x.message)?x.message:'Bağlantı kurulamadı. Biraz sonra tekrar dene.')};
 const alan=(id,ad,ek,not)=>`<label for="${id}">${t(ad)}<input id="${id}" ${ek} required>${not?`<small>${t(not)}</small>`:''}</label>`;
 
