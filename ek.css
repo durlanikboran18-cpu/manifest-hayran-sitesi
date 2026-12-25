@@ -240,3 +240,4 @@ header nav{gap:8px;overflow:visible}
 .hukuknav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hukuknav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid #ffffff38;color:#fff;font-weight:700;text-decoration:none}.hukuknav a:hover{border-color:var(--neon)}
 .metinsayfa .dugme{display:inline-flex;align-items:center;margin-top:16px;text-decoration:none}
 .metinsayfa p+p{margin-top:12px}
+:is(#gizlilik,#cerezler,#kosullar,#telif,#guvenlik) h1{font-size:clamp(34px,6vw,72px);overflow-wrap:normal}
