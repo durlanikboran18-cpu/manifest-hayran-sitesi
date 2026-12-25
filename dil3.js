@@ -157,7 +157,7 @@ Object.assign(window.DIL,{
 ],
 "Kullanım koşulları": [
 "Terms of use",
-"Nutzungsbedingungen",
+"Nutzungs­bedingungen",
 "Conditions d’utilisation"
 ],
 "Siteyi kullanırken geçerli olan kurallar.": [
