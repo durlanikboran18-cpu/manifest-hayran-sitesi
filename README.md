@@ -2,8 +2,8 @@
 
 Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme adımı yok; `index.html` bir web sunucusunda doğrudan açılır.
 
-- `index.html`: sayfalar, veriler (şarkılar, konserler, quiz soruları) ve kod
-- `dil.js`: İngilizce, Almanca ve Fransızca çeviriler
+- `index.html`: sayfaların iskeleti; `site.js`: veriler (şarkılar, konserler, quiz soruları) ve kod; `ek.css`: yeni arayüzün stilleri
+- `dil.js`, `dil2.js`: İngilizce, Almanca ve Fransızca çeviriler
 - `kartfoto.js`, `photos/`: üye görselleri
 - `depo.js`: oylar, duvar, puanlar ve öneriler için Supabase bağlantısı
 - `veritabani/veritabani.sql`: Supabase tarafında bir kez çalıştırılacak tablo ve işlevler
@@ -13,5 +13,13 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `acilis.js`, `acilis/`: yarış açılışı. 3B çizilmiş video ve üretilmiş ses, klipten parça içermez. `garaj.mp4` anasayfanın üstünde döner.
 - Üye kartları direksiyon sahnesinde döner. `photos/neon/`: parlaması resme işlenmiş kart yüzleri; telefonda canlı filtre çalıştırmamak için.
 - `yonetim.html`: duvar mesajlarını onaylama ve önerileri okuma. Şifresi Supabase'deki `manifest_ayar` tablosunda durur, bu depoya yazılmaz.
-- `takvim/`: konserlerin takvim dosyaları. `index.html` içindeki `konser` listesi değişirse bunlar da değişmeli.
+- `takvim/`: konserlerin takvim dosyaları. `site.js` içindeki `konser` listesi değişirse bunlar da değişmeli.
 - `veritabani/002-onay-ve-oylamalar.sql`: onay, katılım, setlist ve düello için ikinci veritabanı adımı.
+
+## Neon tünel sürümü (25 Aralık 2026)
+
+- `tunel.js`: ana sayfanın açılışındaki, kaydırdıkça ilerleyen yol (WebGL2, kütüphanesiz). Kare süresi uzarsa çözünürlüğü düşürür; WebGL2 yoksa ya da hareket azaltma açıksa düz liste gösterir.
+- `icerik.js`: tünel durakları, biyografiler, Big5 günlüğü, galeri albümleri ve şarkı bölümlerini kimin söylediği. Dağılım hayran etiketlerinden derlendi.
+- `soz.js`: "Kim söylüyor?" oyunu ve üye sayfasındaki ses haritası.
+- `uyelik.js`: giriş, blog ve girişli konser işaretleme. `depo.js` içindeki `uyelikAcik` true olana kadar görünmez. Önce `veritabani/003-uyelik-blog.sql` çalıştırılmalı.
+- Sayfada satır içi betik yok; `index.html` başındaki içerik güvenlik kuralı yalnız sitenin kendi betiklerine izin verir.

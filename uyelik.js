@@ -1,0 +1,74 @@
+// Üyelik, blog ve "Ben de geliyorum". E-posta istenmez: kullanıcı adı, şifre ve doğum yılı yeter.
+// Şifre tarayıcıda tutulmaz. Yetki her istekte veritabanında denetlenir, buradaki kontroller yalnız kolaylık içindir.
+window.UYELIK=({$,t,yerel,dil,yaz,adet,kizlar,rozetBak,sakla})=>{
+let jeton=sakla('uye-jeton')||'',ben=null,kod='',kip='giris',yazilar=null,acik=null,gelen=null,donus='';
+const HATA={cok_deneme:'Çok fazla deneme oldu. Biraz bekleyip tekrar dene.',ad_uygun_degil:'Kullanıcı adı 3-20 karakter olmalı. Harf, rakam, nokta ve alt çizgi kullanabilirsin.',sifre_zayif:'Şifre en az 10 karakter olmalı, kullanıcı adını içermemeli.',yil:'Doğum yılını kontrol et.',yas:'Üye olmak için en az 14 yaşında olmalısın. Siteyi üye olmadan da gezebilirsin.',ad_alinmis:'Bu kullanıcı adı alınmış.',giris_yanlis:'Kullanıcı adı ya da şifre yanlış.',kurtarma_yanlis:'Kullanıcı adı ya da kurtarma kodu yanlış.',giris_gerek:'Oturumun kapanmış, tekrar gir.',yazi_uygun_degil:'Başlık en az 3, yazı en az 40 karakter olmalı.',gunluk_sinir:'Bir günde en fazla üç yazı gönderebilirsin.'};
+const cagir=async(ad,v)=>{const r=await window.DEPO.uye(ad,v);if(r?.hata){if(r.hata==='giris_gerek')unut();throw Error(HATA[r.hata]||'Bir şey ters gitti. Biraz sonra tekrar dene.')}return r};
+const unut=()=>{jeton='';ben=null;acik=null;sakla('uye-jeton','');ustYaz();blogYukle();gelYukle()};
+const gir=r=>{jeton=r.jeton;ben={ad:r.ad,yetiskin:r.yetiskin};kod=r.kurtarma||'';sakla('uye-jeton',jeton);ustYaz();ciz();blogYukle();gelYukle();if(!kod&&donus){const d=donus;donus='';location.hash=d}};
+const ustYaz=()=>{$('uyelik-ad').textContent=ben?ben.ad:t('Giriş yap')};
+const hata=(e,x)=>{e.textContent=t(x.message in{}||Object.values(HATA).includes(x.message)?x.message:'Bağlantı kurulamadı. Biraz sonra tekrar dene.')};
+const alan=(id,ad,ek,not)=>`<label for="${id}">${t(ad)}<input id="${id}" ${ek} required>${not?`<small>${t(not)}</small>`:''}</label>`;
+
+// Hesap sayfası
+const ciz=()=>{
+ const k=$('hesapalan');
+ if(kod){k.innerHTML=`<div class="form dar"><h2>${t('Kurtarma kodunu sakla')}</h2><p>${t('Şifreni unutursan hesabına yalnız bu kodla dönebilirsin. Ekran görüntüsünü al ya da bir yere yaz. Bir daha gösterilmez.')}</p><output class="kodkutu">${kod.match(/.{1,5}/g).join('-')}</output><button type="button" class="dugme" data-kod>${t('Sakladım, devam et')}</button></div>`;return}
+ if(ben){k.innerHTML=`<div class="form dar"><h2></h2><p>${t(ben.yetiskin?'Hesabın 18 yaş üstü olarak kayıtlı.':'Hesabın 18 yaş altı olarak kayıtlı. Yazı yazabilir ve konser işaretleyebilirsin.')}</p><div class="islem"><a href="#blog">${t('Bloga git')}</a><a href="#biletler">${t('Konserlere git')}</a><button type="button" data-cik>${t('Çıkış yap')}</button></div><details class="silme"><summary>${t('Hesabımı sil')}</summary><form id="silform"><p>${t('Hesabın, yazıların ve konser işaretlerin hemen ve kalıcı olarak silinir.')}</p>${alan('h-sil','Şifren','type="password" autocomplete="current-password" maxlength="72"')}<button class="dugme">${t('Kalıcı olarak sil')}</button></form></details><p class="durum" role="status" id="h-durum"></p></div>`;
+  k.querySelector('h2').textContent=t('Merhaba {0}',ben.ad);
+  $('silform').onsubmit=e=>gonder(e,async()=>{await cagir('uye_sil',{p_jeton:jeton,p_sifre:$('h-sil').value});unut();ciz()});return}
+ const y=new Date().getFullYear();
+ k.innerHTML=`<div class="dar"><div class="sekme" role="group" aria-label="${t('Üyelik')}"><button type="button" data-kip="giris" aria-pressed="${kip==='giris'}">${t('Giriş yap')}</button><button type="button" data-kip="yeni" aria-pressed="${kip==='yeni'}">${t('Üye ol')}</button></div>
+ <form class="form" id="hesapform">${alan('h-ad','Kullanıcı adı','maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"',kip==='yeni'?'Gerçek adını kullanma. Blogda bu ad görünür.':'')}
+ ${kip==='kurtar'?alan('h-kod','Kurtarma kodu','maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false"'):''}
+ ${alan('h-sifre',kip==='kurtar'?'Yeni şifre':'Şifre',`type="password" maxlength="72" autocomplete="${kip==='giris'?'current':'new'}-password"`,kip==='giris'?'':'En az 10 karakter. Başka sitede kullanmadığın bir şifre seç.')}
+ ${kip==='yeni'?alan('h-yil','Doğum yılın',`type="number" inputmode="numeric" min="1920" max="${y}"`,'Yalnız yaş sınırı için tutulur, kimse görmez.'):''}
+ <button class="dugme">${t({giris:'Giriş yap',yeni:'Üye ol',kurtar:'Şifreyi yenile'}[kip])}</button>${kip==='yeni'?`<p>${t('Üye olarak gizlilik notunu okuduğunu kabul edersin.')} <a href="#gizlilik">${t('Gizlilik notu')}</a></p>`:kip==='giris'?`<button type="button" class="yazidugme" data-kip="kurtar">${t('Şifremi unuttum')}</button>`:''}<p class="durum" role="status" id="h-durum"></p></form></div>`;
+ $('hesapform').onsubmit=e=>gonder(e,async()=>{
+  const a=$('h-ad').value.trim(),s=$('h-sifre').value;
+  gir(await(kip==='giris'?cagir('giris',{p_ad:a,p_sifre:s}):kip==='yeni'?cagir('uye_ol',{p_ad:a,p_sifre:s,p_yil:+$('h-yil').value}):cagir('sifre_yenile',{p_ad:a,p_kurtarma:$('h-kod').value.replace(/[^0-9a-f]/gi,''),p_sifre:s})))});
+};
+const gonder=async(e,f)=>{e.preventDefault();const b=e.target.querySelector('.dugme'),d=$('h-durum');b.disabled=true;d.textContent=t('Bekle.');try{await f()}catch(x){b.disabled=false;hata(d,x)}};
+$('hesapalan').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if('kip'in b.dataset){kip=b.dataset.kip;ciz()}
+ else if('kod'in b.dataset){kod='';ciz();if(donus){const d=donus;donus='';location.hash=d}}
+ else if('cik'in b.dataset){const j=jeton;unut();ciz();window.DEPO.uye('cikis',{p_jeton:j}).catch(()=>{})}};
+const girisIste=d=>{donus=d;kip='giris';location.hash='hesap';ciz();$('h-durum').textContent=t('Devam etmek için giriş yap ya da üye ol.')};
+
+// Blog. Yazıların hepsi textContent ile basılır, kullanıcı metni hiçbir yerde HTML olmaz
+const e_=(ad,s,sinif)=>{const x=document.createElement(ad);if(s)x.textContent=s;if(sinif)x.className=sinif;return x};
+const gun=z=>new Date(z).toLocaleDateString(yerel[dil()],{day:'numeric',month:'long',year:'numeric'});
+const blogCiz=()=>{
+ const l=$('bloglist'),f=$('blogyaz');
+ f.innerHTML=ben?`<form class="form" id="yaziform"><h2>${t('Yazını yaz')}</h2><label for="y-baslik">${t('Başlık')}<input id="y-baslik" maxlength="90" minlength="3" required></label><label for="y-konu">${t('Konu')}<select id="y-konu">${['Konser anısı','Şarkı ve klip','Üyeler','Diğer'].map(k=>`<option value="${k}">${t(k)}</option>`).join('')}</select></label><label for="y-metin">${t('Yazın')}<textarea id="y-metin" maxlength="5000" minlength="40" required></textarea></label><fieldset class="kimlik"><legend>${t('Yazının üstünde ne yazsın?')}</legend><label><input type="radio" name="y-kim" value="0" checked><span>${t('Kullanıcı adım')}</span></label><label><input type="radio" name="y-kim" value="1"><span>${t('Anonim')}</span></label></fieldset><p>${t('Anonim yazıda adını ziyaretçiler görmez, yalnız site yönetimi görebilir. Yazılar onaylanınca yayına girer.')}</p><button class="dugme">${t('Onaya gönder')}</button><p class="durum" role="status" id="y-durum"></p></form>`:`<div class="form"><h2>${t('Sen de yaz')}</h2><p>${t('Yazıları herkes okuyabilir, yalnız üyeler yazabilir. Üyelik ücretsiz, e-posta istemiyoruz.')}</p><button type="button" class="dugme" data-gir>${t('Giriş yap ya da üye ol')}</button></div>`;
+ const s=f.querySelector('form');if(s)s.onsubmit=async e=>{e.preventDefault();const b=s.querySelector('.dugme'),d=$('y-durum');b.disabled=true;d.textContent=t('Gönderiliyor.');
+  try{await cagir('yazi_yaz',{p_jeton:jeton,p_baslik:$('y-baslik').value,p_metin:$('y-metin').value,p_konu:$('y-konu').value,p_anonim:s.querySelector('[name=y-kim]:checked').value==='1'});sakla('blog-yazdi',1);await blogYukle();$('y-durum').textContent=t('Yazın onaya gönderildi. Aşağıda yalnız sen görüyorsun.');rozetBak()}
+  catch(x){b.disabled=false;if($('y-durum'))hata($('y-durum'),x)}};
+ listeCiz();
+};
+const listeCiz=()=>{
+ const l=$('bloglist');
+ if(!yazilar){l.replaceChildren(e_('p',t(yazilar===null?'Yazılar yükleniyor.':'Yazılar şu an açılamıyor. Biraz sonra tekrar dene.')));return}
+ if(!yazilar.length){l.replaceChildren(e_('p',t('Henüz yazı yok. İlk yazıyı sen yazabilirsin.')));return}
+ l.replaceChildren(...yazilar.map(y=>{
+  const a=e_('article','',acik===y.id?'acik':''),b=e_('h3'),u=e_('p','','kunye'),m=e_('p',acik===y.id||y.metin.length<=220?y.metin:y.metin.slice(0,200).trimEnd()+'…','govde'),d=e_('div','','islem');
+  b.textContent=y.baslik;u.textContent=[t(y.konu),y.ad||t('Anonim'),gun(y.zaman)].join(' · ');
+  if(!y.onay)a.append(e_('span',t('Onay bekliyor'),'bekler'));
+  a.append(b,u,m);
+  if(y.metin.length>220){const o=e_('button',t(acik===y.id?'Kapat':'Devamını oku'));o.type='button';o.onclick=()=>{acik=acik===y.id?null:y.id;listeCiz()};d.append(o)}
+  if(y.benim){const s=e_('button',t('Sil'));s.type='button';let emin=false;s.onclick=async()=>{if(!emin){emin=true;s.textContent=t('Silmek için tekrar tıkla');return}s.disabled=true;try{await window.DEPO.uye('yazi_sil',{p_jeton:jeton,p_id:y.id});blogYukle()}catch{s.disabled=false}};d.append(s)}
+  if(d.children.length)a.append(d);return a}));
+};
+const blogYukle=async()=>{try{yazilar=await cagir('yazilar',{p_jeton:jeton||null})}catch{yazilar=yazilar||undefined}blogCiz()};
+$('blogyaz').addEventListener('click',e=>{if(e.target.closest('[data-gir]'))girisIste('blog')});
+
+// Ben de geliyorum
+const gelCiz=()=>{for(const b of document.querySelectorAll('[data-gel]')){const g=b.dataset.gel,v=!!gelen?.benim.includes(g),n=gelen?.say[g]||0;b.setAttribute('aria-pressed',v);b.disabled=!gelen;b.querySelector('span').textContent=t(v?'Geliyorum':'Ben de geliyorum');document.querySelector(`[data-gelen="${g}"]`).textContent=n?adet(n,'hayran geliyor'):''}
+ if(gelen?.benim.length){sakla('katil',1);rozetBak()}};
+const gelYukle=async()=>{try{gelen=await cagir('gelenler',{p_jeton:jeton||null})}catch{}gelCiz()};
+$('bilet').addEventListener('click',async e=>{const b=e.target.closest('[data-gel]');if(!b||!gelen)return;if(!ben){girisIste('biletler');return}
+ const g=b.dataset.gel,v=!gelen.benim.includes(g);b.disabled=true;$('gdurum').textContent='';try{await cagir('gel',{p_jeton:jeton,p_konser:g,p_var:v});await gelYukle()}catch(x){hata($('gdurum'),x);gelCiz()}});
+
+(async()=>{if(jeton)try{ben=await window.DEPO.uye('ben',{p_jeton:jeton});if(!ben){jeton='';sakla('uye-jeton','')}}catch{}ustYaz();ciz();blogYukle();gelYukle()})();
+return{ciz:()=>{ustYaz();ciz();blogCiz();gelCiz()}};
+};

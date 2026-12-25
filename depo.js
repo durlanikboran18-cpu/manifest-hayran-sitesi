@@ -1,12 +1,13 @@
-// Ortak bölümlerin (oylar, duvar, puanlar, öneriler, katılım, setlist, düello) veritabanı bağlantısı.
+// Ortak bölümlerin (oylar, duvar, puanlar, öneriler, setlist, düello, üyelik, blog) veritabanı bağlantısı.
 // Buraya yalnız herkese açık (publishable) anahtar yazılır, gizli anahtar asla.
 {
 const ADRES='https://tjckidaimyixqbfrched.supabase.co',ANAHTAR='sb_publishable_7L56zLyjEjV5cRvE_y_WTw_BCC7o41d';
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-// Üyelik yok: her tarayıcı kendine rastgele bir anahtar üretir, kayıtlar bu anahtarın özetine bağlanır
+// Oylar ve duvar üyelik istemez: her tarayıcı kendine rastgele bir anahtar üretir, kayıtlar bu anahtarın özetine bağlanır
 let gizli;try{gizli=localStorage.getItem('ziyaretci')}catch{}
 if(!/^[0-9a-f]{64}$/.test(gizli||'')){gizli=hex(crypto.getRandomValues(new Uint8Array(32)));try{localStorage.setItem('ziyaretci',gizli)}catch{}}
-const cagir=async(ad,v)=>{const r=await fetch(`${ADRES}/rest/v1/rpc/manifest_${ad}`,{method:'POST',headers:{apikey:ANAHTAR,'Content-Type':'application/json'},body:JSON.stringify({p_anahtar:gizli,...v})});if(!r.ok)throw Error(await r.text());const m=await r.text();return m?JSON.parse(m):null};
+const istek=async(ad,v)=>{const r=await fetch(`${ADRES}/rest/v1/rpc/manifest_${ad}`,{method:'POST',headers:{apikey:ANAHTAR,'Content-Type':'application/json'},body:JSON.stringify(v)});if(!r.ok)throw Error(await r.text());const m=await r.text();return m?JSON.parse(m):null};
+const cagir=(ad,v)=>istek(ad,{p_anahtar:gizli,...v});
 const sayilan=['oylar','katilim','setlist','duello'];
 // Kayıt listesi [{id,veri}] ya da sayılan türlerde {toplam,say:{seçenek:adet},benim:[...]}
 const oku=t=>cagir(sayilan.includes(t)?'say':'oku',{p_tur:t});
@@ -14,6 +15,9 @@ const dinleyen={},yenile=async t=>{const l=dinleyen[t];if(!l)return;try{const v=
 // Başkalarının yazdıkları, sekme açıkken dakikada bir yenilenir
 setInterval(()=>{if(!document.hidden)Object.keys(dinleyen).forEach(yenile)},60000);
 window.DEPO={
+ // Üyelik tabloları kurulunca true olur (tasima: veritabani-3-uyelik.sql)
+ uyelikAcik:false,
+ uye:istek,
  kimlik:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(gizli)).then(hex),
  benim:async t=>{const id=await DEPO.kimlik();return(await oku(t)).find(d=>d.id===id)?.veri},
  yaz:async(t,v)=>{await cagir('yaz',{p_tur:t,p_veri:v});await yenile(t)},
