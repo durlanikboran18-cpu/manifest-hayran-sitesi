@@ -104,35 +104,35 @@ const sirada=konser.filter(k=>gunu(k)>=bugun).sort((a,b)=>gunu(a)-gunu(b));
 const yaz=(k,o)=>gunu(k).toLocaleDateString(yerel[dil],o);
 // Bağlantı eklemek için: yt alanına YouTube, sp alanına Spotify adresini yaz. Boş olan buton kesik çizgili durur.
 const tekli=[
- {ad:'Tralala',not:'9 Ekim 2026. İlk İngilizce şarkıları.',yt:'',sp:''},
- {ad:'Toz Pembe',not:'3 Temmuz 2026',yt:'',sp:''},
- {ad:'Hileli',not:'8 Mayıs 2026, Ajda Pekkan ile',yt:'',sp:''},
- {ad:'Daha İyi',not:'3 Nisan 2026',yt:'',sp:''},
- {ad:'Başrol Sensin',not:'13 Şubat 2026, birinci yıla özel',yt:'',sp:''},
- {ad:'Amatör',not:'5 Aralık 2025',yt:'',sp:''},
- {ad:'Rüya',not:'2 Ekim 2025, Winx Club için',yt:'',sp:''}];
+ {ad:'Tralala',not:'9 Ekim 2026. İlk İngilizce şarkıları.',yt:'https://www.youtube.com/watch?v=0rW7Fbm4S7g',sp:'https://open.spotify.com/track/6hPPwiXH4Y4kmc121v9Fdg'},
+ {ad:'Toz Pembe',not:'3 Temmuz 2026',yt:'https://www.youtube.com/watch?v=0pg0raFMNIU',sp:'https://open.spotify.com/track/24CSPGkF9QB1zW07dgtZhr'},
+ {ad:'Hileli',not:'8 Mayıs 2026, Ajda Pekkan ile',yt:'https://www.youtube.com/watch?v=kXKhNI4DLHM',sp:'https://open.spotify.com/track/4eBE6hpwm7aJxIY4iwgwU8'},
+ {ad:'Daha İyi',not:'3 Nisan 2026',yt:'https://www.youtube.com/watch?v=vso1LpaQRbo',sp:'https://open.spotify.com/track/2AhfH5OG1o12XEqGZUgEPT'},
+ {ad:'Başrol Sensin',not:'13 Şubat 2026, birinci yıla özel',yt:'https://www.youtube.com/watch?v=ICfGdpZCE1Q',sp:'https://open.spotify.com/track/7JOZ88jJbmx9TIzpPJBCqi'},
+ {ad:'Amatör',not:'5 Aralık 2025',yt:'https://www.youtube.com/watch?v=JzH6uWBtC3I',sp:'https://open.spotify.com/track/4yHSp3OunMQmvSbIgy2Hhm'},
+ {ad:'Rüya',not:'2 Ekim 2025, Winx Club için',yt:'https://www.youtube.com/watch?v=nB0Kdt_QQ-w',sp:'https://open.spotify.com/track/67AMcEV9GTOlxs1NAvUDiU'}];
 const album=[
- {ad:'Intro',sure:'1:10',yt:'',sp:''},
- {ad:'Snap',sure:'2:57',yt:'',sp:''},
- {ad:'KTS',sure:'2:46',yt:'',sp:''},
- {ad:'Arıyo',sure:'2:23',yt:'',sp:''},
- {ad:'Manifest',sure:'2:55',yt:'',sp:''},
- {ad:'Zehir',sure:'3:03',yt:'',sp:''},
- {ad:'Hayır',sure:'2:16',yt:'',sp:''},
- {ad:'Zamansızdık',sure:'2:56',yt:'',sp:''},
- {ad:'Yaşanacaksa',sure:'2:58',yt:'',sp:''},
- {ad:'Durma',sure:'3:11',yt:'',sp:''},
- {ad:'Outro',sure:'1:31',yt:'',sp:''}];
+ {ad:'Intro',sure:'1:10',yt:'https://www.youtube.com/watch?v=DxC98ouZLyk',sp:'https://open.spotify.com/track/33FtAlhNqBJspxmF8hf4vv'},
+ {ad:'Snap',sure:'2:57',yt:'https://www.youtube.com/watch?v=KyQCrV-z4_A',sp:'https://open.spotify.com/track/2mW1SMo4VbI2MFCTKOBZ6W'},
+ {ad:'KTS',sure:'2:46',yt:'https://www.youtube.com/watch?v=yRqJ6gbkBA0',sp:'https://open.spotify.com/track/0rFE7maWOD4JFeG1wukeiB'},
+ {ad:'Arıyo',sure:'2:23',yt:'https://www.youtube.com/watch?v=yQ9lXHfv9Yg',sp:'https://open.spotify.com/track/2tn5ROyAtMeBg4NCQMTTnD'},
+ {ad:'Manifest',sure:'2:55',yt:'https://www.youtube.com/watch?v=fbelrTRlls8',sp:'https://open.spotify.com/track/6FGbxOWr2PhOHd6N06nafP'},
+ {ad:'Zehir',sure:'3:03',yt:'https://www.youtube.com/watch?v=xM4Msflqxi0',sp:'https://open.spotify.com/track/1bV9ZIvvlsv68FFX5pBNk7'},
+ {ad:'Hayır',sure:'2:16',yt:'https://www.youtube.com/watch?v=dCkigRZ9HxM',sp:'https://open.spotify.com/track/6p0FgOOuvcXcmTM5ZcESDY'},
+ {ad:'Zamansızdık',sure:'2:56',yt:'https://www.youtube.com/watch?v=TWo7ktEPxSg',sp:'https://open.spotify.com/track/7qrXYKwZWOMdnrxN0HKm5x'},
+ {ad:'Yaşanacaksa',sure:'2:58',yt:'https://www.youtube.com/watch?v=zuP6l1oA3Ro',sp:'https://open.spotify.com/track/4j2rg6pHWZJVpJy1AwRpdl'},
+ {ad:'Durma',sure:'3:11',yt:'https://www.youtube.com/watch?v=kW9n1gj67LI',sp:'https://open.spotify.com/track/7DdaOC7YluLkwzSrpkPfA5'},
+ {ad:'Outro',sure:'1:31',yt:'https://www.youtube.com/watch?v=ME-aw9zFMiw',sp:'https://open.spotify.com/track/0vEYBkV3DplIMNE3TSDg7Z'}];
 const remiks=[
- {ad:'pVg (manifest Live Remix)',not:'24 Temmuz 2026, Motive ve Pango ile',yt:'',sp:''},
- {ad:'Zehir (Arem & Arman Remix)',not:'6 Mart 2026',yt:'',sp:''},
- {ad:'Manifest (Arem & Arman Remix)',not:'27 Şubat 2026',yt:'',sp:''},
- {ad:'Amateur',not:'19 Aralık 2025, Amatör’ün İngilizcesi',yt:'',sp:''},
- {ad:'Rampapapam (Arem & Arman Remix)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'',sp:''},
- {ad:'Arıyo (Zeki Arkun Remix)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'',sp:''},
- {ad:'Zehir (Motive Remix)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'',sp:''},
- {ad:'Hayır (AYDEED Remix)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'',sp:''},
- {ad:'Outro (Extended Version)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'',sp:''}];
+ {ad:'pVg (manifest Live Remix)',not:'24 Temmuz 2026, Motive ve Pango ile',yt:'https://www.youtube.com/watch?v=EQQNb4iJVIk',sp:'https://open.spotify.com/track/2cUZpjUvGWtVrMMEUrx1YP'},
+ {ad:'Zehir (Arem & Arman Remix)',not:'6 Mart 2026',yt:'https://www.youtube.com/watch?v=KyQnG5DHk2Q',sp:'https://open.spotify.com/track/7sqVyROuBW4xQc2ANlCLHJ'},
+ {ad:'Manifest (Arem & Arman Remix)',not:'27 Şubat 2026',yt:'https://www.youtube.com/watch?v=Tb8tp104XAc',sp:'https://open.spotify.com/track/4pILSItkwkqcWhrOrtuoYB'},
+ {ad:'Amateur',not:'19 Aralık 2025, Amatör’ün İngilizcesi',yt:'https://www.youtube.com/watch?v=l6mhoQvoKE8',sp:'https://open.spotify.com/track/1LJ8ODaoio5lJMgtXzALMw'},
+ {ad:'Rampapapam (Arem & Arman Remix)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'https://www.youtube.com/watch?v=oufzkdej2OA',sp:'https://open.spotify.com/track/34qxgccEwlGGQpcjQu85nu'},
+ {ad:'Arıyo (Zeki Arkun Remix)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'https://www.youtube.com/watch?v=ARmwemnsAFE',sp:'https://open.spotify.com/track/2BxB3WQ5hCsGvwkAxhnNNI'},
+ {ad:'Zehir (Motive Remix)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'https://www.youtube.com/watch?v=FlhZsk9ZU3E',sp:'https://open.spotify.com/track/2OCqhgRAssguuVopUMfGL8'},
+ {ad:'Hayır (AYDEED Remix)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'https://www.youtube.com/watch?v=wvzXUBmOs8Q',sp:'https://open.spotify.com/track/2mr8pfdWBahxZHGyyB9xdu'},
+ {ad:'Outro (Extended Version)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'https://www.youtube.com/watch?v=Gzgik5eAPrY',sp:'https://open.spotify.com/track/658uSzuSa48lcD6fiWFwjT'}];
 // Soru eklemek için ilgili kategorinin sorular listesine satır ekle: [soru, doğru cevap, [üç yanlış], açıklama]
 // Her oyunda 10 soru gelir, önce çözülmemiş olanlar. Soru ve cevaplar düz metindir.
 const sayfalar=['kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist'];

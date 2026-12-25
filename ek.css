@@ -241,3 +241,7 @@ header nav{gap:8px;overflow:visible}
 .metinsayfa .dugme{display:inline-flex;align-items:center;margin-top:16px;text-decoration:none}
 .metinsayfa p+p{margin-top:12px}
 :is(#gizlilik,#cerezler,#kosullar,#telif,#guvenlik) h1{font-size:clamp(28px,6vw,72px);line-height:1.05;hyphens:auto;overflow-wrap:break-word}
+/* Şarkı linkleri */
+.go a[href*="youtube.com"]{background:#d3002b!important;color:#fff!important}.go a[href*="youtube.com"]:hover{background:#ff5c78!important;color:#2a0006!important}
+.go a[href*="spotify.com"]{background:#1ed760!important;color:#04210d!important}.go a[href*="spotify.com"]:hover{background:#8df0b0!important;color:#04210d!important}
+#sarkilar .back{margin-bottom:18px}
