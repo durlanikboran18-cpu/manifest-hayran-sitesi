@@ -427,7 +427,7 @@ let en=innerWidth;addEventListener('resize',()=>{if(en===innerWidth)return;en=in
 // Galeri: albüm kapakları, sonra albümün içi (#album-wembley gibi)
 let albumId='';
 const sahneCiz=c=>{const r=ICERIK.neon;return`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0d0911" d="M0 0h400v300H0z"/>${[-60,-25,10,45].map((a,i)=>`<path d="M${120+i*55} 0 ${40+i*70+a} 230h${70}z" fill="${r[(c+i)%6]}" opacity=".32"/>`).join('')}<path d="M0 225h400v75H0z" fill="#050306"/>${Array.from({length:40},(_,i)=>`<circle cx="${i*10.300}" cy="${232+(i*37%17)}" r="8" fill="#050306"/><path d="M${i*10.300} ${226+(i*37%17)}v-${8+i*29%14}" stroke="${r[(i+c)%6]}" stroke-width="2.500" stroke-linecap="round"/>`).join('')}</svg>`};
-const kucuk=(v,b)=>`<img src="https://i.ytimg.com/vi/${v}/${b||'hqdefault'}.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+const kucuk=(v,b)=>`<img src="https://i.ytimg.com/vi/${v}/${b||'hq720'}.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">`;
 const galeriCiz=()=>{
  const A=ICERIK.album,a=A.find(x=>x.id===albumId),g=galeri.find(x=>x.id===albumId),k=$('galerialan');
  $('galerigeri').textContent=t(a||g?'Tüm albümlere dön':'Anasayfaya dön');$('galerigeri').href=a||g?'#galeri':'#ana';

@@ -69,32 +69,32 @@ big5:[
 
 // Galeri: v listesindeki videolar YouTube'dan gömülür. Kendi fotoğrafını eklemek için foto listesine {yol,yazi} yaz.
 album:[
- {id:'wembley',ad:'Wembley',tarih:'16 Ekim 2026',yer:'OVO Arena Wembley, Londra',ani:'Wembley konserinden bir anı',c:1,v:[['L3FF8CAhMd4','Konserin tamamı'],['v7aVuN7NTlU','Bir hayranın Wembley günlüğü'],['25y1kkRpQn8','Wembley duyurusu']]},
+ {id:'wembley',ad:'Wembley',tarih:'16 Ekim 2026',yer:'OVO Arena Wembley, Londra',ani:'Wembley konserinden bir anı',c:1,v:[['xZGDIMGd0zw','Tralala'],['3llakrvC5fo','Wannabe'],['pGA-Fn44PlQ','Hileli, davul kamerası'],['v7aVuN7NTlU','Bir hayranın Wembley günlüğü'],['25y1kkRpQn8','Wembley Arena’da ilk kez']]},
  {id:'sunnyhill',ad:'Sunny Hill',tarih:'31 Temmuz 2026',yer:'Priştine, Kosova',ani:'Sunny Hill Festivali’nden bir anı',c:2,v:[['sf5d_cBXADM','Festival günlüğü'],['anCfzA9ggFc','Festival yolculuğu ve Dua Lipa ile buluşma']]},
  {id:'rotterdam',ad:'Rotterdam',tarih:'13 Haziran 2026',yer:'Ahoy, RTM Stage',ani:'Rotterdam konserinden bir anı',c:4,v:[['Y-5uBT9bgTw','Giriş ve Hileli'],['CiPy3h2AYcA','Rotterdam konserinden'],['zpCD6xo60DM','Rotterdam konserinden, ikinci video']]},
- {id:'ulker',ad:'Ülker Arena',tarih:'15 Mayıs 2026',yer:'Dört gece, İstanbul',ani:'Ülker Arena gecelerinden bir anı',c:3,v:[['y-cYup4QeEU','Ülker Arena performansı'],['J87CWQTum6Q','Manifest, 16 Mayıs gecesi']]},
+ {id:'ulker',ad:'Ülker Arena',tarih:'15 Mayıs 2026',yer:'Dört gece, İstanbul',ani:'Ülker Arena gecelerinden bir anı',c:3,v:[['J87CWQTum6Q','Manifest, 16 Mayıs gecesi'],['y-cYup4QeEU','Ülker Arena performansı']]},
  {id:'yenikapi',ad:'İstanbul Festivali',tarih:'1 Ağustos 2025',yer:'Festival Park Yenikapı',ani:'Yenikapı’daki açılış gecesinden bir anı',c:5,v:[['QhxQhUiMeYM','Konser özeti'],['VZVWHpt5_2w','Sahneye çıkış']]},
  {id:'harbiye',ad:'Harbiye',tarih:'19 Temmuz 2025',yer:'Cemil Topuzlu Açıkhava Tiyatrosu',ani:'Harbiye konserinden bir anı',c:0,v:[['K0SFVSWhWC0','KTS, canlı']]},
  {id:'ilk',ad:'İlk konser',tarih:'16 Şubat 2025',yer:'Jolly Joker Arena, İstanbul',ani:'İlk konserden bir anı',c:2,v:[['HBD16PG2Ip0','Kulisten ilk konser günlüğü'],['L_jZlQN44_M','İlk konserden kısa görüntü']]},
  {id:'canli',ad:'Canlı performanslar',tarih:'',yer:'Farklı sahnelerden',ani:'Sahneden bir an',c:1,v:[['4OlFc3dYMOE','Açılış gösterisi ve Toz Pembe'],['Y5sJo76ZORg','Zamansızdık, Arıyo ve Hayır karışımı'],['JKnMqwZRi_M','Kenan Doğulu ile Çakkıdı'],['Bru0JU3W4zk','Toz Pembe'],['Z8kB4gTUto4','Daha İyi']]},
- {id:'big5',ad:'Big5 günleri',tarih:'30 Ocak 2025',yer:'Yarışmadan',ani:'Big5 günlerinden bir anı',c:4,v:[['HOc4AworevQ','Zamansızdık, altı kişiyle ilk kez']]}],
+ {id:'big5',ad:'Big5 günleri',tarih:'30 Ocak 2025',yer:'Yarışmadan',ani:'Big5 günlerinden bir anı',c:4,v:[['3jKQ6qzu_tY','Sueda ve Zeynep’ten canlı rap'],['2xEd8SOX-jA','Salla, B grubu'],['XJa_GYmC_jk','Speed Up']]}],
 
 // Hangi bölümü kim söylüyor. Harfler: S Sueda, H Hilal, L Lidya, M Mina, Z Zeynep, E Esin, * hep birlikte, - bilinmiyor.
 // Bölümler: G giriş, B bölüm, O ön nakarat, N nakarat, A arka nakarat, K köprü, C çıkış. v: renk kodlu video.
 // Başında ? olan bölüm, kaynaklar birbirini tutmadığı için sorulmaz.
 parca:[
  {ad:'Zamansızdık',v:'El7qiugi6as',b:'G:H N:LS B:ZE O:SH N:MS A:- B:ZH O:ML N:HLS C:S'},
- {ad:'Arıyo',v:'FoT8T0bA1WI',b:'G:L O:LS N:SHML B:MES O:LS N:SHML B:ZHS N:SHML C:-'},
+ {ad:'Arıyo',v:'wh99gPP1dTs',b:'G:L O:LS N:SHML B:MES O:LS N:SHML B:ZHS N:SHML C:-'},
  {ad:'KTS',b:'G:HL B:L O:SM N:LSZ B:ZH O:SEM K:HME N:LS'},
  {ad:'Snap',v:'NAPooQBcviA',b:'B:ZL O:M N:SH* K:Z O:EM N:LS* C:*'},
- {ad:'Manifest',b:'G:L N:L B:S O:M N:H B:Z K:E O:S N:L'},
+ {ad:'Manifest',v:'C8fI8IiUY0U',b:'G:L N:L B:S O:M N:H B:Z K:E O:S N:L'},
  {ad:'Zehir',v:'gnIckVA-lfY',b:'G:LZ O:M K:Z N:LSM B:H K:S O:E N:LSM'},
  {ad:'Hayır',b:'G:- N:S B:L N:M B:ZES N:HS'},
  {ad:'Yaşanacaksa',b:'G:* B:ML O:SE N:* A:L* B:HZ O:LS N:* C:*'},
  {ad:'Durma',v:'3_wXOjf0NY4',b:'B:Z O:MH N:LM B:S O:EL N:SH'},
  {ad:'Rüya',v:'3LLFUzuEvRw',b:'B:?LS O:SHM N:?LH K:- B:Z O:MEH N:S* C:?ZL'},
  {ad:'Amatör',v:'e4SUP0qc6ss',b:'G:EL B:L O:Z N:LS A:S B:ZE O:M N:LM A:S K:HS N:HS A:S'},
- {ad:'Başrol Sensin',v:'YvoQsbchJuk',b:'G:S B:MH O:EMS N:LS B:Z O:SE N:HS K:L N:*'},
+ {ad:'Başrol Sensin',v:'vxA-RdMLfDI',b:'G:S B:MH O:EMS N:LS B:Z O:SE N:HS K:L N:*'},
  {ad:'Toz Pembe',v:'XESqxJivyrA',b:'G:S B:ZMS N:LS B:HEZ B:Z K:LS N:MH C:EM'},
  {ad:'Tralala',b:'G:L B:SH O:M N:S B:LM O:E N:H B:Z O:E N:SZL'}]
 };

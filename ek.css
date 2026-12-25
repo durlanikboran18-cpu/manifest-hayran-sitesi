@@ -205,3 +205,4 @@ header nav{gap:8px;overflow:visible}
 .form .kodkutu{font:700 clamp(15px,4.4vw,24px)/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;letter-spacing:0;padding-inline:8px}
 .form :is(input:not([type=radio]),textarea,select){border:2px solid #8b7a97}
 .form :is(input:not([type=radio]),textarea,select):focus{border-color:var(--neon)}
+@media(max-width:640px){.albumler a:not(:first-child) b{font-size:clamp(15px,4.7vw,22px)}}
