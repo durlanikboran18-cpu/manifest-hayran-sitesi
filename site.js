@@ -312,8 +312,6 @@ const tum=galeri.flatMap(g=>g.foto);
 const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['LANXESS arena','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Festhalle','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html'],['Uber Arena','https://www.uber-arena.de/en/faqs'],['Ziggo Dome','https://www.ziggodome.nl/belangrijk/'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
 
 const pic=k=>`<img class="pic" src="photos/${k.id}.webp" width="740" height="1190" loading="lazy" decoding="async" alt="${t('{0} kartı',k.ad)}">`;
-const ikon={YouTube:'<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 0h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zm5 4.500v7l6-3.500z"/></svg>',Spotify:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5 7.500q5-1.500 10 .8M5.700 10.600q4.300-1.200 8.300.7M6.400 13.500q3.500-.9 6.500.6"/></svg>'};
-const dugme=s=>`<div class="go">${[['YouTube',s.yt],['Spotify',s.sp]].map(([n,l])=>l?`<a href="${l}" target="_blank" rel="noopener" aria-label="${t('{0}, {1} üzerinde aç',s.ad,n)}">${ikon[n]}${n}</a>`:`<span title="${t('Bağlantı yakında')}">${ikon[n]}${n}</span>`).join('')}</div>`;
 const tumGecmis=[...konser.filter(k=>gunu(k)<bugun).map(k=>[k.gun,'',k.sehir,k.ulke,k.salon,'']),...gecmis].sort((a,b)=>b[0].localeCompare(a[0]));
 const aralik=g=>{const o={day:'numeric',month:'long'},f=new Intl.DateTimeFormat(yerel[dil],o),b=gunu({gun:g[0]});return g[1]?f.formatRange(b,gunu({gun:g[1]})):f.format(b)};
 // Üyelerin doğum günleri biyografideki "Doğum" satırından okunur
@@ -453,15 +451,10 @@ const veriCiz=()=>{
  $('kalan').hidden=!sirada[0];
  if(sirada[0])$('kalan').innerHTML=`${t('Sıradaki konser: {0}',t(sirada[0].sehir))}<b>${kac?adet(kac,'gün'):t('Bugün')}</b>${kac?t('kaldı'):''}`;
  $('src').innerHTML=kaynak.map(k=>`<a href="${k[1]}">${k[0]}</a>`).join('');
- $('tekli').innerHTML=tekli.map(s=>`<article class="song" data-ad="${s.ad}"><h3>${s.ad}</h3><p>${t(s.not)}</p>${dugme(s)}</article>`).join('');
- $('album').innerHTML=album.map((s,i)=>`<li data-ad="${s.ad}"><span>${i+1}</span><b>${s.ad}</b><span>${s.sure}</span>${dugme(s)}</li>`).join('');
- $('remiks').innerHTML=remiks.map(s=>`<li data-ad="${s.ad}"><div><b>${s.ad}</b>${t(s.not)}</div>${dugme(s)}</li>`).join('');
  galeriCiz();
  $('haber').innerHTML=haberler.map(n=>`<li data-ad="${n[1].replace(/"/g,'&quot;')}"><time datetime="${n[0]}">${yaz({gun:n[0]},{day:'numeric',month:'long',year:'numeric'})}</time><h2>${t(n[1])}</h2><p>${t(n[2])}</p><a href="${n[4]}" target="_blank" rel="noopener">${t('Kaynak: {0}',n[3])}</a></li>`).join('');
 };
 $('bilet').addEventListener('click',e=>{const a=e.target.closest('[data-rehber]');if(a)hedef='r'+a.dataset.rehber});
-$('bekle').hidden=[...tekli,...album,...remiks].every(s=>s.yt&&s.sp);
-$('kapmic').innerHTML=[0,1,2,3,4,5].map(i=>`<use href="#mic" transform="translate(${80+i*50} ${[190,205,215,215,205,190][i]}) scale(.72)"/>`).join('');
 
 
 
@@ -861,6 +854,8 @@ const uyeCiz=(k,n)=>{
  <div class="bioek"><h2>${t('Şarkılarda onun sesi')}</h2><p>${t('Her çizgi bir şarkı. Renkli parçalarda {0} öne çıkıyor, taralı parçaları hep birlikte söylüyorlar.',k.ad.split(' ')[0])}</p>${soz.harita(n)}<a class="dugme ikinci" style="margin-top:24px" href="#kimsoyluyor">${t('Kim söylüyor? oyununu oyna')}</a></div>
  <nav class="kardes" aria-label="${t('Diğer üyeler')}">${yan(o,'Önceki üye','m14 5-7 7 7 7')}${yan(s,'Sonraki üye','m10 5 7 7-7 7')}</nav></div>`;
 };
+// Şarkılar tüneli sayfa ilk açıldığında kurulur
+let sarki=null;
 let yerler={},simdiki='ana',anadan=0,donuyor=false;
 const ac=ilk=>{
  const ham=location.hash.slice(1),alb=ham.startsWith('album-')?ham.slice(6):'',id=alb?'galeri':ham,n=kizlar.findIndex(k=>k.id===id),k=kizlar[n],u=$('uye');
@@ -879,11 +874,12 @@ const ac=ilk=>{
  if(id==='sureli'&&!sur)surCiz();
  if(id==='rozetler')rozetCiz();
  if(id==='duello')duelloCiz();
+ if(id==='sarkilar')sarki??=SARKITUNEL($('sarkilar'),[['Tekliler',tekli],['Manifestival',album],['Remiksler',remiks]],t);
  onceki=id;
  $('ana').hidden=!!(k||say);u.hidden=!k;
  for(const s of sayfalar)$(s).hidden=s!==id;
  document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','gunun','sureli','rozetler','duello','setlist'].includes(id)?'oyunlar':id==='rehber'?'biletler':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(say){scrollTo({top:kal||0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
+ if(say){scrollTo({top:kal||0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef&&id==='sarkilar'&&sarki.bul(hedef)){hedef='';say.querySelector('h1').focus({preventScroll:true})}else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
  if(!k){if(kal!==undefined)scrollTo({top:kal,behavior:'instant'});else if(id==='ana')scrollTo({top:0,behavior:'instant'});else if(id&&$(id))$(id).scrollIntoView({behavior:'instant'});return}
  uyeCiz(k,n);
  scrollTo({top:0,behavior:'instant'});
@@ -895,7 +891,7 @@ const dilUygula=()=>{
  sabit.forEach(f=>f());veriCiz();ciz();testCiz();gunCiz();surCiz();rozetCiz();araCiz();haf.k.forEach((_,i)=>hafKart(i));
  for(const[el,p]of canli)el.isConnected?yz(el,...p):canli.delete(el);
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
- katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();uyelik?.ciz();
+ katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();sarki?.yaz();uyelik?.ciz();
  const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);
 };
 $('dil').onchange=e=>{dil=e.target.value;sakla('dil',dil);const g=new Set((sakla('diller')||'').split(',').filter(d=>yerel[d]));g.add(dil);sakla('diller',[...g].join());dilUygula();rozetBak()};

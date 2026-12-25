@@ -431,6 +431,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 
 </style>
 <link rel="stylesheet" href="ek.css">
+<link rel="stylesheet" href="sarki-tunel.css">
 </head>
 <body>
 <header><div class="in"><a class="logo" href="#ana" aria-label="manifest hayranları">manifest<span>hayranları</span></a>
@@ -482,22 +483,26 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 
 <main id="uye" hidden></main>
 
-<main id="sarkilar" hidden>
-<section class="shead"><div class="in">
-<div><a class="back" href="#ana">Anasayfaya dön</a><h1 tabindex="-1">Şarkılar</h1><p>İlk tekli “Zamansızdık”tan ilk İngilizce şarkı “Tralala”ya kadar manifest’in şarkıları.</p><p id="bekle">YouTube ve Spotify bağlantıları yakında eklenecek.</p></div>
-<svg viewBox="0 0 640 400" role="img" aria-label="Kılıfından çıkan pembe bir plak">
-<defs><linearGradient id="vin" x2="1" y2="1"><stop stop-color="#ff9dc4"/><stop offset="1" stop-color="#e8428b"/></linearGradient><linearGradient id="kap" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffc9dd"/></linearGradient></defs>
-<ellipse cx="330" cy="404" rx="300" ry="22" fill="#43061f" opacity=".35"/>
-<circle cx="420" cy="205" r="185" fill="#43061f"/><circle cx="420" cy="205" r="178" fill="url(#vin)"/>
-<g fill="none" stroke="#b30a5e" stroke-opacity=".45" stroke-width="2"><circle cx="420" cy="205" r="160"/><circle cx="420" cy="205" r="142"/><circle cx="420" cy="205" r="124"/><circle cx="420" cy="205" r="106"/><circle cx="420" cy="205" r="88"/></g>
-<path d="M420 205 520 58a178 178 0 0 1 58 66z" fill="#fff" opacity=".28"/><path d="M420 205 320 352a178 178 0 0 1-58-66z" fill="#fff" opacity=".18"/>
-<circle cx="420" cy="205" r="62" fill="#fff0a3"/><circle cx="420" cy="205" r="9" fill="#43061f"/>
-<path d="M40 20h340v380H40z" fill="url(#kap)"/><path d="M366 20h14v380h-14z" fill="#43061f" opacity=".14"/>
-<g id="kapmic"></g></svg>
-</div></section>
-<section class="band"><div class="in"><h2>Tekliler</h2><div class="songs" id="tekli"></div></div></section>
-<section class="band album"><div class="in"><h2>Manifestival</h2><p style="margin-top:12px">İlk albüm, 13 Haziran 2025. 11 parça, 28 dakika.</p><ol id="album"></ol></div></section>
-<section class="band other"><div class="in"><h2>Remiksler ve özel sürümler</h2><ul id="remiks"></ul></div></section>
+<main id="sarkilar" class="st" hidden>
+<div class="st-ust">
+ <h1 tabindex="-1">Şarkılar</h1>
+ <nav class="st-grup" aria-label="Bölümler"></nav>
+ <div class="st-gorunum" role="group" aria-label="Görünüm"><button type="button" data-g="tunel" aria-pressed="true">Tünel</button><button type="button" data-g="liste" aria-pressed="false">Liste</button></div>
+</div>
+<section class="st-yol" aria-label="Şarkı tüneli">
+ <div class="st-sahne">
+  <canvas aria-hidden="true"></canvas>
+  <div class="st-bilgi"><h2></h2><p></p><div class="st-dugme"></div></div>
+  <button type="button" class="st-ok geri" data-yon="-1" aria-label="Önceki şarkı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="st-ok ileri" data-yon="1" aria-label="Sıradaki şarkı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="st-ilerle" aria-hidden="true"><i></i></div>
+ </div>
+</section>
+<section class="st-liste" aria-label="Şarkı listesi" hidden>
+ <label for="st-ara">Şarkı ara</label><input id="st-ara" type="search" autocomplete="off" placeholder="Şarkı adı">
+ <div class="st-sonuc"></div>
+</section>
+<div class="st-son"><p>Kapaklar bu site için çizildi, resmî albüm kapakları değildir.</p><a class="back" href="#ana">Anasayfaya dön</a></div>
 </main>
 
 <main id="biletler" hidden>
@@ -658,6 +663,8 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <script src="tunel.js"></script>
 <script src="soz.js"></script>
 <script src="uyelik.js"></script>
+<script src="sarki-kapak.js"></script>
+<script src="sarki-tunel.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

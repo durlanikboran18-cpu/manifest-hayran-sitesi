@@ -258,3 +258,24 @@ Object.assign(window.DIL,{
 "YouTube":["YouTube","YouTube","YouTube"],"Galeride kapak görselleri YouTube’dan gelir. Videoya basınca YouTube’un oynatıcısı açılır ve onun kuralları geçerli olur.":["Cover images in the gallery come from YouTube. Pressing a video opens YouTube’s player, where its own rules apply.","Die Vorschaubilder der Galerie kommen von YouTube. Beim Start eines Videos öffnet sich der YouTube-Player, dort gelten dessen Regeln.","Les images de la galerie viennent de YouTube. En lançant une vidéo, tu ouvres le lecteur YouTube, avec ses propres règles."],
 "Silme":["Deleting","Löschen","Suppression"],"Hesabını Hesabım sayfasından silebilirsin. Yazıların ve işaretlerin de hemen silinir.":["You can delete your account on the My account page. Your posts and marks go with it at once.","Dein Konto kannst du unter Mein Konto löschen. Beiträge und Markierungen verschwinden sofort mit.","Tu peux supprimer ton compte depuis la page Mon compte. Tes articles et tes concerts disparaissent aussitôt."]
 });
+
+// Şarkılar tüneli
+Object.assign(window.DIL,{
+"Remiksler":["Remixes", "Remixe", "Remix"],
+"Tünel":["Tunnel", "Tunnel", "Tunnel"],
+"Liste":["List", "Liste", "Liste"],
+"Görünüm":["View", "Ansicht", "Affichage"],
+"Şarkı tüneli":["Song tunnel", "Song-Tunnel", "Tunnel des chansons"],
+"Şarkı listesi":["Song list", "Songliste", "Liste des chansons"],
+"Önceki şarkı":["Previous song", "Voriger Song", "Chanson précédente"],
+"Sıradaki şarkı":["Next song", "Nächster Song", "Chanson suivante"],
+"Şarkı ara":["Search songs", "Song suchen", "Chercher une chanson"],
+"Şarkı adı":["Song title", "Songtitel", "Titre de la chanson"],
+"Bu adla bir şarkı yok.":["No song by that name.", "Kein Song mit diesem Namen.", "Aucune chanson de ce nom."],
+"{0} albümünden, {1}":["From the album {0}, {1}", "Aus dem Album {0}, {1}", "De l’album {0}, {1}"],
+"{0} linki yakında":["{0} link soon", "{0}-Link folgt", "Lien {0} bientôt"],
+"{0}, tünelde aç":["{0}, open in the tunnel", "{0}, im Tunnel öffnen", "{0}, ouvrir dans le tunnel"],
+"Plağı çıkar":["Pull out the record", "Platte rausholen", "Sortir le vinyle"],
+"Plağı kaldır":["Put the record away", "Platte einstecken", "Ranger le vinyle"],
+"Kapaklar bu site için çizildi, resmî albüm kapakları değildir.":["The covers were drawn for this site. They are not the official artwork.", "Die Cover wurden für diese Seite gezeichnet. Es sind nicht die offiziellen.", "Les pochettes ont été dessinées pour ce site. Ce ne sont pas les officielles."]
+});
