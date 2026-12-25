@@ -1,6 +1,8 @@
 // Ortak bölümlerin (oylar, duvar, puanlar, öneriler, setlist, düello, üyelik, blog) veritabanı bağlantısı.
 // Buraya yalnız herkese açık (publishable) anahtar yazılır, gizli anahtar asla.
 {
+// Site başka bir sayfanın içine gömülüp düğmelerine gizlice bastırılamasın
+if(top!==self){document.documentElement.replaceChildren();throw Error('gömülemez')}
 const ADRES='https://tjckidaimyixqbfrched.supabase.co',ANAHTAR='sb_publishable_7L56zLyjEjV5cRvE_y_WTw_BCC7o41d';
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 // Oylar ve duvar üyelik istemez: her tarayıcı kendine rastgele bir anahtar üretir, kayıtlar bu anahtarın özetine bağlanır
