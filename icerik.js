@@ -83,18 +83,18 @@ album:[
 // Bölümler: G giriş, B bölüm, O ön nakarat, N nakarat, A arka nakarat, K köprü, C çıkış. v: renk kodlu video.
 // Başında ? olan bölüm, kaynaklar birbirini tutmadığı için sorulmaz.
 parca:[
- {ad:'Zamansızdık',v:'El7qiugi6as',b:'G:H N:LS B:ZE O:SH N:MS A:- B:ZH O:ML N:HLS C:S'},
- {ad:'Arıyo',v:'wh99gPP1dTs',b:'G:L O:LS N:SHML B:MES O:LS N:SHML B:ZHS N:SHML C:-'},
- {ad:'KTS',b:'G:HL B:L O:SM N:LSZ B:ZH O:SEM K:HME N:LS'},
- {ad:'Snap',v:'NAPooQBcviA',b:'B:ZL O:M N:SH* K:Z O:EM N:LS* C:*'},
- {ad:'Manifest',v:'C8fI8IiUY0U',b:'G:L N:L B:S O:M N:H B:Z K:E O:S N:L'},
- {ad:'Zehir',v:'gnIckVA-lfY',b:'G:LZ O:M K:Z N:LSM B:H K:S O:E N:LSM'},
- {ad:'Hayır',b:'G:- N:S B:L N:M B:ZES N:HS'},
- {ad:'Yaşanacaksa',b:'G:* B:ML O:SE N:* A:L* B:HZ O:LS N:* C:*'},
- {ad:'Durma',v:'3_wXOjf0NY4',b:'B:Z O:MH N:LM B:S O:EL N:SH'},
- {ad:'Rüya',v:'3LLFUzuEvRw',b:'B:?LS O:SHM N:?LH K:- B:Z O:MEH N:S* C:?ZL'},
- {ad:'Amatör',v:'e4SUP0qc6ss',b:'G:EL B:L O:Z N:LS A:S B:ZE O:M N:LM A:S K:HS N:HS A:S'},
- {ad:'Başrol Sensin',v:'vxA-RdMLfDI',b:'G:S B:MH O:EMS N:LS B:Z O:SE N:HS K:L N:*'},
- {ad:'Toz Pembe',v:'XESqxJivyrA',b:'G:S B:ZMS N:LS B:HEZ B:Z K:LS N:MH C:EM'},
- {ad:'Tralala',b:'G:L B:SH O:M N:S B:LM O:E N:H B:Z O:E N:SZL'}]
+ {ad:'Zamansızdık',y:'2Xw-W9h-l0g',z:'1-11 10-30 30-50 50-68 68-87 - 98-117 117-136 135-154 -',v:'El7qiugi6as',b:'G:H N:LS B:ZE O:SH N:MS A:- B:ZH O:ML N:HLS C:S'},
+ {ad:'Arıyo',y:'-Ti_L7lG_io',z:'0-4 4-13 13-30 30-50 50-59 59-74 74-96 96-113 -',v:'wh99gPP1dTs',b:'G:L O:LS N:SHML B:MES O:LS N:SHML B:ZHS N:SHML C:-'},
+ {ad:'KTS',y:'YKO78iqqtDE',z:'0-9 9-26 26-43 43-61 61-79 79-95 95-113 113-143',b:'G:HL B:L O:SM N:LSZ B:ZH O:SEM K:HME N:LS'},
+ {ad:'Snap',y:'PauIcvh7cfY',z:'0-27 27-40 39-66 65-83 83-96 95-122 122-150',v:'NAPooQBcviA',b:'B:ZL O:M N:SH* K:Z O:EM N:LS* C:*'},
+ {ad:'Manifest',y:'N2WchAwoIR8',z:'0-9 9-26 26-44 44-62 61-78 78-96 - 114-131 131-150',v:'C8fI8IiUY0U',b:'G:L N:L B:S O:M N:H B:Z K:E O:S N:L'},
+ {ad:'Zehir',y:'nRD6KzZqDzM',z:'0-16 16-31 30-47 47-76 76-91 91-107 106-138 137-168',v:'gnIckVA-lfY',b:'G:LZ O:M K:Z N:LSM B:H K:S O:E N:LSM'},
+ {ad:'Hayır',y:'Ykch34xeNCU',z:'0-2 2-23 22-43 42-62 62-84 83-114',b:'G:- N:S B:L N:M B:ZES N:HS'},
+ {ad:'Yaşanacaksa',y:'B42fXNlLxvQ',z:'0-9 9-28 28-48 48-69 69-87 87-105 105-125 124-145 -',b:'G:* B:ML O:SE N:* A:L* B:HZ O:LS N:* C:*'},
+ {ad:'Durma',y:'OiTlcpUtY7I',z:'15-29 29-58 57-87 87-100 100-129 128-159',v:'3_wXOjf0NY4',b:'B:Z O:MH N:LM B:S O:EL N:SH'},
+ {ad:'Rüya',y:'10UVCijc96s',z:'1-12 12-47 47-72 - 75-87 87-122 122-147 - 170-195',v:'3LLFUzuEvRw',b:'B:?LS O:SHM N:?LH K:- B:Z O:MEH N:S* K:?S C:?ZL'},
+ {ad:'Amatör',y:'4MlZDSTUu5w',z:'0-10 10-19 18-30 30-47 47-56 56-74 74-86 85-103 103-112 112-135 135-152 152-164',v:'e4SUP0qc6ss',b:'G:EL B:L O:Z N:LS A:S B:ZE O:M N:LM A:S K:HS N:HS A:S'},
+ {ad:'Başrol Sensin',y:'o0uIFQsmS0I',z:'0-9 9-28 27-45 45-82 82-101 100-118 118-156 156-173 173-194',v:'vxA-RdMLfDI',b:'G:S B:MH O:EMS N:LS B:Z O:SE N:HS K:L N:*'},
+ {ad:'Toz Pembe',y:'h1Zn0aHceVM',z:'0-7 6-28 28-68 68-80 80-96 96-109 109-141 141-161',v:'XESqxJivyrA',b:'G:?S B:ZMS N:LS B:HEZ B:Z K:LS N:MH C:EM'},
+ {ad:'Tralala',y:'2VxBaVF8t4o',z:'0-16 16-32 31-47 46-62 62-78 77-93 92-110 110-126 125-141 140-171',b:'G:L B:SH O:M N:S B:LM O:E N:H B:Z O:E N:SZL'}]
 };

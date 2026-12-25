@@ -430,7 +430,7 @@ const sahneCiz=c=>{const r=ICERIK.neon;return`<svg viewBox="0 0 400 300" preserv
 const kucuk=(v,b)=>`<img src="https://i.ytimg.com/vi/${v}/${b||'hq720'}.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">`;
 const galeriCiz=()=>{
  const A=ICERIK.album,a=A.find(x=>x.id===albumId),g=galeri.find(x=>x.id===albumId),k=$('galerialan');
- $('galerigeri').textContent=t(a||g?'Tüm albümlere dön':'Anasayfaya dön');$('galerigeri').href=a||g?'#galeri':'#ana';
+ {const album=(a||g)&&!anadan;$('galerigeri').textContent=t(album?'Tüm albümlere dön':'Anasayfaya dön');$('galerigeri').href=album?'#galeri':'#ana'}
  $('galeribas').textContent=a||g?t((a||g).ad):t('Galeri');
  $('galerialt').textContent=a?[a.tarih&&t(a.tarih),t(a.yer)].filter(Boolean).join(', '):g?t(g.alt):t('Bir konser seç, o geceye dön.');
  if(a)k.innerHTML=`<div class="videolar">${a.v.map(([v,ad])=>`<figure><button type="button" class="vkap" data-v="${v}" aria-label="${t('{0}, videoyu oynat',t(ad))}"><span class="kapakg">${sahneCiz(a.c)}${kucuk(v)}</span><span class="oynat"><svg width="34" height="34" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M10 5v24l19-12z"/></svg></span></button><figcaption><b>${t(ad)}</b><span>${t(a.ani)}</span><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">${t('YouTube’da aç')}</a></figcaption></figure>`).join('')}</div><p class="not">${t('Videolar YouTube’dan gelir, hakları çekenlere ve yayımlayanlara aittir. Bu konserde çektiğin bir fotoğraf varsa öneri sayfasından haber ver.')}</p>`;
@@ -861,9 +861,16 @@ const uyeCiz=(k,n)=>{
  <div class="bioek"><h2>${t('Şarkılarda onun sesi')}</h2><p>${t('Her çizgi bir şarkı. Renkli parçalarda {0} öne çıkıyor, taralı parçaları hep birlikte söylüyorlar.',k.ad.split(' ')[0])}</p>${soz.harita(n)}<a class="dugme ikinci" style="margin-top:24px" href="#kimsoyluyor">${t('Kim söylüyor? oyununu oyna')}</a></div>
  <nav class="kardes" aria-label="${t('Diğer üyeler')}">${yan(o,'Önceki üye','m14 5-7 7 7 7')}${yan(s,'Sonraki üye','m10 5 7 7-7 7')}</nav></div>`;
 };
+let yerler={},simdiki='ana',anadan=0,donuyor=false;
 const ac=ilk=>{
  const ham=location.hash.slice(1),alb=ham.startsWith('album-')?ham.slice(6):'',id=alb?'galeri':ham,n=kizlar.findIndex(k=>k.id===id),k=kizlar[n],u=$('uye');
  const say=sayfalar.includes(id)&&$(id);
+ const yeni=say?location.hash:k?'uye':'ana',kal=!ilk&&(donuyor||history.state?.gorulen)?yerler[yeni]:undefined;
+ if(!ilk&&simdiki!==yeni)yerler[simdiki]=scrollY;
+ // Ana sayfadaki tünelden açılan albüm galeriye değil, ana sayfada kalınan yere döner
+ if(alb&&simdiki==='ana'&&!ilk)anadan=1;else if(!alb)anadan=0;
+ if(alb&&alb===albumId)galeriCiz();
+ simdiki=yeni;donuyor=false;if(!history.state)history.replaceState({gorulen:1},'');
  if(onceki==='quiz'&&id!=='quiz'){araVer();ciz()}
  if(onceki==='test'&&id!=='test'){tst=[];testCiz()}
  if(onceki==='sureli'&&id!=='sureli')surBitir();
@@ -876,8 +883,8 @@ const ac=ilk=>{
  $('ana').hidden=!!(k||say);u.hidden=!k;
  for(const s of sayfalar)$(s).hidden=s!==id;
  document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','gunun','sureli','rozetler','duello','setlist'].includes(id)?'oyunlar':id==='rehber'?'biletler':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(say){scrollTo({top:0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
- if(!k){if(id==='ana')scrollTo({top:0,behavior:'instant'});else if(id&&$(id))$(id).scrollIntoView({behavior:'instant'});return}
+ if(say){scrollTo({top:kal||0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
+ if(!k){if(kal!==undefined)scrollTo({top:kal,behavior:'instant'});else if(id==='ana')scrollTo({top:0,behavior:'instant'});else if(id&&$(id))$(id).scrollIntoView({behavior:'instant'});return}
  uyeCiz(k,n);
  scrollTo({top:0,behavior:'instant'});
  if(!ilk)u.querySelector('h1').focus({preventScroll:true});
@@ -898,6 +905,8 @@ const tunel=TUNEL($('hikaye'),ICERIK.durak,t);
 const uyelik=DEPO.uyelikAcik?UYELIK({$,t,yerel,dil:()=>dil,adet,rozetBak,sakla}):null;
 if(!uyelik)document.querySelectorAll('[data-uyelik]').forEach(e=>e.remove());
 dilUygula();rozetBak(true);
+history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)donuyor=a.matches('.back')},true);
 addEventListener('hashchange',()=>ac());ac(true);
 
 // Menü

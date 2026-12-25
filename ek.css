@@ -206,3 +206,15 @@ header nav{gap:8px;overflow:visible}
 .form :is(input:not([type=radio]),textarea,select){border:2px solid #8b7a97}
 .form :is(input:not([type=radio]),textarea,select):focus{border-color:var(--neon)}
 @media(max-width:640px){.albumler a:not(:first-child) b{font-size:clamp(15px,4.7vw,22px)}}
+
+/* Söz oyununda bölümü dinleme */
+.sz-cal{display:grid;gap:12px;margin-top:22px;max-width:560px}
+.sz-cal iframe{width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:6px 24px 6px 24px;background:#000}
+#sozalan button.sz-dinle{display:flex;align-items:center;gap:20px;width:100%;min-height:92px;padding:16px 24px;border-radius:6px 28px 6px 28px;background:#0b080d;border:3px solid var(--neon)}
+#sozalan button.sz-dinle:hover{background:#2b0b1a}
+.sz-dinle b{font:800 clamp(18px,4.6vw,24px)/1.2 Unbounded,sans-serif}
+.sz-dalga{display:flex;align-items:center;gap:5px;height:48px}
+.sz-dalga i{width:7px;height:100%;border-radius:4px;background:var(--c);transform:scaleY(.3);animation:dalga .9s calc(var(--i)*-.17s) ease-in-out infinite alternate}
+@keyframes dalga{to{transform:scaleY(1)}}
+#sozalan button.sz-dinle.kucuk{min-height:56px;padding:8px 18px;border-width:2px;border-color:#6d5b79}.sz-dinle.kucuk .sz-dalga{height:24px}.sz-dinle.kucuk b{font-size:17px}
+@media(prefers-reduced-motion:reduce){.sz-dalga i{animation:none;transform:scaleY(.7)}}
