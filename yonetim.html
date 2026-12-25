@@ -3,28 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';font-src 'self';img-src 'self';connect-src https://tjckidaimyixqbfrched.supabase.co;base-uri 'none';form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <title>Yönetim, manifest hayran sitesi</title>
 <link rel="icon" href="simge/192.png" type="image/png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Unbounded:wght@600;800&display=swap">
 <style>
-:root{color-scheme:light;--pink:#ffc9dd;--soft:#ffe6ef;--hot:#d6006c;--wine:#43061f;--butter:#fff0a3}
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/figtree-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/figtree-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/unbounded-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/unbounded-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root{color-scheme:dark;--pink:#070509;--soft:#2b2031;--hot:#d6006c;--wine:#fff;--butter:#43314d;--yuzey:#17111b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--pink);color:var(--wine);font:17px/1.55 Figtree,system-ui,sans-serif}
 main{width:min(880px,100% - 32px);margin:0 auto;padding:32px 0 80px}
 h1{font:800 clamp(32px,6vw,56px)/1.1 Unbounded,sans-serif;margin:0 0 20px}
 h2{font:800 24px/1.2 Unbounded,sans-serif;margin:44px 0 14px}
 p{margin:0}
-form{background:#fff;border-radius:28px;padding:24px;display:grid;gap:14px;max-width:460px}
+form{background:var(--yuzey);border-radius:28px;padding:24px;display:grid;gap:14px;max-width:460px}
 label{font-weight:600;display:grid;gap:6px}
 input{font:16px Figtree,sans-serif;color:var(--wine);background:var(--soft);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
 button{font:800 16px Figtree,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--soft);color:var(--wine);cursor:pointer}
 button:hover{background:var(--butter)}
-.ana{background:var(--hot);color:#fff}.ana:hover{background:var(--wine)}
+.ana{background:var(--hot);color:#fff}.ana:hover{background:#f0177f}
 button:disabled{opacity:.5}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+:focus-visible{outline:3px solid #ff8cc4;outline-offset:2px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-li{background:#fff;border-radius:22px;padding:18px 20px;overflow-wrap:anywhere}
+li{background:var(--yuzey);border-radius:22px;padding:18px 20px;overflow-wrap:anywhere}
 li p{white-space:pre-line;font-size:18px}li small{display:block;font-size:15px;font-weight:600;margin:6px 0 12px}
 li div,.ust{display:flex;flex-wrap:wrap;gap:8px}
 #durum{font-weight:600;min-height:1.6em;margin-top:14px}
@@ -37,6 +42,8 @@ li div,.ust{display:flex;flex-wrap:wrap;gap:8px}
 <form id="giris"><label for="sifre">Yönetim şifresi<input id="sifre" type="password" autocomplete="current-password" required></label><button class="ana">Gir</button></form>
 <div id="ic" hidden>
 <div class="ust"><button id="yenile" type="button">Yenile</button><button id="cik" type="button">Çıkış yap</button><a href="./" style="align-self:center;margin-left:8px;color:inherit;font-weight:600">Siteye dön</a></div>
+<h2 id="b-yazi">Onay bekleyen blog yazıları</h2><ul id="yazi-bekleyen"></ul>
+<h2>Yayındaki blog yazıları</h2><ul id="yazi-yayin"></ul>
 <h2 id="b-bekleyen">Onay bekleyen mesajlar</h2><ul id="bekleyen"></ul>
 <h2>Gelen öneriler</h2><ul id="oneriler"></ul>
 <h2>Duvardaki mesajlar</h2><ul id="duvar"></ul>
@@ -44,38 +51,6 @@ li div,.ust{display:flex;flex-wrap:wrap;gap:8px}
 </div>
 <p id="durum" role="status"></p>
 </main>
-<script>
-{
-// Bu sayfanın adresi gizli değildir, koruyan şey şifredir: şifre her istekte veritabanında denetlenir, yanlışsa hiçbir kayıt dönmez.
-const ADRES='https://tjckidaimyixqbfrched.supabase.co',ANAHTAR='sb_publishable_7L56zLyjEjV5cRvE_y_WTw_BCC7o41d';
-const $=i=>document.getElementById(i);
-let sifre='';try{sifre=sessionStorage.getItem('yonetim')||''}catch{}
-const cagir=async(ad,v)=>{const r=await fetch(`${ADRES}/rest/v1/rpc/manifest_${ad}`,{method:'POST',headers:{apikey:ANAHTAR,'Content-Type':'application/json'},body:JSON.stringify({p_sifre:sifre,...v})});if(!r.ok){const m=await r.text();throw Error(m.includes('sifre yanlis')?'Şifre yanlış.':'Bağlantı kurulamadı, biraz sonra tekrar dene.')}return r.json()};
-const tarih=x=>new Date(x).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-const kart=(yazi,alt,isler)=>{
- const li=document.createElement('li'),p=document.createElement('p'),s=document.createElement('small'),d=document.createElement('div');p.textContent=yazi;s.textContent=alt;
- for(const[ad,is,v,ana]of isler){const b=document.createElement('button');b.type='button';b.textContent=ad;if(ana)b.className='ana';let emin=is!=='sil';
-  b.onclick=async()=>{if(!emin){emin=true;b.textContent='Silmek için tekrar tıkla';return}
-   [...d.children].forEach(x=>{x.disabled=true});
-   try{const oldu=await cagir('yonet',{p_is:is,...v});await yukle(oldu?'':'Bu kayıt sen bakarken değişmiş, son hali aşağıda.')}catch(e){$('durum').textContent=e.message;[...d.children].forEach(x=>{x.disabled=false})}};
-  d.append(b)}
- li.append(p,s,d);return li};
-const koy=(id,l,bos)=>{if(l.length)$(id).replaceChildren(...l);else{const p=document.createElement('li');p.textContent=bos;$(id).replaceChildren(p)}};
-const yukle=async mesaj=>{
- const l=await cagir('yonet_liste',{}),v=k=>({p_tur:k.tur,p_id:k.id,p_zaman:k.zaman}),duvar=l.filter(k=>k.tur==='duvar'),bek=duvar.filter(k=>!k.onay);
- $('giris').hidden=true;$('ic').hidden=false;$('durum').textContent=mesaj||'';
- $('b-bekleyen').textContent=bek.length?`Onay bekleyen mesajlar (${bek.length})`:'Onay bekleyen mesajlar';
- koy('bekleyen',bek.map(k=>kart(k.veri.mesaj,`${k.veri.ad}, ${tarih(k.zaman)}`,[['Onayla','onayla',v(k),1],['Sil','sil',v(k)]])),'Bekleyen mesaj yok.');
- koy('duvar',duvar.filter(k=>k.onay).map(k=>kart(k.veri.mesaj,`${k.veri.ad}, ${tarih(k.zaman)}`,[['Duvardan kaldır','gizle',v(k)],['Sil','sil',v(k)]])),'Duvarda mesaj yok.');
- koy('oneriler',l.filter(k=>k.tur==='oneriler').flatMap(k=>(k.veri.liste||[]).map(x=>({k,x}))).sort((a,b)=>b.x.t-a.x.t).map(({k,x})=>kart(x.metin,`${x.tur}, ${tarih(x.t)}`,[['Sil','sil',{...v(k),p_t:x.t}]])),'Henüz öneri yok.');
- koy('puanlar',l.filter(k=>k.tur==='puanlar').map(k=>kart(k.veri.ad||'İsimsiz',`Toplam puan: ${['sarki','uye','genel'].reduce((a,q)=>a+(k.veri[q]||0),0)}`,[['Sil','sil',v(k)]])),'Tabloda kimse yok.');
-};
-const cik=()=>{sifre='';try{sessionStorage.removeItem('yonetim')}catch{}$('ic').hidden=true;$('giris').hidden=false;for(const i of['bekleyen','duvar','oneriler','puanlar'])$(i).replaceChildren()};
-$('giris').onsubmit=async e=>{e.preventDefault();sifre=$('sifre').value.trim();$('durum').textContent='Bakılıyor.';try{await yukle();try{sessionStorage.setItem('yonetim',sifre)}catch{}$('sifre').value=''}catch(x){$('durum').textContent=x.message}};
-$('yenile').onclick=()=>yukle('Liste güncel.').catch(e=>{$('durum').textContent=e.message});
-$('cik').onclick=()=>{cik();$('durum').textContent='Çıkış yapıldı.'};
-if(sifre)yukle().catch(e=>{cik();$('durum').textContent=e.message});
-}
-</script>
+<script src="yonetim.js"></script>
 </body>
 </html>

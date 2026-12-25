@@ -15,8 +15,8 @@ const dinleyen={},yenile=async t=>{const l=dinleyen[t];if(!l)return;try{const v=
 // Başkalarının yazdıkları, sekme açıkken dakikada bir yenilenir
 setInterval(()=>{if(!document.hidden)Object.keys(dinleyen).forEach(yenile)},60000);
 window.DEPO={
- // Üyelik tabloları kurulunca true olur (tasima: veritabani-3-uyelik.sql)
- uyelikAcik:false,
+ // false yapılırsa blog, hesap ve girişli işaretleme gizlenir
+ uyelikAcik:true,
  uye:istek,
  kimlik:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(gizli)).then(hex),
  benim:async t=>{const id=await DEPO.kimlik();return(await oku(t)).find(d=>d.id===id)?.veri},
