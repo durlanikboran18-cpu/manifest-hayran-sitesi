@@ -135,7 +135,7 @@ const remiks=[
  {ad:'Outro (Extended Version)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'',sp:''}];
 // Soru eklemek için ilgili kategorinin sorular listesine satır ekle: [soru, doğru cevap, [üç yanlış], açıklama]
 // Her oyunda 10 soru gelir, önce çözülmemiş olanlar. Soru ve cevaplar düz metindir.
-const sayfalar=['kimsoyluyor','big5','blog','hesap','gizlilik','sarkilar','biletler','quiz','test','kartlar','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist'];
+const sayfalar=['kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist'];
 const quiz=[
  {id:'sarki',ad:'Şarkıyı tamamla',alt:'Boşluğu doldur, hikâyesinden şarkıyı bul.',c:'#d6006c',t:'#fff',sorular:[
   ['KTS’nin açılımını tamamla: “Kalbimin Tek ___”','Sahibi',['Sırrı','Sesi','Sözü'],'KTS, “Kalbimin Tek Sahibi” demek.'],
@@ -836,7 +836,7 @@ const araDizin=()=>[
  ...tumGecmis.map(g=>({tur:'Geçmiş konser',ad:t(g[2]),alt:`${aralik(g)} ${g[0].slice(0,4)}, ${t(g[4])}`,l:'biletler',h:g[0],ek:`${g[2]} ${g[3]} ${t(g[3])} ${g[5]} ${t(g[5])}`})),
  ...ICERIK.album.map(a=>({tur:'Albüm',ad:t(a.ad),alt:t(a.yer),l:'album-'+a.id,ek:`${a.ad} ${a.yer} ${a.v.map(v=>t(v[1])).join(' ')} foto video`})),
  ...haberler.map(n=>({tur:'Haber',ad:t(n[1]),alt:yaz({gun:n[0]},{day:'numeric',month:'long',year:'numeric'}),l:'haberler',h:n[1],ek:`${n[1]} ${n[2]} ${t(n[2])}`})),
- ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Gizlilik notu','gizlilik'],...DEPO.uyelikAcik?[['Blog','blog'],['Hesabım','hesap']]:[]].map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
+ ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[['Blog','blog'],['Hesabım','hesap']]:[]].map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
 let araSon=[];
 const araCiz=()=>{
  const k=sade($('ara-k').value).split(/\s+/).filter(Boolean);

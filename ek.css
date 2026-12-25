@@ -236,3 +236,7 @@ header nav{gap:8px;overflow:visible}
 @media(max-width:480px){:lang(de) .arac .menudugme{font-size:0;gap:0}}
 .mn-ara{white-space:nowrap;flex:none}@media(max-width:480px){.mn-ust .isiklar{overflow:hidden;min-width:0}}
 @media(max-width:480px){.hesapac span{max-width:74px}:lang(de) .hesapac span{max-width:92px}}
+
+.hukuknav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hukuknav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid #ffffff38;color:#fff;font-weight:700;text-decoration:none}.hukuknav a:hover{border-color:var(--neon)}
+.metinsayfa .dugme{display:inline-flex;align-items:center;margin-top:16px;text-decoration:none}
+.metinsayfa p+p{margin-top:12px}
