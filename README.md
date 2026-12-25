@@ -10,7 +10,8 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 ## Sonradan eklenenler
 
-- `acilis.js`: yarış sahnesi ve sesi. Tarayıcıda üretilir, hazır görüntü ya da kayıt içermez.
+- `acilis.js`, `acilis/`: yarış açılışı. 3B çizilmiş video ve üretilmiş ses, klipten parça içermez. `garaj.mp4` anasayfanın üstünde döner.
+- Üye kartları iki sahneyle gelir (start ızgarası, direksiyon); site her açıldığında sıradaki görünür.
 - `yonetim.html`: duvar mesajlarını onaylama ve önerileri okuma. Şifresi Supabase'deki `manifest_ayar` tablosunda durur, bu depoya yazılmaz.
 - `takvim/`: konserlerin takvim dosyaları. `index.html` içindeki `konser` listesi değişirse bunlar da değişmeli.
 - `veritabani/002-onay-ve-oylamalar.sql`: onay, katılım, setlist ve düello için ikinci veritabanı adımı.
