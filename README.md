@@ -23,3 +23,4 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `soz.js`: "Kim söylüyor?" oyunu ve üye sayfasındaki ses haritası.
 - `uyelik.js`: giriş, blog ve girişli konser işaretleme. `depo.js` içindeki `uyelikAcik` true olana kadar görünmez. Önce `veritabani/003-uyelik-blog.sql` çalıştırılmalı.
 - Sayfada satır içi betik yok; `index.html` başındaki içerik güvenlik kuralı yalnız sitenin kendi betiklerine izin verir.
+- `demo-bilet.html`, `demo-bilet.js`, `demo-bilet-veri.js`, `jsqr.js`: bilet okutmalı mesajlaşmanın demosu. Menüde yer almaz, ağ isteği yapmaz. `jsqr.js` dışarıdan alındı (Apache-2.0).
