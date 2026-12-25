@@ -20,6 +20,16 @@ Object.assign(window.DIL,{
 "Ein Fan betreibt diese Seite ohne Gewinnabsicht. Diese Person ist Verantwortliche im Sinne des türkischen Datenschutzgesetzes (KVKK, Nr. 6698) und der DSGVO. Du erreichst uns über das Ideenformular mit dem Thema „Anfrage zu persönlichen Daten“.",
 "Un fan réalise ce site sans but lucratif. Cette personne est responsable du traitement au sens de la loi turque (KVKK, n° 6698) et du RGPD. Contacte-nous avec le formulaire d’idées, sujet « Demande sur mes données »."
 ],
+"Veri sorumlusu: Nahit Boran Durlanık": [
+"Data controller: Nahit Boran Durlanık",
+"Verantwortlich: Nahit Boran Durlanık",
+"Responsable du traitement: Nahit Boran Durlanık"
+],
+"E-posta: durlanikboran18@gmail.com": [
+"Email: durlanikboran18@gmail.com",
+"E-Mail: durlanikboran18@gmail.com",
+"E-mail: durlanikboran18@gmail.com"
+],
 "Hangi bilgiyi, neden tutuyoruz?": [
 "What do we keep, and why?",
 "Was speichern wir und warum?",
@@ -305,10 +315,10 @@ Object.assign(window.DIL,{
 "Kein System ist vollkommen sicher. Erfahren wir von unbefugtem Zugriff auf deine Daten, informieren wir dich hier so schnell wie möglich und, wo vorgeschrieben, die Datenschutzbehörde. Findest du eine Sicherheitslücke, schreib uns über das Ideenformular, bevor du sie teilst.",
 "Aucun système n’est parfaitement sûr. Si nous apprenons un accès non autorisé à tes données, nous te prévenons ici au plus vite, ainsi que l’autorité compétente lorsque la loi l’exige. Si tu trouves une faille, écris-nous avec le formulaire d’idées avant de la partager."
 ],
-"Son güncelleme: 25 Aralık 2026": [
-"Last updated: 25 December 2026",
-"Zuletzt aktualisiert: 25. Dezember 2026",
-"Dernière mise à jour : 25 décembre 2026"
+"Son güncelleme: 26 Aralık 2026": [
+"Last updated: 26 December 2026",
+"Zuletzt aktualisiert: 26. Dezember 2026",
+"Dernière mise à jour : 26 décembre 2026"
 ],
 "Öneri formunu aç": [
 "Open the ideas form",
