@@ -833,11 +833,9 @@ window.DIL={
 "Hypers, Tolga Akış’ın medya şirketi.":["Hypers is Tolga Akış’s media company.","Hypers ist das Medienunternehmen von Tolga Akış.","Hypers est la société de médias de Tolga Akış."],
 "Yenikapı’daki Manifestival XL ne zaman yapıldı?":["When was Manifestival XL in Yenikapı held?","Wann fand das Manifestival XL in Yenikapı statt?","Quand a eu lieu le Manifestival XL de Yenikapı ?"],
 "Tarih 10-12 Temmuz 2026’ydı.":["The dates were 10 to 12 July 2026.","Es war vom 10. bis 12. Juli 2026.","C’était du 10 au 12 juillet 2026."],
-"Kartı öne getir, sonra üstüne tıkla. Dönerek profile geçer.":["Bring a card to the front, then tap it. It spins into the profile.", "Hol eine Karte nach vorn und tippe sie an. Sie dreht sich ins Profil.", "Amène une carte devant, puis touche-la. Elle tourne et ouvre le profil."],
+"Direksiyonu çevir, öne gelen karta tıkla. Dönerek profile geçer.":["Turn the wheel and tap the card in front. It spins into the profile.","Dreh das Lenkrad und tippe auf die vordere Karte. Sie dreht sich ins Profil.","Tourne le volant et touche la carte de devant. Elle tourne et ouvre le profil."],
 "Üye kartları, ok tuşlarıyla değiştir":["Member cards, change with the arrow keys", "Mitgliederkarten, mit den Pfeiltasten wechseln", "Cartes des membres, change avec les flèches"],
 "Önceki üye":["Previous member", "Voriges Mitglied", "Membre précédente"],
 "Sonraki üye":["Next member", "Nächstes Mitglied", "Membre suivante"],
-"Start ızgarasına geç":["Switch to the starting grid", "Zur Startaufstellung wechseln", "Passer à la grille de départ"],
-"Direksiyona geç":["Switch to the steering wheel", "Zum Lenkrad wechseln", "Passer au volant"],
 "Profili aç":["Open profile", "Profil öffnen", "Ouvrir le profil"]
 };

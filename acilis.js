@@ -18,7 +18,7 @@ const oyna=()=>{
  const kapat=()=>{
   if(kapandi)return;kapandi=true;document.removeEventListener('visibilitychange',gizli);
   v.pause();d.classList.add('ac-son');document.documentElement.style.overflow='';
-  setTimeout(()=>{d.close();d.remove()},450)};
+  setTimeout(()=>{d.close();d.remove();dispatchEvent(new Event('acilisbitti'))},450)};
  const sesYaz=()=>{ses.textContent=v.muted?L[5]:L[4]};
  const basla=sesli=>{
   if(basladi)return;basladi=true;v.muted=!sesli;sesYaz();alt.hidden=true;ust.hidden=false;
