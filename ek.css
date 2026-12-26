@@ -88,7 +88,6 @@ header nav{gap:8px;overflow:visible}
 .back{padding:0 18px 0 14px;border-radius:22px;background:#00000052;border:1px solid #ffffff40;text-decoration:none}.back:before{content:"←";margin-right:8px}.back:hover{background:#fff;color:#2a0615}
 
 /* Bilet sayfasındaki düğmeler */
-.ticket .islem{gap:10px}
 .islem :is(button,a){gap:9px;border:2px solid #ffffff52;background:var(--koyu);color:#fff;min-height:48px;border-radius:24px;transition:transform .15s,border-color .15s}
 .islem :is(button,a):hover{border-color:var(--vurgu);transform:translateY(-2px);background:#3a2b43}
 .islem :is(button,a):active{transform:none}

@@ -128,17 +128,6 @@ button:hover{background:var(--koyu)}
 .bhead :focus-visible{outline-color:var(--butter)}
 .kalan{background:var(--koyu);color:var(--wine);border-radius:28px;padding:24px 28px}
 .kalan b{display:block;font:800 clamp(40px,6vw,76px)/1.05 Unbounded,sans-serif}
-.tickets{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.ticket{display:grid;grid-template-columns:210px minmax(0,1fr) auto;align-items:center;background:var(--yuzey);border-radius:26px;
- -webkit-mask:radial-gradient(circle 14px at 210px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at 210px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
- mask:radial-gradient(circle 14px at 210px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at 210px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
-.ticket time{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:var(--c);color:var(--t);padding:22px 28px;font-weight:600;border-right:3px dashed #fff}
-.ticket time b{font:800 58px/1 Unbounded,sans-serif}
-.ticket .yer{padding:22px 32px}
-.ticket h2{font-size:clamp(26px,3.4vw,40px)}
-.ticket .al{margin:22px 28px 22px 0;text-align:center;font-size:15px}
-.ticket .al a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:26px;background:var(--hot);color:var(--hot-y);font-size:18px;font-weight:800;text-decoration:none;margin-bottom:6px}
-.ticket .al a:hover{background:var(--koyu)}
 .not{margin-top:28px;max-width:68ch}
 
 .qs{display:block;width:100%;height:auto}
@@ -301,7 +290,6 @@ h1,h2,h3,.kat b{overflow-wrap:break-word}.facts dd{overflow-wrap:break-word;hyph
 #kart .sonuc{margin:0;justify-content:center}
 #kart .dugme{background:var(--yuzey);color:var(--vurgu)}#kart .dugme:hover{background:var(--koyu)}
 #kart p{text-align:center;min-height:0}
-.ticket .islem{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .islem button,.islem a{display:inline-flex;align-items:center;width:auto;height:auto;min-height:44px;padding:8px 18px;border-radius:22px;background:var(--soft);color:var(--wine);font:700 15px/1.25 Figtree,sans-serif;text-decoration:none}
 .islem button:hover,.islem a:hover{background:var(--koyu)}
 .islem [aria-pressed=true]{background:var(--koyu);color:#fff}
@@ -357,7 +345,6 @@ footer .duz:hover{background:var(--yuzey);color:var(--wine)}
 @media(max-width:1000px){.rozetler{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.tour{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.rehber article{grid-template-columns:minmax(0,1fr)}.qs{display:none}.kiz,.ikili{grid-template-columns:minmax(0,1fr)}.kiz .pic{max-width:230px;margin-inline:auto}.hafiza{grid-template-columns:repeat(4,minmax(0,1fr))}.album2{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kats{grid-template-columns:minmax(0,1fr)}:is(#quiz,#gunun,#sureli) .kat{min-height:0}.kat i{margin-top:14px}
 .bhead .in{grid-template-columns:minmax(0,1fr)}
-.ticket{grid-template-columns:116px minmax(0,1fr);-webkit-mask:none;mask:none;overflow:hidden}.ticket time{grid-row:span 2;padding:18px 16px}.ticket time b{font-size:42px}.ticket .yer{padding:20px 18px 6px}.ticket .al{margin:8px 18px 20px}
 .shead .in{grid-template-columns:minmax(0,1fr)}.songs{grid-template-columns:repeat(2,minmax(0,1fr))}.song:first-child{grid-column:span 2}.album li{grid-template-columns:32px minmax(0,1fr) 48px}.album .go{grid-column:2/-1}.other li{grid-template-columns:minmax(0,1fr)}.bio{grid-template-columns:minmax(0,1fr)}.bio .pic{width:min(300px,78%);margin-inline:auto}.hero .in,footer .in{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.box{grid-column:span 3}.w4,.w6{grid-column:span 6}}
 @media(max-width:560px){.rehber dl{grid-template-columns:minmax(0,1fr)}.kapisma{grid-template-columns:minmax(0,1fr)}.kapisma>span{text-align:center}.kapisma button{min-height:150px}.hafiza{grid-template-columns:repeat(3,minmax(0,1fr))}.hafiza button{aspect-ratio:1}.oylar,.haber,.sonuclar,.rozetler{grid-template-columns:minmax(0,1fr)}.gecmis li{grid-template-columns:minmax(0,1fr)}.dogum{grid-template-columns:minmax(0,1fr)}.dogum img{max-width:150px}.haber li:first-child{grid-column:auto}.mesajlar{columns:1}.tablo th,.tablo td{padding:11px 6px;font-size:14px}.sec{grid-template-columns:minmax(0,1fr)}nav a{font-size:15px}.tour b{font-size:16px}.songs{grid-template-columns:minmax(0,1fr)}.song:first-child{grid-column:auto}.logo{display:none}.box{grid-column:span 6}.box .big{font-size:44px}.steps,.cards,.tour{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .pic,.kat,.oylar i{transition:none}}
@@ -368,7 +355,7 @@ header{background:#070508}
 .mid,.album{background:#0e0a11}
 .shead,.bhead{background:radial-gradient(90% 130% at 12% 0,var(--bas1),var(--bas2) 48%,#070508 82%)}
 .kalan{background:var(--koyu)}
-.box,.line li,.song,.haber li,.ticket,.soru,.form,.facts div{border:1px solid #ffffff17}
+.box,.line li,.song,.haber li,.soru,.form,.facts div{border:1px solid #ffffff17}
 .box.hot,.box.wine,.box.butter,.box.soft{background:var(--yuzey);color:var(--wine)}
 .box .big{color:var(--butter)}
 .box.hot .big{color:var(--vurgu)}
@@ -440,6 +427,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <link rel="stylesheet" href="anilar.css">
 <link rel="stylesheet" href="harita.css">
 <link rel="stylesheet" href="atari.css">
+<link rel="stylesheet" href="turne.css">
 <link rel="stylesheet" href="efekt.css">
 <link rel="stylesheet" href="alt-menu.css">
 </head>
@@ -530,7 +518,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <div><a class="back" href="#ana">Anasayfaya dön</a><h1 tabindex="-1">Biletler</h1><p>manifest’in 2027 Avrupa arena turnesi. Turnenin konuk grubu XO.</p></div>
 <div class="kalan" id="kalan"></div>
 </div></section>
-<section class="band"><div class="in"><ul class="tickets" id="bilet"></ul>
+<section class="band"><div class="in"><div class="ty-duzen" id="ty-duzen"><div class="ty-kutu" id="ty-kutu"><canvas id="ty-tuval" role="img" aria-label="Turnenin gece haritası. Araba, listede baktığın konserin şehrine gider."></canvas><p class="ty-bilgi" id="ty-bilgi" aria-hidden="true"><b></b><span></span></p></div><ul class="ty-liste" id="bilet"></ul></div>
 <p class="durum" id="gdurum" role="status" style="margin-top:20px"></p>
 <a class="pill" href="#rehber" style="background:var(--hot);color:var(--hot-y)">Turne rehberini aç</a>
 <a class="pill" href="isik.html">Konser için ışık çubuğunu aç</a>
@@ -721,6 +709,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <script src="harita.js"></script>
 <script src="alt-menu.js"></script>
 <script src="atari.js"></script>
+<script src="turne.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

@@ -1,0 +1,77 @@
+/* Biletler sayfası: turne yolu haritası ve koparılan biletler (turne.js) */
+.ty-duzen{--harita:min(720px,100vh - 108px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(24px,3.4vw,52px);align-items:start}
+.ty-duzen.haritasiz{grid-template-columns:minmax(0,680px)}
+.ty-kutu{scroll-margin-bottom:var(--alt,0px);position:sticky;top:84px;height:var(--harita);min-height:340px;overflow:hidden;border-radius:6px 34px 6px 34px;background:#070508}
+.ty-kutu[hidden]{display:none}
+.ty-kutu canvas{display:block;width:100%;height:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ty-bilgi{position:absolute;inset:auto 0 0;margin:0;padding:44px 22px 18px;pointer-events:none;background:linear-gradient(#07050800,#070508 58%)}
+.ty-bilgi b{display:block;font:700 clamp(16px,2vw,25px)/1.25 Unbounded,sans-serif;color:var(--butter)}
+.ty-liste{list-style:none;margin:0;padding:0;display:grid;gap:52px}
+.ty-bilet{--koc:128px;--on:262px;--dis:12px;min-width:0}
+.ty-on{position:relative;height:var(--on);perspective:1500px;isolation:isolate}
+.ty-kagit{position:absolute;inset:0;transform-style:preserve-3d}
+/* Kâğıt: kenarda yarım ay oyuklar, koçanla arasında birbirine geçen dişler */
+.ty-govde,.ty-kocan{position:absolute;inset:0;background:var(--c);color:var(--t);backface-visibility:hidden}
+.ty-govde{right:calc(var(--koc) - 4px);transform-origin:0 50%;padding:20px 26px;display:flex;flex-direction:column;overflow:hidden;clip-path:var(--gk)}
+.ty-kocan{left:auto;width:var(--koc);transform-origin:0 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;clip-path:var(--kk)}
+.ty-bilet{
+--gk:polygon(0 0,calc(100% - 16px) 0,calc(100% - 14px) 7px,calc(100% - 9px) 11px,calc(100% - 4px) 13px,100% 14px,calc(100% - 4px) 18%,100% 24%,calc(100% - 4px) 30%,100% 36%,calc(100% - 4px) 42%,100% 48%,calc(100% - 4px) 54%,100% 60%,calc(100% - 4px) 66%,100% 72%,calc(100% - 4px) 78%,100% 84%,calc(100% - 4px) calc(100% - 13px),calc(100% - 9px) calc(100% - 11px),calc(100% - 14px) calc(100% - 7px),calc(100% - 16px) 100%,0 100%,0 94%,6px 91%,6px 87%,0 84%,0 74%,6px 71%,6px 67%,0 64%,0 55%,6px 52%,6px 48%,0 45%,0 36%,6px 33%,6px 29%,0 26%,0 16%,6px 13%,6px 9%,0 6%);
+--kk:polygon(16px 0,100% 0,100% 6%,calc(100% - 6px) 9%,calc(100% - 6px) 13%,100% 16%,100% 26%,calc(100% - 6px) 29%,calc(100% - 6px) 33%,100% 36%,100% 45%,calc(100% - 6px) 48%,calc(100% - 6px) 52%,100% 55%,100% 64%,calc(100% - 6px) 67%,calc(100% - 6px) 71%,100% 74%,100% 84%,calc(100% - 6px) 87%,calc(100% - 6px) 91%,100% 94%,100% 100%,16px 100%,14px calc(100% - 7px),9px calc(100% - 11px),0 calc(100% - 13px),4px 84%,0 78%,4px 72%,0 66%,4px 60%,0 54%,4px 48%,0 42%,4px 36%,0 30%,4px 24%,0 18%,4px 14px,9px 11px,14px 7px)}
+/* Yırtılınca görünen beyaz kâğıt lifi */
+.ty-govde:after,.ty-kocan:after{content:"";position:absolute;inset:0 0 0 auto;width:7px;background:#fff;opacity:0}.ty-kocan:after{inset:0 auto 0 0}
+.yirtik :is(.ty-govde,.ty-kocan):after{opacity:.9}
+.ty-kocan:before{content:"";position:absolute;inset:18px auto 18px 5px;border-left:3px dotted var(--t);opacity:.55}
+.ty-govde svg{position:absolute;right:0;bottom:0;width:min(100%,430px);height:64%;color:var(--g)}
+.ty-govde>*:not(svg){position:relative}
+.ty-govde p{margin:0;line-height:1.4;font-weight:600}
+.ty-ust b{font-family:Unbounded,sans-serif;margin-right:6px}
+.ty-bilet h2{font-size:clamp(28px,3.5vw,45px);line-height:1.1;margin:6px 0 auto;overflow-wrap:normal;white-space:nowrap}
+.ty-govde time{font-weight:600}.ty-govde time b{font:800 21px/1.3 Unbounded,sans-serif;margin-right:6px}
+.ty-govde small{margin-top:8px;font-size:13px;font-weight:600}
+.ty-kocan b{font:800 60px/1 Unbounded,sans-serif}.ty-kocan span{font-weight:700}
+.ty-kocan em{margin-top:20px;padding:7px 16px;border-radius:18px;background:var(--t);color:var(--c);font:800 15px/1.4 Figtree,sans-serif}
+.ty-kopar,.ty-kopar:hover{position:absolute;inset:0;width:100%;height:100%;border-radius:4px;background:none;-webkit-tap-highlight-color:transparent}
+.ty-kocan{transition:transform .25s cubic-bezier(.2,.8,.3,1)}
+@media(hover:hover){.ty-bilet:not(.acik,.yirtik) .ty-on:hover .ty-kocan{transform:rotate(2.4deg)}}
+.ty-bilet.acik .ty-kagit{visibility:hidden}
+.ty-kirpinti{position:absolute;width:6px;height:5px;background:#fff;pointer-events:none}
+/* Salon */
+.ty-salon{position:absolute;inset:1px;overflow:hidden;visibility:hidden;border-radius:4px;background:#08050c}
+.ty-bilet:is(.acik,.salonlu) .ty-salon{visibility:visible}
+.ty-salon canvas{position:absolute;inset:0;width:100%;height:100%}
+.ty-salon .ty-kitle{inset:auto 0 -8px;height:calc(30% + 14px);animation:ty-sallan 1.9s ease-in-out infinite alternate}
+.ty-salon .ty-kitle.on{height:calc(24% + 14px);animation-duration:1.5s;animation-direction:alternate-reverse}
+@keyframes ty-sallan{from{transform:translate(-3px,3px)}to{transform:translate(3px,-3px)}}
+.ty-isin{position:absolute;inset:0}
+.ty-isin i{position:absolute;top:4%;left:calc(var(--n)*17% + 1%);width:13%;height:105%;transform-origin:50% 0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,var(--i) 80%,#fff),color-mix(in srgb,var(--i) 38%,#0000) 40%,#0000 88%);opacity:.5;animation:ty-tara 5.4s calc(var(--n)*-1.3s) ease-in-out infinite alternate}
+@keyframes ty-tara{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+.ty-ekran{position:absolute;left:50%;top:11%;translate:-50% 0;width:min(78%,400px);height:60%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;background:#0b0610f0;border:2px solid var(--neon);box-shadow:0 0 34px color-mix(in srgb,var(--neon) 55%,#0000)}
+.ty-ekran p{margin:0;font-weight:700;line-height:1.3}
+.ty-ekran .gun{display:block;font:800 clamp(32px,3.6vw,46px)/1.15 Unbounded,sans-serif;color:var(--butter)}.ty-ekran .yazi{font-size:22px}
+.ty-ekran .sa{display:flex;justify-content:center;gap:16px}.ty-ekran .sa span{min-width:52px;font-size:14px;line-height:1.3}
+.ty-ekran .sa b{display:block;font:700 22px/1.15 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.ty-ekran small{font-size:15px}
+/* Biletin altındaki gerçek işler */
+.ty-al{display:flex;align-items:center;gap:18px;margin-top:18px}
+.ty-al p{margin:0;line-height:1.35}
+.ty-al .dugme{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:150px;text-decoration:none}
+.ty-bilet .islem{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ty-bilet .gelen:empty{display:none}
+.ty-bilet.bulundu{outline-offset:12px}
+@media(max-width:900px){
+.ty-duzen{--harita:clamp(190px,33svh,290px);grid-template-columns:minmax(0,1fr);gap:26px}
+.ty-kutu{top:60px;z-index:4;min-height:0;margin-inline:-16px;border-radius:0;border-bottom:2px solid var(--neon)}
+.ty-bilgi{padding:26px 16px 8px;line-height:1.35}
+.ty-bilet,.ty-bilet :is(a,button){scroll-margin:calc(var(--harita) + 72px) 0 calc(var(--alt,0px) + 12px)}
+}
+@media(max-width:560px){
+.ty-bilet{--koc:84px;--on:226px}
+.ty-govde{padding:14px 14px 12px 18px}.ty-bilet h2{font-size:clamp(25px,8vw,34px)}
+.ty-govde p,.ty-govde time{font-size:15px}.ty-govde time b{font-size:18px}
+.ty-kocan b{font-size:42px}.ty-kocan em{padding:6px 10px;font-size:14px}
+.ty-ekran{width:82%}
+}
+@media(max-width:350px){.ty-bilet{--koc:76px;--on:268px}.ty-bilet h2{font-size:22px}.ty-kocan em{padding:5px 7px;font-size:12px}}
+@media(max-height:480px){.ty-kutu{position:relative;top:0;height:300px}.ty-bilet,.ty-bilet :is(a,button){scroll-margin-top:72px}}
+.ef-kapali .ty-salon *{animation:none}
+@media(prefers-reduced-motion:reduce){.ty-salon *{animation:none!important}.ty-kocan{transition:none}}

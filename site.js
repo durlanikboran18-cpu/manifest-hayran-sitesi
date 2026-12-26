@@ -446,7 +446,7 @@ const veriCiz=()=>{
  const dg=dogumlar(),ilk=dg.filter(d=>d.kalan===dg[0].kalan),gm=d=>d.toLocaleDateString(yerel[dil],{day:'numeric',month:'long'});
  $('dogum').innerHTML=`<img src="photos/${ilk[0].k.id}.webp" width="740" height="1190" alt=""><div><h3>${t(ilk[0].kalan?'Sıradaki doğum günü':'Bugün doğum günü')}: <a href="#${ilk[0].k.id}">${ilk[0].k.ad}</a></h3><p class="big">${ilk[0].kalan?adet(ilk[0].kalan,'gün'):t('İyi ki doğdun!')}</p><p>${t('{0}, {1} yaşına giriyor.',gm(ilk[0].d),ilk[0].yas)}</p><ul>${dg.slice(1).map(d=>`<li><b>${d.k.ad.split(' ')[0]}</b> ${gm(d.d)}</li>`).join('')}</ul></div>`;
  $('line').innerHTML=yol.map(y=>`<li><time>${t(y[0])}</time><h3>${t(y[1])}</h3><p>${t(y[2])}</p></li>`).join('');
- $('bilet').innerHTML=sirada.map(k=>`<li class="ticket" data-ad="${k.gun}"><time datetime="${k.gun}" style="--c:${k.c};--t:${k.t}"><b>${gunu(k).getDate()}</b>${yaz(k,{month:'long',year:'numeric'})}<br>${yaz(k,{weekday:'long'})}</time><div class="yer"><h2>${t(k.sehir)}</h2><p>${k.salon}, ${t(k.ulke)}</p>${k.saat?`<p>${t(k.saat)}</p>`:''}${k.fiyat?`<p>${t(k.fiyat)}</p>`:''}<div class="islem"><button type="button" data-gel="${k.gun}" aria-pressed="false">${S24('<path d="m5 12.500 4.500 4.500L19 7"/>')}<span>${t('Ben de geliyorum')}</span></button><a href="${takvim(k)}"${ANDROID?' target="_blank" rel="noopener"':` download="manifest-${k.gun}.ics"`}>${S24('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5"/>')}${t('Takvime ekle')}</a><a href="#rehber" data-rehber="${k.gun}">${S24('<path d="M12 22S4 15 4 9a8 8 0 0 1 16 0c0 6-8 13-8 13z"/><circle cx="12" cy="9" r="2.500"/>')}${t('Şehir rehberi')}</a></div><p class="gelen" data-gelen="${k.gun}"></p></div><div class="al"><a href="${k.link}" target="_blank" rel="noopener" aria-label="${t('{0} konseri için bilet al, {1}',t(k.sehir),k.satici)}">${t('Bilet al')}</a>${t('{0} sitesinde',k.satici)}</div></li>`).join('')||`<li>${t('Şu an duyurulmuş yeni bir konser yok.')}</li>`;
+ turne.ciz();
  $('rehberlist').innerHTML=sirada.filter(k=>rehber[k.gun]).map(k=>{const h=rehber[k.gun];return`<article data-ad="r${k.gun}"><div class="bas" style="--c:${k.c};--t:${k.t}"><h2>${t(k.sehir)}</h2><p><b>${yaz(k,{day:'numeric',month:'long',weekday:'long'})}</b></p><p>${k.salon}</p><p>${k.saat?t(k.saat):''}</p></div><dl>${[['Ulaşım',h.yol],['Çanta',h.canta],['Bil diye',h.ek],['Adres',h.adres]].map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}<div class="son">${h.site.map(([a,l])=>`<a href="${l}" target="_blank" rel="noopener">${t('{0}: salonun sayfası',t(a))}</a>`).join('')}</div></dl></article>`}).join('')||`<p>${t('Şu an duyurulmuş yeni bir konser yok.')}</p>`;
  $('gecmis').innerHTML=[...new Set(tumGecmis.map(g=>g[0].slice(0,4)))].map(y=>`<h3>${y}</h3><ul>${tumGecmis.filter(g=>g[0].startsWith(y)).map(g=>`<li data-ad="${g[0]}"><time datetime="${g[0]}">${aralik(g)}</time><b>${t(g[2])}</b><span>${t(g[4])}, ${t(g[3])}${g[5]?`. ${t(g[5])}`:''}</span></li>`).join('')}</ul>`).join('');
  $('kalan').hidden=!sirada[0];
@@ -908,6 +908,7 @@ $('dil').onchange=e=>{dil=e.target.value;sakla('dil',dil);const g=new Set((sakla
 const soz=SOZ({$,t,adet,kizlar,sakla,kar,paylas,bitince:()=>rozetBak()});
 const haftanin=HAFTANIN({$,t,adet,gruplar:SGRUP,yerel,dil:()=>dil,bugun:bugunTR,degisti:()=>sarki?.hafta()});
 const harita=HARITA({$,t,dil:()=>dil,paylas});
+const turne=TURNE({$,t,dil:()=>dil,adet,yaz,gunu,konser,sirada,takvim,S24,ANDROID,NEON:EFEKT.NEON});
 const tunel=TUNEL($('hikaye'),ICERIK.durak,t);
 // Üyelik veritabanı kurulana kadar blog ve hesap görünmez, konser işaretleri eski yoldan sürer
 const uyelik=DEPO.uyelikAcik?UYELIK({$,t,yerel,dil:()=>dil,adet,rozetBak,sakla}):null;
@@ -922,7 +923,7 @@ const atari=ATARI({$,t,skorlar:()=>{
  return{quiz:q&&t('Rekor: {0}',q+'/10'),koleksiyon:kv.gun===bugunTR()&&t('Albümün: {0} / {1}',Object.keys(kv.k).length,24),kimsoyluyor:sz&&t('Bitirdiğin şarkı: {0} / {1}',sz,ICERIK.parca.length),
   kartlar:kr&&t('En iyi: {0} hamle',kr),sureli:sr&&t('Rekor: {0}',sr),gunun:g.gun===bugunTR()&&t('Serim: {0}',adet(+g.seri||1,'gün')),rozetler:rn&&t('Sende: {0} / {1}',rn,rozet.length)};
 }});
-EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>tunel.renk?.(r)});
+EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>{tunel.renk?.(r);turne.renk()}});
 dilUygula();rozetBak(true);
 history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)donuyor=a.matches('.back,[data-don]')},true);

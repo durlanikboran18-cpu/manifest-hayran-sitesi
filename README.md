@@ -67,3 +67,10 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - Yeni oyun eklerken `index.html`'deki `.at-salon` listesine bir satır, `atari.js` içindeki `EKRAN`'a aynı `data-o` adıyla bir çizim eklenmeli. Sütun sayıları (6, 4, 2) 12 makineye göre; sayı değişirse son sıra eksik kalır.
 - Işıklı satırdaki rekorlar `site.js` içindeki `skorlar` işlevinden gelir, tarayıcıdaki kayıtlardan okunur.
 - Ekranlar yalnız görünürken, saniyede 8 kare çizilir.
+
+## Biletler ve turne yolu (26 Aralık 2026)
+
+- `turne.js`, `turne.css`: `#biletler` sayfasındaki koparılan hatıra biletleri, arkalarındaki salon ve geri sayım, kaydırdıkça ilerleyen araba ve gece haritası. Çevirileri de içinde.
+- Konserler `site.js` içindeki `konser` listesinden, harita `harita-veri.js` içinden okunur. Yeni şehirde isteğe bağlı olarak `SILUET` (biletteki çizim) ve `ARA` (yolun ara noktaları) eklenir; yoksa genel çizim ve düz kavis kullanılır. Şehir `harita-veri.js` içinde de bulunmalı.
+- Biletlere barkod, karekod ya da koltuk numarası eklenmemeli; üstlerindeki "girişte geçmez" yazısı kalmalı.
+- Geri sayım Orta Avrupa saatiyledir. Harita yalnız kaydırırken çizilir, dururken iş yapmaz.
