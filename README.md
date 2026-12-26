@@ -25,3 +25,11 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `uyelik.js`: giriş, blog ve girişli konser işaretleme. `depo.js` içindeki `uyelikAcik` true olana kadar görünmez. Önce `veritabani/003-uyelik-blog.sql` çalıştırılmalı.
 - Sayfada satır içi betik yok; `index.html` başındaki içerik güvenlik kuralı yalnız sitenin kendi betiklerine izin verir.
 - `demo-bilet.html`, `demo-bilet.js`, `demo-bilet-veri.js`, `jsqr.js`: bilet okutmalı mesajlaşmanın demosu. Menüde yer almaz, ağ isteği yapmaz. `jsqr.js` dışarıdan alındı (Apache-2.0).
+
+## Işık çubuğu (26 Aralık 2026)
+
+- `isik.html`, `isik.js`, `isik.css`: konserde telefonu üyenin renginde ışığa çeviren ayrı sayfa. `isik.html#sueda` gibi bir adres o üyeyi seçili açar.
+- `isik-sw.js`: sayfayı internetsiz açar. Yalnız `isik.html`'i yönetir. İçindeki listede geçen dosyalardan biri değişince `SURUM` artırılmalı.
+- `isik-dil.js`: çeviriler. `isik-tanit.css`: anasayfadaki tanıtım bölümü.
+- Şarkı listesi ve tempolar `isik.js` içindeki `SARKI`'da. Yeni şarkı çıkınca oraya da eklenmeli.
+- Parlama saniyede en çok iki kez olur (`ARALIK`). Işığa duyarlı epilepsi yüzünden bu sınır yükseltilmemeli.

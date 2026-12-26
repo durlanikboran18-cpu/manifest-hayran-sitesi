@@ -830,13 +830,13 @@ const araDizin=()=>[
  ...tumGecmis.map(g=>({tur:'Geçmiş konser',ad:t(g[2]),alt:`${aralik(g)} ${g[0].slice(0,4)}, ${t(g[4])}`,l:'biletler',h:g[0],ek:`${g[2]} ${g[3]} ${t(g[3])} ${g[5]} ${t(g[5])}`})),
  ...ICERIK.album.map(a=>({tur:'Albüm',ad:t(a.ad),alt:t(a.yer),l:'album-'+a.id,ek:`${a.ad} ${a.yer} ${a.v.map(v=>t(v[1])).join(' ')} foto video`})),
  ...haberler.map(n=>({tur:'Haber',ad:t(n[1]),alt:yaz({gun:n[0]},{day:'numeric',month:'long',year:'numeric'}),l:'haberler',h:n[1],ek:`${n[1]} ${n[2]} ${t(n[2])}`})),
- ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[['Blog','blog'],['Hesabım','hesap']]:[]].map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
+ ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Işık çubuğu','isik.html'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[['Blog','blog'],['Hesabım','hesap']]:[]].map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
 let araSon=[];
 const araCiz=()=>{
  const k=sade($('ara-k').value).split(/\s+/).filter(Boolean);
  araSon=k.length?araDizin().map(d=>({d,a:sade(d.ad),h:sade(`${d.ad} ${d.alt} ${t(d.tur)} ${d.ek}`)})).filter(x=>k.every(w=>x.h.includes(w))).sort((x,y)=>y.a.includes(k[0])-x.a.includes(k[0])).map(x=>x.d).slice(0,30):[];
  yz($('ara-d'),!k.length?'Aramak istediğini yaz.':araSon.length?['Sonuç: {0}',araSon.length]:'Sonuç yok. Başka bir kelime dene.');
- $('ara-s').innerHTML=araSon.map((d,i)=>`<li><a href="#${d.l}" data-i="${i}"><small>${t(d.tur)}</small><b>${d.ad}</b>${d.alt?`<br>${d.alt}`:''}</a></li>`).join('');
+ $('ara-s').innerHTML=araSon.map((d,i)=>`<li><a href="${d.l.includes('.html')?'':'#'}${d.l}" data-i="${i}"><small>${t(d.tur)}</small><b>${d.ad}</b>${d.alt?`<br>${d.alt}`:''}</a></li>`).join('');
 };
 $('ara-k').oninput=araCiz;
 $('ara-s').onclick=e=>{const a=e.target.closest('a');if(a)hedef=araSon[a.dataset.i].h||''};
