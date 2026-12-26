@@ -30,7 +30,7 @@ window.HAFTANIN=({$,t,adet,gruplar,yerel,dil,bugun,degisti})=>{
 const K=window.SARKIKAPAK,alan=$('hs-alan'),kalan=$('hs-kalan'),L=gruplar.flatMap(([,l])=>l),BAS=Date.parse('2026-12-21'),GUN=864e5;
 const kac=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bulS=ad=>L.find(s=>s.ad===ad),oy=n=>adet(n,'oy');
-let son=null,hata='',mesgul='',kurulu='',ses='';
+let son=null,hata='',mesgul='',denen='',kurulu='',ses='';
 // Sitede artık bulunmayan bir ad kazanmış görünürse sıradaki şarkıya geçilir
 const birinci=g=>{const x=g.ilk.find(([ad])=>bulS(ad));return x&&{sarki:bulS(x[0]),oy:x[1],hafta:g.hafta}};
 const gecen=()=>(son?.gecen||[]).map(birinci).filter(Boolean);
@@ -61,7 +61,7 @@ const ciz=()=>{
  sahneCiz();
  const say=new Map(son.say.filter(([ad])=>bulS(ad))),top=[...say.values()].reduce((a,b)=>a+b,0),benim=son.benim;
  alan.querySelectorAll('[data-oy]').forEach(b=>{const ad=b.dataset.oy,n=say.get(ad)||0,v=benim===ad;b.setAttribute('aria-pressed',v);b.classList.toggle('bekle',mesgul===ad);
-  b.style.setProperty('--o',benim&&top?n/top:0);b.querySelector('em').textContent=benim?[v&&t('Senin oyun'),n&&oy(n)].filter(Boolean).join(', '):''});
+  b.style.setProperty('--o',benim&&top?n/top:0);b.querySelector('em').textContent=hata&&denen===ad?t(hata):benim?[v&&t('Senin oyun'),n&&oy(n)].filter(Boolean).join(', '):''});
  const d=mesgul?t('Oyun kaydediliyor.'):hata?t(hata)+' '+t('Biraz sonra tekrar dene.'):benim?t('Oyun: {0}. Hafta bitene kadar değiştirebilirsin.',benim):t('Plağına dokunduğun şarkı oyunu alır.')+' '+t('Sonucu görmek için oyunu ver.');
  if(d!==ses||$('hs-durum').textContent!==d)$('hs-durum').textContent=ses=d;
  const sira=(l,f)=>`<ol class="hs-sira">${l.map(f).join('')}</ol>`,ilk=[...say].slice(0,5),eski=gecen().slice(1);
@@ -71,7 +71,7 @@ const ciz=()=>{
 const yenile=async()=>{try{son=await DEPO.cagir('hafta_oku',{});hata=''}catch{if(!son)hata='Oylama şu an kullanılamıyor.'}degisti?.();ciz()};
 alan.addEventListener('click',async e=>{
  const b=e.target.closest('[data-oy]'),ad=b?.dataset.oy;if(!ad||mesgul||son.benim===ad)return;
- mesgul=ad;hata='';ciz();
+ mesgul=denen=ad;hata='';ciz();
  try{await DEPO.cagir('hafta_yaz',{p_sarki:ad});son=await DEPO.cagir('hafta_oku',{})}catch{hata='Oyun kaydedilemedi.'}
  mesgul='';ciz()});
 // Sayfa açıkken başkalarının oyları dakikada bir gelir; hafta değişince de yeni kazanan kendiliğinden görünür
