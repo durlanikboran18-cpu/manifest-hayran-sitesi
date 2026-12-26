@@ -43,7 +43,7 @@ h2{font-size:clamp(28px,4.4vw,46px);font-weight:800}
 h3{font-size:19px;font-weight:600;line-height:1.25}
 p{margin:0}
 a{color:inherit}
-a:focus-visible,button:focus-visible,.line:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .in{width:min(1240px,100% - 32px);margin-inline:auto}
 .band{padding-block:clamp(48px,7vw,96px)}
 
@@ -78,10 +78,6 @@ h1{font-size:clamp(52px,8.4vw,108px);font-weight:800;letter-spacing:-.05em;line-
 button{width:48px;height:48px;border-radius:50%;border:0;background:var(--yuzey);color:var(--vurgu);cursor:pointer;display:grid;place-items:center}
 button:hover{background:var(--koyu)}
 .mid :focus-visible{outline-color:var(--butter)}
-.line{list-style:none;margin:32px 0 0;padding:0 0 14px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:#fff transparent}
-.line li{flex:0 0 min(270px,78vw);scroll-snap-align:start;background:var(--yuzey);color:var(--wine);border-radius:24px;padding:22px}
-.line time{display:block;color:var(--vurgu);font-weight:800;margin-bottom:26px}
-.line p{margin-top:8px}
 
 .cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:32px}
 .card{display:block;text-decoration:none}
@@ -356,11 +352,11 @@ header{background:#070508}
 .shead,.bhead{background:radial-gradient(90% 130% at 12% 0,var(--bas1),var(--bas2) 48%,#070508 82%)}
 .kalan{background:var(--koyu)}
 .box,.line li,.song,.haber li,.soru,.form,.facts div{border:1px solid #ffffff17}
+.box,.song,.haber li,.ticket,.soru,.form,.facts div{border:1px solid #ffffff17}
 .box.hot,.box.wine,.box.butter,.box.soft{background:var(--yuzey);color:var(--wine)}
 .box .big{color:var(--butter)}
 .box.hot .big{color:var(--vurgu)}
 .steps li{border-color:var(--neon)}
-.line li{border-top:3px solid var(--neon)}
 .oylar i{background:var(--cubuk1)}.oylar button{border-color:transparent}.oylar [aria-pressed=true] i{background:var(--cubuk2)}
 .other li,.liste li{border-color:#ffffff24}
 .dogum{background:var(--yuzey);border:1px solid #ffffff17}.dogum .big{color:var(--butter)}
@@ -372,7 +368,7 @@ a.kat:hover{border-color:var(--neon)}
 .go a{background:var(--koyu)}.album .go a{background:var(--koyu);color:#fff}
 .hafiza button{border-color:var(--koyu)}
 footer{background:#000;border-top:1px solid #ffffff1c}
-:is(a,button,.line,select,input):focus-visible{outline-color:var(--butter)}
+:is(a,button,select,input):focus-visible{outline-color:var(--butter)}
 
 /* Karşılama: garaj sahnesi */
 .hero{position:relative;padding:0;min-height:min(860px,calc(100svh - 60px));display:grid;align-items:end;overflow:hidden;isolation:isolate}
@@ -428,6 +424,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <link rel="stylesheet" href="harita.css">
 <link rel="stylesheet" href="atari.css">
 <link rel="stylesheet" href="turne.css">
+<link rel="stylesheet" href="kaset.css">
 <link rel="stylesheet" href="efekt.css">
 <link rel="stylesheet" href="alt-menu.css">
 </head>
@@ -457,11 +454,9 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <div class="tn-gosterge" aria-hidden="true"><svg viewBox="0 0 168 132" fill="none" stroke-linecap="round"><path d="M22 120a72 72 0 1 1 124 0" stroke="#ffffff30" stroke-width="8"/><path d="M130 48a72 72 0 0 1 16 72" style="stroke:var(--neon)" stroke-width="8"/><g class="tn-ibre"><path d="M84 84V26" style="stroke:var(--neon)" stroke-width="5"/></g></svg><div class="tn-hiz"><b>0</b></div><div class="tn-tarih"></div></div>
 <div class="tn-alt"><div class="tn-nokta"></div><a class="tn-gec" href="#yolculuk">Hikâyeyi geç</a><div class="tn-ok"><button type="button" data-yon="-1" aria-label="Önceki durak"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l7-7 7 7"/></svg></button><button type="button" data-yon="1" aria-label="Sonraki durak"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 7 7 7-7"/></svg></button></div></div></div></section>
 
-<section class="band mid" id="yolculuk"><div class="in">
-<div class="top"><h2>Şarkı şarkı yolculuk</h2><div class="btns"><button id="prev" aria-label="Önceki"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 10l7 7"/></svg></button><button id="next" aria-label="Sonraki"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m7 3 7 7-7 7"/></svg></button></div></div>
-<ol class="line" id="line" tabindex="0" aria-label="Zaman çizgisi"></ol>
-<a class="pill" href="#sarkilar">Tüm şarkıları gör</a>
-</div></section>
+<section class="band kst" id="yolculuk"><div class="in"><h2>Dönem dönem manifest</h2><p>Bandı sürükle ya da tuşlara bas, kaset o döneme sarılsın.</p></div>
+<div id="kaset" role="group"></div>
+</section>
 
 <section class="band" id="kizlar"><div class="in">
 <h2>manifest kızları</h2><p style="margin-top:12px">Direksiyonu çevir, öne gelen karta tıkla. Dönerek profile geçer.</p>
@@ -710,6 +705,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <script src="alt-menu.js"></script>
 <script src="atari.js"></script>
 <script src="turne.js"></script>
+<script src="kaset.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

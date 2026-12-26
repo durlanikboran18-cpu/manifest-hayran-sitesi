@@ -74,3 +74,8 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - Konserler `site.js` içindeki `konser` listesinden, harita `harita-veri.js` içinden okunur. Yeni şehirde isteğe bağlı olarak `SILUET` (biletteki çizim) ve `ARA` (yolun ara noktaları) eklenir; yoksa genel çizim ve düz kavis kullanılır. Şehir `harita-veri.js` içinde de bulunmalı.
 - Biletlere barkod, karekod ya da koltuk numarası eklenmemeli; üstlerindeki "girişte geçmez" yazısı kalmalı.
 - Geri sayım Orta Avrupa saatiyledir. Harita yalnız kaydırırken çizilir, dururken iş yapmaz.
+
+## Hikâye kaseti (26 Aralık 2026)
+
+- `kaset.js`, `kaset.css`: ana sayfada tünelin altındaki kaset (`#yolculuk`), çevirileri de içinde. Grubun yolculuğu dokuz dönem; ilk dördü A yüzünde, kalanı B yüzünde. Eski "Şarkı şarkı yolculuk" kartlarının yerine geçti.
+- Yeni dönem ya da kayıt `kaset.js` içindeki `DONEM` listesine eklenir. `iz` satırındaki ad `site.js` şarkı listelerinde aynen geçiyorsa o şarkıya bağlanır. Turne bittiğinde "Boş bant" dönemi yeniden yazılmalı; şehirleri `site.js` içindeki `konser` listesinden gelir.

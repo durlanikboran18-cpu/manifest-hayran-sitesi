@@ -47,17 +47,6 @@ const kizlar=[
  {id:'esin',ad:'Esin Bahat',rol:'Ana dansçı',c:'#f3d021',t:'#43061f',
   yazi:'Dansa ilkokulda halk oyunlarıyla başladı, lisede salsa ve bachata yaptı. Üniversitede dört yıl uluslararası dans sporu eğitimi aldı ve lisanslı sporcu olarak yarıştı. Gruptan önce profesyonel dansçı ve eğitmendi.',
   bilgi:{'Doğum':'9 Ağustos 2000, İstanbul','Eğitim':'Doğuş Üniversitesi, Psikoloji','Rengi':'Sarı','Stili':'Sade ama cesur','En çok dinlediği':'Alternatif R&amp;B ve pop','Sevdiği kitap':'Nietzsche Ağladığında'}}];
-const yol=[
- ['Şubat 2025','Zamansızdık','İlk şarkı ve hemen ardından ilk konser.'],
- ['Nisan 2025','Arıyo','İkinci tekli.'],
- ['Mayıs 2025','KTS ve Snap','İkisi de Türkiye listesinde ilk ona girdi.'],
- ['Haziran 2025','Manifestival','İlk albüm ve aynı adlı festival.'],
- ['Ekim 2025','Rüya','Albüm sonrası dönemin ilk teklisi.'],
- ['Aralık 2025','Amatör','Türkiye listesinde beş numaraya çıktı.'],
- ['Nisan 2026','Daha İyi','Türkiye listesinde bir numara.'],
- ['Temmuz 2026','Toz Pembe','Bir liste birinciliği daha.'],
- ['Yaz 2026','Sunny Hill','Priştine’deki festivalde Katy Perry’den hemen önce çaldılar.'],
- ['Ekim 2026','Tralala','İlk İngilizce şarkı ve Wembley konseri.']];
 // Yeni konser eklemek için listeye bir satır ekle. Tarihi geçen konserler kendiliğinden kalkar.
 const konser=[
  {gun:'2027-05-16',sehir:'Hamburg',ulke:'Almanya',salon:'Barclays Arena',saat:'Kapı 18.00, konser 20.00',satici:'Barclays Arena',link:'https://www.barclays-arena.de/events/manifest',c:'#d6006c',t:'#fff'},
@@ -445,7 +434,6 @@ const veriCiz=()=>{
  kizCiz();
  const dg=dogumlar(),ilk=dg.filter(d=>d.kalan===dg[0].kalan),gm=d=>d.toLocaleDateString(yerel[dil],{day:'numeric',month:'long'});
  $('dogum').innerHTML=`<img src="photos/${ilk[0].k.id}.webp" width="740" height="1190" alt=""><div><h3>${t(ilk[0].kalan?'Sıradaki doğum günü':'Bugün doğum günü')}: <a href="#${ilk[0].k.id}">${ilk[0].k.ad}</a></h3><p class="big">${ilk[0].kalan?adet(ilk[0].kalan,'gün'):t('İyi ki doğdun!')}</p><p>${t('{0}, {1} yaşına giriyor.',gm(ilk[0].d),ilk[0].yas)}</p><ul>${dg.slice(1).map(d=>`<li><b>${d.k.ad.split(' ')[0]}</b> ${gm(d.d)}</li>`).join('')}</ul></div>`;
- $('line').innerHTML=yol.map(y=>`<li><time>${t(y[0])}</time><h3>${t(y[1])}</h3><p>${t(y[2])}</p></li>`).join('');
  turne.ciz();
  $('rehberlist').innerHTML=sirada.filter(k=>rehber[k.gun]).map(k=>{const h=rehber[k.gun];return`<article data-ad="r${k.gun}"><div class="bas" style="--c:${k.c};--t:${k.t}"><h2>${t(k.sehir)}</h2><p><b>${yaz(k,{day:'numeric',month:'long',weekday:'long'})}</b></p><p>${k.salon}</p><p>${k.saat?t(k.saat):''}</p></div><dl>${[['Ulaşım',h.yol],['Çanta',h.canta],['Bil diye',h.ek],['Adres',h.adres]].map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}<div class="son">${h.site.map(([a,l])=>`<a href="${l}" target="_blank" rel="noopener">${t('{0}: salonun sayfası',t(a))}</a>`).join('')}</div></dl></article>`}).join('')||`<p>${t('Şu an duyurulmuş yeni bir konser yok.')}</p>`;
  $('gecmis').innerHTML=[...new Set(tumGecmis.map(g=>g[0].slice(0,4)))].map(y=>`<h3>${y}</h3><ul>${tumGecmis.filter(g=>g[0].startsWith(y)).map(g=>`<li data-ad="${g[0]}"><time datetime="${g[0]}">${aralik(g)}</time><b>${t(g[2])}</b><span>${t(g[4])}, ${t(g[3])}${g[5]?`. ${t(g[5])}`:''}</span></li>`).join('')}</ul>`).join('');
@@ -900,7 +888,7 @@ const dilUygula=()=>{
  sabit.forEach(f=>f());veriCiz();koleksiyon.ciz();ciz();testCiz();gunCiz();surCiz();rozetCiz();araCiz();haf.k.forEach((_,i)=>hafKart(i));
  for(const[el,p]of canli)el.isConnected?yz(el,...p):canli.delete(el);
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
- katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();atari.ciz();uyelik?.ciz();anilar&&anilar.ciz();
+ katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();kaset.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();atari.ciz();uyelik?.ciz();anilar&&anilar.ciz();
  const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);
  EFEKT.ciz();
 };
@@ -910,6 +898,7 @@ const haftanin=HAFTANIN({$,t,adet,gruplar:SGRUP,yerel,dil:()=>dil,bugun:bugunTR,
 const harita=HARITA({$,t,dil:()=>dil,paylas});
 const turne=TURNE({$,t,dil:()=>dil,adet,yaz,gunu,konser,sirada,takvim,S24,ANDROID,NEON:EFEKT.NEON});
 const tunel=TUNEL($('hikaye'),ICERIK.durak,t);
+const kaset=KASET({$,t,konser,sarkilar:SGRUP.flatMap(([,l])=>l),sarkiAc:ad=>{hedef=ad;location.hash='sarkilar'}});
 // Üyelik veritabanı kurulana kadar blog ve hesap görünmez, konser işaretleri eski yoldan sürer
 const uyelik=DEPO.uyelikAcik?UYELIK({$,t,yerel,dil:()=>dil,adet,rozetBak,sakla}):null;
 const anilar=uyelik&&DEPO.defterAcik&&ANILAR({$,t,yerel,dil:()=>dil,adet,aralik,konserler:[...konser.filter(k=>+gunu(k)===+bugun).map(k=>[k.gun,'',k.sehir,k.ulke,k.salon,'']),...tumGecmis],neon:ICERIK.neon,uyelik,paylas,sakla,rozetBak});
@@ -935,8 +924,5 @@ $('menuac').onclick=()=>{$('menu').showModal();document.documentElement.style.ov
 $('menukapat').onclick=()=>$('menu').close();
 $('menu').onclose=()=>{document.documentElement.style.overflow=''};
 $('menu').onclick=e=>{const a=e.target.closest('a');if(!a)return;$('menu').close();if(a.hash===location.hash){e.preventDefault();ac()}};
-const go=d=>$('line').scrollBy({left:d*286,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('tekrar').onclick=()=>window.ACILIS?.oyna();
-$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
-$('line').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
 }
