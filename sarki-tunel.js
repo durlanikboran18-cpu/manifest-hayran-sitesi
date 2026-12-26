@@ -1,18 +1,20 @@
 // Şarkılar tüneli: kaydırdıkça kapaklar karanlıktan gelir, öne gelen durur, basınca plağı çıkıp döner.
 // Tek WebGL2 tuvali: neon çubuklar (tunel.js ile aynı yöntem) ve kapak, plak, ışıma çizen ikinci program.
 // WebGL2 yoksa ya da ziyaretçi hareketi azaltmak istiyorsa sayfa doğrudan liste olarak açılır.
-window.SARKITUNEL=(kok,gruplar,t)=>{
+// hafta.kazanan(): haftanın şarkısı (haftanin.js). Girişteki ilk yer onundur; kazanan yoksa orada oylamaya çağıran kapak durur.
+window.SARKITUNEL=(kok,gruplar,t,hafta)=>{
 // false yapılırsa bütün gerçek kapaklar kalkar, yerlerine sitenin kendi çizimleri gelir
 const GERCEK=true;
 // Resmî ses kaydının YouTube görselinde kapak ortadaki karededir
 const kapakYol=(id,ad)=>`https://i.ytimg.com/vi/${id}/${ad}.jpg`;
 const BAS=60; // sitenin üst çubuğunun yüksekliği
 const $=s=>kok.querySelector(s),K=window.SARKIKAPAK;
-const L=gruplar.flatMap(([g,l],gi)=>l.map(s=>({...s,kapak:GERCEK&&s.kapak,g,gi}))),N=L.length;
+const giris=()=>{const k=hafta.kazanan();return k?{...k.sarki,kapak:GERCEK&&k.sarki.kapak,gi:-1,oy:k.oy}:{ad:t('Haftanın şarkısı'),gi:-1,bos:true,bekle:k===undefined}};
+const L=[giris(),...gruplar.flatMap(([g,l],gi)=>l.map(s=>({...s,kapak:GERCEK&&s.kapak,g,gi})))],N=L.length;
 const yol=$('.st-yol'),sahne=$('.st-sahne'),tuval=$('canvas'),bilgi=$('.st-bilgi'),liste=$('.st-liste'),sonuc=$('.st-sonuc'),ilerle=$('.st-ilerle i');
 yol.style.setProperty('--adet',N);
 const kac=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const alt=s=>s.not?t(s.not):t('{0} albümünden, {1}',s.g,s.sure);
+const alt=s=>s.bos?t(s.bekle?'Haftanın şarkısı yükleniyor.':'Girişte hangi şarkı dursun, sen seç.'):s.oy?t('Haftanın şarkısı, {0}',hafta.adet(s.oy,'oy')):s.not?t(s.not):t('{0} albümünden, {1}',s.g,s.sure);
 const OYNAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>',PLAK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/></svg>';
 // Bağlantı düğmesi: içinde küçük bir plak döner, üstüne gelince kılıfından dışarı kayar
 const bag=(l,ad,kisa)=>l?`<a class="plk ${ad==='Spotify'?'sp':'yt'}" href="${kac(l)}" target="_blank" rel="noopener"><i aria-hidden="true">${kisa?'':OYNAT}</i><span>${t(ad)}</span></a>`:`<span class="bos">${t('{0} linki yakında',ad)}</span>`;
@@ -21,8 +23,9 @@ const bag=(l,ad,kisa)=>l?`<a class="plk ${ad==='Spotify'?'sp':'yt'}" href="${kac
 let akt=-1,acik=false,bekleyen=-1,s=0;
 const listeCiz=()=>{
  const q=$('#st-ara').value.trim().toLocaleLowerCase('tr');
- sonuc.innerHTML=gruplar.map(([g],gi)=>{const l=L.map((x,i)=>[x,i]).filter(([x])=>x.gi===gi&&x.ad.toLocaleLowerCase('tr').includes(q));
-  return l.length?`<h2>${t(g)}</h2><ul>${l.map(([x,i])=>`<li class="st-satir" data-ad="${kac(x.ad)}"><button type="button" class="kp" data-ac="${i}" aria-label="${kac(t('{0}, tünelde aç',x.ad))}"></button><div><b>${kac(x.ad)}</b><span>${kac(alt(x))}</span></div><div>${bag(x.yt,'YouTube',1)}${bag(x.sp,'Spotify',1)}</div></li>`).join('')}</ul>`:''}).join('')||`<p>${t('Bu adla bir şarkı yok.')}</p>`;
+ const h=L[0].oy?[[-1,'Haftanın şarkısı']]:[];
+ sonuc.innerHTML=[...h,...gruplar.map(([g],gi)=>[gi,g])].map(([gi,g])=>{const l=L.map((x,i)=>[x,i]).filter(([x])=>x.gi===gi&&x.ad.toLocaleLowerCase('tr').includes(q));
+  return l.length?`<h2${gi<0?' class="hafta"':''}>${t(g)}</h2><ul>${l.map(([x,i])=>`<li class="st-satir" data-ad="${kac(x.ad)}"><button type="button" class="kp" data-ac="${i}" aria-label="${kac(t('{0}, tünelde aç',x.ad))}"></button><div><b>${kac(x.ad)}</b><span>${kac(alt(x))}</span></div><div>${bag(x.yt,'YouTube',1)}${bag(x.sp,'Spotify',1)}</div></li>`).join('')}</ul>`:''}).join('')||`<p>${t('Bu adla bir şarkı yok.')}</p>`;
  sonuc.querySelectorAll('.kp').forEach(b=>{const x=L[b.dataset.ac];if(x.kapak){const r=new Image;r.loading='lazy';r.alt='';r.onerror=()=>r.replaceWith(K.ciz(x,128));r.src=kapakYol(x.kapak,'mqdefault');b.append(r)}else b.append(K.ciz(x,128))});
 };
 $('#st-ara').addEventListener('input',listeCiz);
@@ -34,14 +37,15 @@ const gorunum=(g,i)=>{const l=g==='liste';if(l&&!sonuc.firstChild)listeCiz();lis
  kok.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
  if(l){kapat();scrollTo({top:0,behavior:'instant'})}else{git(i??Math.max(0,akt),true);if(i!==undefined)s=Math.max(0,i-1.4);uyan()}};
 
-const dugmeler=()=>{const x=L[akt];$('.st-dugme').innerHTML=acik?bag(x.yt,'YouTube')+bag(x.sp,'Spotify')+`<button type="button" class="kapa" data-plak aria-label="${t('Plağı kaldır')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:`<button type="button" class="ana" data-plak>${PLAK}${t('Plağı çıkar')}</button>`};
+const OYVER=()=>`<a class="oyver" href="#haftanin">${t('Oy ver')}</a>`;
+const dugmeler=()=>{const x=L[akt];$('.st-dugme').innerHTML=x.bos?OYVER().replace('oyver','ana oyver'):acik?bag(x.yt,'YouTube')+bag(x.sp,'Spotify')+`<button type="button" class="kapa" data-plak aria-label="${t('Plağı kaldır')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:`<button type="button" class="ana" data-plak>${PLAK}${t('Plağı çıkar')}</button>${x.oy?OYVER():''}`};
 const goster=i=>{if(i===akt)return;akt=i;acik=false;const x=L[i],[ad,ek]=K.parcala(x.ad),c=K.stil(x.ad).c;
  kok.style.setProperty('--sa',c[0]);kok.style.setProperty('--sb',c[1]);
  bilgi.querySelector('h2').innerHTML=kac(ad)+(ek?`<small>${kac(ek)}</small>`:'');bilgi.querySelector('p').textContent=alt(x);dugmeler();
  bilgi.classList.remove('yeni');void bilgi.offsetWidth;bilgi.classList.add('yeni');
  kok.querySelectorAll('[data-grup]').forEach(b=>+b.dataset.grup===x.gi?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  $('.geri').disabled=i===0;$('.ileri').disabled=i===N-1;dalgaBasla(c)};
-const ac=()=>{acik=true;acAn=performance.now();dugmeler();dalgaBasla(K.stil(L[akt].ad).c,1)};
+const ac=()=>{if(L[akt].bos){location.hash='haftanin';return}acik=true;acAn=performance.now();dugmeler();dalgaBasla(K.stil(L[akt].ad).c,1)};
 const kapat=()=>{if(acik){acik=false;dugmeler()}bekleyen=-1};
 
 // ---- Işık dalgası: yeni şarkının rengi yakından uzağa yayılır ----
@@ -53,7 +57,7 @@ kok.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.g)gorunum(d.g);
  else if(d.ac){if(!gl)return;gorunum('tunel',+d.ac);bekleyen=+d.ac}
- else if(d.grup){if(liste.hidden){kapat();git(L.findIndex(x=>x.gi===+d.grup))}else{$('#st-ara').value='';listeCiz();[...sonuc.querySelectorAll('h2')][d.grup]?.scrollIntoView({block:'center'})}}
+ else if(d.grup){if(liste.hidden){kapat();git(L.findIndex(x=>x.gi===+d.grup))}else{$('#st-ara').value='';listeCiz();[...sonuc.querySelectorAll('h2:not(.hafta)')][d.grup]?.scrollIntoView({block:'center'})}}
  else if(d.yon){kapat();git(akt+ +d.yon)}
  else if('plak'in d){const klavye=b.matches(':focus-visible');acik?kapat():ac();if(klavye)$('[data-plak]').focus()}
 });
@@ -64,8 +68,11 @@ const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let gorunur=false,gl=!az&&tuval.getContext('webgl2',{alpha:false,antialias:true,depth:false,powerPreference:'high-performance'});
 // Sitenin kullandıkları. yaz: dil değişince metinleri yeniler. bul: arama sonucundaki şarkıyı tünelde açar, tünel yoksa false döner
 const arayuz={
- yaz:()=>{grupYaz();if(akt>=0){bilgi.querySelector('p').textContent=alt(L[akt]);dugmeler()}if(sonuc.firstChild)listeCiz()},
- bul:ad=>{const i=L.findIndex(x=>x.ad===ad);if(!gl||i<0)return false;gorunum('tunel',i);bekleyen=i;return true}};
+ yaz:()=>{if(L[0].bos)arayuz.hafta(true);grupYaz();if(akt>=0){bilgi.querySelector('p').textContent=alt(L[akt]);dugmeler()}if(sonuc.firstChild)listeCiz()},
+ bul:ad=>{const i=L.findIndex(x=>x.gi>=0&&x.ad===ad);if(!gl||i<0)return false;gorunum('tunel',i);bekleyen=i;return true},
+ // Haftanın şarkısı geldiğinde ya da değiştiğinde girişteki kapak yenilenir
+ hafta:zorla=>{const y=giris(),e=L[0];if(!zorla&&y.ad===e.ad&&y.oy===e.oy&&y.bekle===e.bekle)return;L[0]=y;if(y.ad!==e.ad)dokuSil(0);if(sonuc.firstChild)listeCiz();if(akt===0){const a=acik&&y.ad===e.ad;akt=-1;goster(0);if(a){acik=true;dugmeler()}}}};
+let dokuSil=()=>{};
 const duz=()=>{gl=null;$('.st-gorunum').hidden=true;gorunum('liste')};
 if(!gl){duz();return arayuz}
 
@@ -147,6 +154,7 @@ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
 const bosDoku=gl.createTexture(),doku=Array(N).fill(null);let yaziHazir=false;
 gl.bindTexture(gl.TEXTURE_2D,bosDoku);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
 // d: kapak, e: gerçek kapaklı şarkıda plağın etiketi (şarkının kendi çizimi)
+dokuSil=i=>{gl.deleteTexture(doku[i]?.d||null);gl.deleteTexture(doku[i]?.e||null);doku[i]=null};
 const yukle=(i,k,e)=>{const d=dokuYap(k);doku[i]={d,e:e&&dokuYap(e),v:0}};
 const dokuYap=k=>{const d=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,d);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);
  for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return d};
@@ -154,7 +162,7 @@ const hazirla=()=>{if(!yaziHazir)return;const o=Math.round(s);
  for(let i=0;i<N;i++)if(doku[i]?.d&&Math.abs(i-o)>9){gl.deleteTexture(doku[i].d);gl.deleteTexture(doku[i].e||null);doku[i]=null}
  for(let j=0;j<7;j++)for(const i of j?[o+j,...(j<3?[o-j]:[])]:[o])if(i>=0&&i<N&&!doku[i]){
   const x=L[i],b=en<700?512:768;if(!x.kapak){yukle(i,K.ciz(x,b));return}
-  doku[i]={};const r=new Image;r.crossOrigin='anonymous';r.onload=()=>{const c=document.createElement('canvas'),m=Math.min(r.naturalWidth,r.naturalHeight);c.width=c.height=b;c.getContext('2d').drawImage(r,(r.naturalWidth-m)/2,(r.naturalHeight-m)/2,m,m,0,0,b,b);if(!kayip)yukle(i,c,K.ciz(x,256))};r.onerror=()=>{if(!kayip)yukle(i,K.ciz(x,b))};r.src=kapakYol(x.kapak,'maxresdefault');return}};
+  doku[i]={};const r=new Image;r.crossOrigin='anonymous';r.onload=()=>{if(L[i]!==x&&L[i].ad!==x.ad)return;const c=document.createElement('canvas'),m=Math.min(r.naturalWidth,r.naturalHeight);c.width=c.height=b;c.getContext('2d').drawImage(r,(r.naturalWidth-m)/2,(r.naturalHeight-m)/2,m,m,0,0,b,b);if(!kayip)yukle(i,c,K.ciz(x,256))};r.onerror=()=>{if(!kayip&&L[i].ad===x.ad)yukle(i,K.ciz(x,b))};r.src=kapakYol(x.kapak,'maxresdefault');return}};
 Promise.race([Promise.all(['800 40px Unbounded','800 40px Figtree'].map(f=>document.fonts.load(f,'Ağİş1'))),new Promise(r=>setTimeout(r,2500))]).then(()=>yaziHazir=true,()=>yaziHazir=true);
 
 // ---- Döngü ----
@@ -168,8 +176,8 @@ const adimla=(dt,an)=>{
  hiz+=(Math.min(1,Math.abs(s-once)/dt*300)-hiz)*(1-Math.exp(-dt/160));once=s;
  const o=Math.min(N-1,Math.max(0,Math.round(s)));goster(o);if(bekleyen===o&&Math.abs(s-o)<.12){bekleyen=-1;ac()}
  // Plak yaylanarak çıkar; ışıklar önce kısılır, sonra tünel parlar
- const sn=dt/1000,ge=an-acAn,he=acik&&ge>220?1:0;for(let k=0;k<4;k++){kaV+=((he-ka)*70-kaV*(he?11:15))*sn/4;ka+=kaV*sn/4}
- don+=((he?3.49:0)-don)*(1-Math.exp(-dt/(he?700:260)));aci=(aci-don*sn)%(Math.PI*2);
+ const sn=dt/1000,ge=an-acAn,he=acik?ge>220?1:0:akt===0&&!L[0].bos?.34:0;for(let k=0;k<4;k++){kaV+=((he-ka)*70-kaV*(he?11:15))*sn/4;ka+=kaV*sn/4}
+ don+=((acik&&he?3.49:he?1.8:0)-don)*(1-Math.exp(-dt/(he?700:260)));aci=(aci-don*sn)%(Math.PI*2);
  evre=(evre+sn*K.stil(L[o].ad).v/60*Math.PI*2)%(Math.PI*2);dalga+=dt*(.045+dalga*.0016);dalgaGuc*=Math.exp(-dt/650);
  isik+=((acik?ge<220?.12:1.2:.9)-isik)*(1-Math.exp(-dt/(acik&&ge<220?60:220)));
  fx+=(px-fx)*(1-Math.exp(-dt/180));fy+=(py-fy)*(1-Math.exp(-dt/180));

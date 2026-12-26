@@ -20,6 +20,7 @@ window.DEPO={
  // false yapılırsa blog, hesap ve girişli işaretleme gizlenir
  uyelikAcik:true,
  uye:istek,
+ cagir,
  kimlik:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(gizli)).then(hex),
  benim:async t=>{const id=await DEPO.kimlik();return(await oku(t)).find(d=>d.id===id)?.veri},
  yaz:async(t,v)=>{await cagir('yaz',{p_tur:t,p_veri:v});await yenile(t)},

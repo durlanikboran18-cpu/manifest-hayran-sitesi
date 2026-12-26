@@ -433,6 +433,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <link rel="stylesheet" href="ek.css">
 <link rel="stylesheet" href="sarki-tunel.css">
 <link rel="stylesheet" href="isik-tanit.css">
+<link rel="stylesheet" href="haftanin.css">
 </head>
 <body>
 <header><div class="in"><a class="logo" href="#ana" aria-label="manifest hayranları">manifest<span>hayranları</span></a>
@@ -479,6 +480,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <a class="kat" href="#gunun" style="--c:#ff8dbb;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="12" width="60" height="54" rx="12" fill="#fff"/><path d="M6 24a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v6H6z" fill="#43061f"/><path d="M22 6v12M50 6v12" stroke="#43061f" stroke-width="6" stroke-linecap="round"/><path d="m24 47 9 9 16-18" fill="none" stroke="#d6006c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Günün sorusu</b><span>Her gün herkese aynı tek soru.</span><i>Bugünkünü çöz</i></a>
 <a class="kat" href="#sureli" style="--c:#fff;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M30 4h12M36 4v10" stroke="#43061f" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="41" r="27" fill="#d6006c"/><path d="M36 41V24M36 41l11 7" stroke="#fff0a3" stroke-width="6" stroke-linecap="round"/></svg><b>60 saniye</b><span>Süre bitmeden kaç soru bilirsin?</span><i>Süreyi başlat</i></a>
 <a class="kat" href="#rozetler" style="--c:#fff0a3;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M22 38 14 68l12-5 8 8 4-30zM50 38l8 30-12-5-8 8-4-30z" fill="#43061f"/><circle cx="36" cy="28" r="24" fill="#d6006c"/><path d="m25 28 8 8 14-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Rozetler</b><span>On altı rozetten kaçı sende?</span><i>Rozetlerine bak</i></a>
+<a class="kat" href="#haftanin" style="--c:#fff0a3;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="31" fill="#43061f"/><circle cx="36" cy="36" r="13" fill="#d6006c"/><circle cx="36" cy="36" r="4" fill="#fff0a3"/><path d="M36 13a23 23 0 0 1 23 23M36 59a23 23 0 0 1-23-23" fill="none" stroke="#fff0a3" stroke-width="4" stroke-linecap="round"/></svg><b>Haftanın şarkısı</b><span>Kazanan bir hafta tünelin girişinde durur.</span><i>Şarkını seç</i></a>
 <a class="kat" href="#duello" style="--c:#fff;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="24" cy="36" r="22" fill="#d6006c"/><circle cx="48" cy="36" r="22" fill="#43061f"/><path d="M36 17.600a22 22 0 0 1 0 36.800 22 22 0 0 1 0-36.800z" fill="#fff0a3"/></svg><b>Haftanın düellosu</b><span>İki şarkı kapışır, kazanan tur atlar.</span><i>Oyunu ver</i></a>
 <a class="kat" href="#setlist" style="--c:#ff8dbb;--t:#43061f"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="4" width="52" height="64" rx="12" fill="#fff"/><path d="M22 20h28M22 33h28M22 46h12" stroke="#43061f" stroke-width="6" stroke-linecap="round"/><circle cx="47" cy="49" r="7" fill="#d6006c"/><path d="M54 49V30" stroke="#d6006c" stroke-width="5" stroke-linecap="round"/></svg><b>Setlist tahmini</b><span>2027 turnesinde hangi şarkılar çalınır?</span><i>10 şarkı seç</i></a>
 </div></div></section>
@@ -527,6 +529,11 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <section class="bhead"><div class="in"><div><a class="back" href="#biletler">Biletlere dön</a><h1 tabindex="-1">Turne rehberi</h1><p>Altı salona nasıl gidilir, kapı kaçta açılır, içeri hangi çanta girer.</p></div></div></section>
 <section class="band"><div class="in"><div class="rehber" id="rehberlist"></div>
 <p class="not">Herkese açık bilgiler 24 Aralık 2026’da kontrol edildi. Organizatör konser gününe özel kural koyabilir, yola çıkmadan önce salonun sayfasına bak.</p></div></section>
+</main>
+
+<main id="haftanin" hidden>
+<section class="bhead"><div class="in"><div><a class="back" href="#ana">Anasayfaya dön</a><h1 tabindex="-1">Haftanın şarkısı</h1><p>Her hafta tek oy hakkın var. Pazar gecesi en çok oy alan şarkı, yeni hafta boyunca şarkılar tünelinin girişinde durur.</p></div><div class="kalan" id="hs-kalan"></div></div></section>
+<section class="band"><div class="in" id="hs-alan"></div></section>
 </main>
 
 <main id="duello" hidden>
@@ -670,6 +677,7 @@ footer{background:#000;border-top:1px solid #ffffff1c}
 <script src="uyelik.js"></script>
 <script src="sarki-kapak.js"></script>
 <script src="sarki-tunel.js"></script>
+<script src="haftanin.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

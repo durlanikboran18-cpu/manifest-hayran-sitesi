@@ -1,0 +1,48 @@
+/* Haftanın şarkısı: oy verilen plak rafı ve tünel girişindeki şarkı (haftanin.js) */
+#hs-alan h2{margin-top:clamp(48px,7vw,84px)}
+#hs-alan .hs-sahne h2{margin:0;font-size:clamp(24px,2.6vw,34px)}
+#hs-alan h3{margin:36px 0 18px;font-size:21px}
+#hs-durum{margin-top:12px}
+.hs-plak{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0000 0 41%,#0b080d 41.5% 43%,#0000 43.5% 56%,#070508 56.5% 57.5%,#0000 58% 66%),conic-gradient(from 35deg,#ffffff00 0 5%,#ffffff3d 11%,#ffffff00 18% 54%,#ffffff2b 60%,#ffffff00 67%),repeating-radial-gradient(circle,#17101b 0 1.6%,#231a28 2% 2.6%)}
+.hs-plak i{position:absolute;inset:29.5%;border-radius:50%;overflow:hidden;background:var(--c)}
+.hs-plak canvas{display:block;width:135%;height:135%;margin:-4% 0 0 -17.5%}
+.hs-plak i:after{content:"";position:absolute;inset:45%;border-radius:50%;background:#070508}
+.hs-sahne{--c:var(--neon);display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px 56px;align-items:center}
+.hs-kapak{position:relative;width:68%;aspect-ratio:1;filter:drop-shadow(0 0 34px color-mix(in srgb,var(--c) 55%,#0000))}
+.hs-kapak>:is(img,canvas){position:relative;width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.hs-kapak .hs-plak{position:absolute;inset:3% auto auto 46%;width:94%}
+.hs-kapak.bos .hs-plak{left:20%}
+.hs-ad b,.hs-ad small{display:block}
+.hs-ad b{font:800 clamp(36px,5.6vw,76px)/1.05 Unbounded,sans-serif;overflow-wrap:anywhere}
+.hs-ad small{font:700 20px/1.3 Figtree,sans-serif;color:var(--c);margin-top:6px}
+.hs-sahne p{margin-top:12px}
+.hs-dugme{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hs-dugme a{margin:0}
+.don{animation:hsdon 3.4s linear infinite}
+@keyframes hsdon{to{transform:rotate(360deg)}}
+
+.hs-raf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:26px 20px}
+.hs-raf button{--o:0;width:100%;height:auto;padding:0;border:0;border-radius:12px;background:none;color:#fff;font:600 15px/1.3 Figtree,sans-serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;display:block}
+.hs-raf button:hover{background:none}
+/* Dıştaki halka şarkının oy payı kadar dolar */
+.hs-raf .hs-plak{margin-bottom:12px;transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.hs-raf .hs-plak:before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--o)*1turn),#ffffff1c 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px))}
+@media(hover:hover){.hs-raf button:hover .hs-plak{transform:scale(1.06) rotate(24deg)}}
+.hs-raf button:active .hs-plak{transform:scale(.95)}
+.hs-raf [aria-pressed=true] .hs-plak{box-shadow:0 0 34px -2px var(--c)}
+.hs-raf :is([aria-pressed=true],.bekle) .hs-plak i{animation:hsdon 2.2s linear infinite}
+.hs-raf b{display:block;font-weight:800;font-size:16px;overflow-wrap:anywhere}
+.hs-raf small{display:block;color:#ded2d9;font-size:14px}
+.hs-raf em,.hs-sira em{font-style:normal;font-weight:700}
+.hs-raf em{display:block;color:var(--c);min-height:1.3em}
+
+.hs-sira{list-style:none;margin:20px 0 0;padding:0;max-width:820px}
+.hs-sira li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 76px;gap:18px;align-items:center;padding:13px 0;border-top:1px solid #ffffff24}
+.hs-sira b{font:600 17px/1.3 Unbounded,sans-serif}.hs-sira span small{display:block}.hs-sira small{color:#ded2d9;font-size:15px}
+.hs-sira i{height:6px;border-radius:3px;background:var(--c);box-shadow:0 0 14px var(--c);transform:scaleX(var(--o));transform-origin:0}
+.hs-sira em{text-align:right}
+@media(max-width:760px){
+ .hs-sahne{grid-template-columns:minmax(0,1fr)}.hs-kapak{width:min(62%,260px)}
+ .hs-raf{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}
+ .hs-sira li{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.hs-sira i{grid-area:2/1/3/3}.hs-sira .eski small:not(span small){grid-area:2/1/3/3}
+}
+@media(prefers-reduced-motion:reduce){.don,.hs-raf *{animation:none!important;transition:none!important}}

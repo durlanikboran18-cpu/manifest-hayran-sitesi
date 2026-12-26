@@ -21,6 +21,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `tunel.js`: ana sayfanın açılışındaki, kaydırdıkça ilerleyen yol (WebGL2, kütüphanesiz). Kare süresi uzarsa çözünürlüğü düşürür; WebGL2 yoksa ya da hareket azaltma açıksa düz liste gösterir.
 - `icerik.js`: tünel durakları, biyografiler, Big5 günlüğü, galeri albümleri ve şarkı bölümlerini kimin söylediği. Dağılım hayran etiketlerinden derlendi.
 - `sarki-tunel.js`, `sarki-kapak.js`, `sarki-tunel.css`: şarkılar sayfası. Kapaklar tünelde gelir, seçilenin plağı çıkıp döner; aynı şarkılar liste olarak da açılır. Şarkılar ve bağlantılar `site.js` içindeki `tekli`, `album` ve `remiks` listelerinden okunur, kapakların çizimi ve renkleri `sarki-kapak.js` içinde. Gerçek kapaklar siteye kopyalanmaz, `kapak` alanındaki resmî YouTube kaydından gösterilir. `sarki-tunel.js` başındaki `GERCEK` false yapılırsa hepsi çizimlere döner.
+- `haftanin.js`, `haftanin.css`, `veritabani/005-haftanin-sarkisi.sql`: haftanın şarkısı oylaması (`#haftanin`) ve çevirileri. Hafta pazartesi 00.00'da (Türkiye) değişir. Kazanan, `sarki-tunel.js` içinde girişteki ilk yere konur; kazanan yoksa orada oylamaya çağıran kapak durur. Düellodan ayrıdır.
 - `soz.js`: "Kim söylüyor?" oyunu ve üye sayfasındaki ses haritası.
 - `uyelik.js`: giriş, blog ve girişli konser işaretleme. `depo.js` içindeki `uyelikAcik` true olana kadar görünmez. Önce `veritabani/003-uyelik-blog.sql` çalıştırılmalı.
 - Sayfada satır içi betik yok; `index.html` başındaki içerik güvenlik kuralı yalnız sitenin kendi betiklerine izin verir.

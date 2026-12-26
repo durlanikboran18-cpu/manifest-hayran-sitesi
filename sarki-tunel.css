@@ -30,6 +30,7 @@
 .st-dugme{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:50px}
 .st-dugme>*{pointer-events:auto;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid #0000}
 .st-dugme .ana,.st-satir .ana{background:var(--sa);color:#10060b!important;border-color:var(--sa)}
+.st-dugme .oyver:not(.ana){color:#fff;background:#0d080fe0;border-color:var(--sa)}.st-dugme .oyver:not(.ana):hover{background:var(--sa);color:#10060b}
 .st-dugme .ana:hover{background:#fff;border-color:#fff}
 .st-dugme .bos{border:2px dashed #ffffff80;color:#f1e7ec;background:#070508b0}
 .st .st-dugme button{height:auto}.st .st-dugme .ana{width:auto}.st .st-dugme .kapa{background:#1c1520;border-color:#ffffff40;width:50px;padding:0;justify-content:center}
