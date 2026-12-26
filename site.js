@@ -321,7 +321,7 @@ let kizCiz;{
 const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let yer=0,hedefYer=0,kare3=0;
 const no=k=>kizlar.indexOf(k)+1,mod=(a,b)=>((a%b)+b)%b;
-const yuzler=k=>`<span class="ic"><span class="yuz"><img src="photos/neon/${k.id}.webp" decoding="async" alt="" draggable="false"></span><span class="yuz arka"><img src="photos/neon/${k.id}-arka.webp" decoding="async" alt="" draggable="false"><strong>${no(k)}</strong><b>${k.ad.split(' ')[0]}</b><span>${t(k.rol)}</span><span>${t(k.bilgi['Doğum']).split(',')[0]}</span></span></span>`;
+const yuzler=k=>`<span class="ic"><span class="yuz"><img src="photos/neon/${k.id}.webp" loading="lazy" decoding="async" alt="" draggable="false"></span><span class="yuz arka"><img src="photos/neon/${k.id}-arka.webp" loading="lazy" decoding="async" alt="" draggable="false"><strong>${no(k)}</strong><b>${k.ad.split(' ')[0]}</b><span>${t(k.rol)}</span><span>${t(k.bilgi['Doğum']).split(',')[0]}</span></span></span>`;
 const kart3=k=>`<button type="button" class="k3" data-id="${k.id}" style="--c:${k.c}" aria-label="${k.ad}">${yuzler(k)}</button>`;
 const OK=d=>`<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const DIREK=`<svg viewBox="-200 -200 400 400" width="100%" height="100%" aria-hidden="true"><circle r="176" fill="none" stroke="#1d1722" stroke-width="40"/><circle r="176" fill="none" stroke="#3b3043" stroke-width="4"/><circle r="194" fill="none" style="stroke:var(--neon)" stroke-width="4"/><path d="M-160-14h320l-8 46-92 10-34 118h-52l-34-118-92-10z" fill="#241c2a"/><path d="M-12-196h24v40h-24z" fill="#fff0a3"/><circle r="50" fill="#0c090e" style="stroke:var(--neon)" stroke-width="4"/><text y="9" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="#fff">manifest</text></svg>`;
@@ -439,7 +439,7 @@ const veriCiz=()=>{
  gunlukCiz();
  kizCiz();
  const dg=dogumlar(),ilk=dg.filter(d=>d.kalan===dg[0].kalan),gm=d=>d.toLocaleDateString(yerel[dil],{day:'numeric',month:'long'});
- $('dogum').innerHTML=`<img src="photos/${ilk[0].k.id}.webp" width="740" height="1190" alt=""><div><h3>${t(ilk[0].kalan?'Sıradaki doğum günü':'Bugün doğum günü')}: <a href="#${ilk[0].k.id}">${ilk[0].k.ad}</a></h3><p class="big">${ilk[0].kalan?adet(ilk[0].kalan,'gün'):t('İyi ki doğdun!')}</p><p>${t('{0}, {1} yaşına giriyor.',gm(ilk[0].d),ilk[0].yas)}</p><ul>${dg.slice(1).map(d=>`<li><b>${d.k.ad.split(' ')[0]}</b> ${gm(d.d)}</li>`).join('')}</ul></div>`;
+ $('dogum').innerHTML=`<img src="photos/${ilk[0].k.id}.webp" width="740" height="1190" loading="lazy" decoding="async" alt=""><div><h3>${t(ilk[0].kalan?'Sıradaki doğum günü':'Bugün doğum günü')}: <a href="#${ilk[0].k.id}">${ilk[0].k.ad}</a></h3><p class="big">${ilk[0].kalan?adet(ilk[0].kalan,'gün'):t('İyi ki doğdun!')}</p><p>${t('{0}, {1} yaşına giriyor.',gm(ilk[0].d),ilk[0].yas)}</p><ul>${dg.slice(1).map(d=>`<li><b>${d.k.ad.split(' ')[0]}</b> ${gm(d.d)}</li>`).join('')}</ul></div>`;
  turne.ciz();
  $('rehberlist').innerHTML=sirada.filter(k=>rehber[k.gun]).map(k=>{const h=rehber[k.gun];return`<article data-ad="r${k.gun}"><div class="bas" style="--c:${k.c};--t:${k.t}"><h2>${t(k.sehir)}</h2><p><b>${yaz(k,{day:'numeric',month:'long',weekday:'long'})}</b></p><p>${k.salon}</p><p>${k.saat?t(k.saat):''}</p></div><dl>${[['Ulaşım',h.yol],['Çanta',h.canta],['Bil diye',h.ek],['Adres',h.adres]].map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}<div class="son">${h.site.map(([a,l])=>`<a href="${l}" target="_blank" rel="noopener">${t('{0}: salonun sayfası',t(a))}</a>`).join('')}</div></dl></article>`}).join('')||`<p>${t('Şu an duyurulmuş yeni bir konser yok.')}</p>`;
  $('gecmis').innerHTML=[...new Set(tumGecmis.map(g=>g[0].slice(0,4)))].map(y=>`<h3>${y}</h3><ul>${tumGecmis.filter(g=>g[0].startsWith(y)).map(g=>`<li data-ad="${g[0]}"><time datetime="${g[0]}">${aralik(g)}</time><b>${t(g[2])}</b><span>${t(g[4])}, ${t(g[3])}${g[5]?`. ${t(g[5])}`:''}</span></li>`).join('')}</ul>`).join('');
@@ -780,14 +780,13 @@ $('suralan').onclick=e=>{
   setTimeout(()=>{if(sur!==o||o.bitti)return;o.i++;surSoru();surCiz(true)},c===d[1]?450:1300)}
 };
 
-// Paylaşım kartı: 1080×1920 görsel. Üye görselleri kartfoto.js içinden gelir, çünkü çizime ancak sayfanın içindeki veri konabilir.
+// Paylaşım kartı: 1080×1920 görsel. Yalnız karttaki üyenin görseli photos/ klasöründen, kart açılırken yüklenir.
 let kartVeri=null;
-const kartFoto=()=>window.KARTFOTO?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='kartfoto.js';s.onload=ok;s.onerror=no;document.head.append(s)});
 const resim=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
 const kartCiz=async v=>{
  // Yazı tipi 1,5 saniyede gelmezse yedek tiple çizilir
  await Promise.race([Promise.all(['800 90px Unbounded','600 40px Unbounded'].map(f=>document.fonts.load(f,'AğŞç10/?'))).catch(()=>{}),new Promise(o=>setTimeout(o,1500))]);
- let foto=null;if(v.uye)try{if(!v.resim)await kartFoto();foto=await resim(v.resim||KARTFOTO[v.uye.id])}catch{}
+ let foto=null;if(v.uye)try{foto=await resim(v.resim||`photos/${v.uye.id}.webp`)}catch{}
  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
  const zemin=v.uye?.c||'#d6006c',yazi=v.uye?.t||'#fff';
  x.fillStyle=zemin;x.fillRect(0,0,1080,1920);

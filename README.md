@@ -4,7 +4,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 - `index.html`: sayfaların iskeleti; `site.js`: veriler (şarkılar, konserler, quiz soruları) ve kod; `ek.css`: yeni arayüzün stilleri
 - `dil.js`, `dil2.js`: İngilizce, Almanca ve Fransızca çeviriler
-- `kartfoto.js`, `photos/`: üye görselleri
+- `photos/`: üye görselleri. Sayfa ve paylaşım kartı aynı dosyaları kullanır; görseller koda gömülmez, gerektiğinde yüklenir
 - `depo.js`: oylar, duvar, puanlar ve öneriler için Supabase bağlantısı
 - `veritabani/001-temel.sql`: Supabase tarafında bir kez çalıştırılacak tablo ve işlevler
 
