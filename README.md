@@ -38,4 +38,4 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 ## Konser defteri
 
-- `anilar.js`, `anilar.css`: konser defteri ve yıl kartı, çevirileriyle birlikte. `depo.js` içindeki `defterAcik` true olana kadar görünmez. Önce `veritabani/005-konser-defteri.sql` çalıştırılmalı.
+- `anilar.js`, `anilar.css`: konser defteri ve yıl kartı, çevirileriyle birlikte. Tablosu `veritabani/005-konser-defteri.sql`. `depo.js` içinde `defterAcik:false` yapmak gizler.
