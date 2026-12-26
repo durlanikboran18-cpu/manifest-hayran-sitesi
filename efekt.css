@@ -1,12 +1,12 @@
 /* Site genelindeki efektler (efekt.js) */
 /* Üye rengi: neon çizgi ve parlama, vurgu koyu zeminde yazı, hot düğme zemini, hot-y düğme yazısı, parlak üzerine gelince, bas başlık zemini, cubuk oy çubuğu */
 :root{--hot-y:#fff;--parlak:#ff8dbb;--bas1:#8d0f50;--bas2:#2a0a1c;--cubuk1:#7d1450;--cubuk2:#a81263}
-:root[data-uye=sueda]{--neon:#93d321;--vurgu:#b4ee4d;--hot:#93d321;--hot-y:#142000;--parlak:#c8f57a;--bas1:#3f6108;--bas2:#131f06;--cubuk1:#335008;--cubuk2:#456b0b;--koyu:#232c1b}
-:root[data-uye=hilal]{--neon:#9d66ff;--vurgu:#bb96ff;--hot:#7a3df0;--parlak:#c3a3ff;--bas1:#4a1fa0;--bas2:#180b33;--cubuk1:#43208c;--cubuk2:#5a2cc0;--koyu:#292040}
-:root[data-uye=lidya]{--neon:#ff8dec;--vurgu:#ffa9f2;--hot:#ff8dec;--hot-y:#3a0733;--parlak:#ffc8f6;--bas1:#8a2f7c;--bas2:#2a0b26;--cubuk1:#702463;--cubuk2:#8f3480;--koyu:#33203a}
-:root[data-uye=mina]{--neon:#ff4053;--vurgu:#ff8792;--hot:#d81f33;--parlak:#ff9aa4;--bas1:#8c0f1e;--bas2:#2a070c;--cubuk1:#7a1220;--cubuk2:#a01a2b;--koyu:#351c23}
-:root[data-uye=zeynep]{--neon:#3f97ff;--vurgu:#7db8ff;--hot:#1a66cf;--parlak:#93c5ff;--bas1:#0f4a96;--bas2:#06182f;--cubuk1:#124079;--cubuk2:#185aa8;--koyu:#1b2740}
-:root[data-uye=esin]{--neon:#f3d021;--vurgu:#f7dc4e;--hot:#f3d021;--hot-y:#2a2000;--parlak:#ffeb8a;--bas1:#6e5a05;--bas2:#211b04;--cubuk1:#5a4a05;--cubuk2:#6f5c08;--koyu:#2f2a1a}
+:root[data-uye=sueda],#uye[data-kim=sueda]{--neon:#93d321;--vurgu:#b4ee4d;--hot:#93d321;--hot-y:#142000;--parlak:#c8f57a;--bas1:#3f6108;--bas2:#131f06;--cubuk1:#335008;--cubuk2:#456b0b;--koyu:#232c1b}
+:root[data-uye=hilal],#uye[data-kim=hilal]{--neon:#9d66ff;--vurgu:#bb96ff;--hot:#7a3df0;--parlak:#c3a3ff;--bas1:#4a1fa0;--bas2:#180b33;--cubuk1:#43208c;--cubuk2:#5a2cc0;--koyu:#292040}
+:root[data-uye=lidya],#uye[data-kim=lidya]{--neon:#ff8dec;--vurgu:#ffa9f2;--hot:#ff8dec;--hot-y:#3a0733;--parlak:#ffc8f6;--bas1:#8a2f7c;--bas2:#2a0b26;--cubuk1:#702463;--cubuk2:#8f3480;--koyu:#33203a}
+:root[data-uye=mina],#uye[data-kim=mina]{--neon:#ff4053;--vurgu:#ff8792;--hot:#d81f33;--parlak:#ff9aa4;--bas1:#8c0f1e;--bas2:#2a070c;--cubuk1:#7a1220;--cubuk2:#a01a2b;--koyu:#351c23}
+:root[data-uye=zeynep],#uye[data-kim=zeynep]{--neon:#3f97ff;--vurgu:#7db8ff;--hot:#1a66cf;--parlak:#93c5ff;--bas1:#0f4a96;--bas2:#06182f;--cubuk1:#124079;--cubuk2:#185aa8;--koyu:#1b2740}
+:root[data-uye=esin],#uye[data-kim=esin]{--neon:#f3d021;--vurgu:#f7dc4e;--hot:#f3d021;--hot-y:#2a2000;--parlak:#ffeb8a;--bas1:#6e5a05;--bas2:#211b04;--cubuk1:#5a4a05;--cubuk2:#6f5c08;--koyu:#2f2a1a}
 .hero:before{content:"";position:absolute;inset:auto 0 0;height:70%;z-index:-1;pointer-events:none;background:radial-gradient(70% 90% at 22% 100%,color-mix(in srgb,var(--neon) 26%,#0000),#0000)}
 .hero #tekrar{color:#fff}
 

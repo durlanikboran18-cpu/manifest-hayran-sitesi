@@ -112,7 +112,7 @@ const farKur=()=>{
 };
 
 // ---- Neon başlıklar: ekrana ilk girişte tabela gibi titreyip yanar ----
-const BASLIK='h1,section>.in>h2,.top>h2,.ikili h2,.bioek h2,.isik-tanit h2,.kl-bas h2,#hs-alan>h2,.uyelikbas h2';
+const BASLIK='h1:not(.nd-ad),section>.in>h2,.top>h2,.ikili h2,.bioek h2,.isik-tanit h2,.kl-bas h2,#hs-alan>h2,.uyelikbas h2';
 let gozcu=null;
 const baslik=()=>{
  gozcu?.disconnect();if(sakin()||!window.IntersectionObserver)return;

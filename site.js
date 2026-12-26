@@ -846,13 +846,15 @@ ciz();testCiz();
 let onceki='';
 const uyeCiz=(k,n)=>{
  const u=$('uye'),o=kizlar[(n+5)%6],s=kizlar[(n+1)%6];
- u.style.setProperty('--c',k.c);u.style.setProperty('--t',k.t);
+ u.dataset.kim=k.id;u.style.setProperty('--c',k.c);u.style.setProperty('--t',k.t);
  const ok=d=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`,yan=(z,yazi,d)=>`<a href="#${z.id}" style="--k:${ICERIK.neon[kizlar.indexOf(z)]}"><img src="photos/${z.id}.webp" alt=""><span><small>${t(yazi)}</small>${z.ad.split(' ')[0]}</span>${ok(d)}</a>`;
  u.style.setProperty('--n',ICERIK.neon[n]);
- u.innerHTML=`<div class="in"><a class="back" href="#kizlar">${t('Tüm kızlara dön')}</a><div class="bio"><div class="sol"><span class="holo">${pic(k)}</span><button type="button" class="dugme" data-boya="${k.id}"></button></div><div><h1 tabindex="-1">${k.ad}</h1><p class="role">${t(k.rol)}</p><p class="text">${t(k.yazi)}</p><ol class="yasam">${ICERIK.bio[k.id].map(([b,y])=>`<li><h2>${t(b)}</h2><p>${t(y)}</p></li>`).join('')}</ol></div></div>
- <div class="bioek"><h2>${t('Kısaca')}</h2><dl class="facts">${Object.entries(k.bilgi).map(b=>`<div><dt>${t(b[0])}</dt><dd>${t(b[1])}</dd></div>`).join('')}</dl></div>
+ u.innerHTML=`<div class="nd-film">${DUNYA.sahne}<div class="nd-akis"><section class="nd-giris in"><a class="back" href="#kizlar">${t('Tüm kızlara dön')}</a><div class="nd-yan">${DUNYA.ad(k)}<p class="role">${t(k.rol)}</p></div><div class="sol"><span class="holo">${pic(k)}</span><button type="button" class="dugme" data-boya="${k.id}"></button></div><p class="text">${t(k.yazi)}</p></section>
+ <ol class="nd-hikaye">${ICERIK.bio[k.id].map(([b,y])=>`<li class="nd-bolum"><div><h2>${t(b)}</h2><p>${t(y)}</p></div></li>`).join('')}</ol></div></div>
+ <div class="in"><div class="bioek nd-son"><h2>${t('Kısaca')}</h2><dl class="nd-jenerik">${Object.entries(k.bilgi).map(b=>`<div><dt>${t(b[0])}</dt><dd>${t(b[1])}</dd></div>`).join('')}</dl></div>
  <div class="bioek"><h2>${t('Şarkılarda onun sesi')}</h2><p>${t('Her çizgi bir şarkı. Renkli parçalarda {0} öne çıkıyor, taralı parçaları hep birlikte söylüyorlar.',k.ad.split(' ')[0])}</p>${soz.harita(n)}<a class="dugme ikinci" style="margin-top:24px" href="#kimsoyluyor">${t('Kim söylüyor? oyununu oyna')}</a></div>
  <nav class="kardes" aria-label="${t('Diğer üyeler')}">${yan(o,'Önceki üye','m14 5-7 7 7 7')}${yan(s,'Sonraki üye','m10 5 7 7-7 7')}</nav></div>`;
+ DUNYA.kur(u.querySelector('.nd-film'),n);
 };
 // Şarkılar tüneli sayfa ilk açıldığında kurulur
 let sarki=null;
@@ -878,7 +880,7 @@ const ac=ilk=>{
  if(id==='koleksiyon')koleksiyon.ciz();
  if(id==='sarkilar')sarki??=SARKITUNEL($('sarkilar'),SGRUP,t,{adet,kazanan:haftanin.kazanan});
  onceki=id;
- $('ana').hidden=!!(k||say);u.hidden=!k;if(yeni==='ana')atari.ciz();
+ $('ana').hidden=!!(k||say);u.hidden=!k;if(!k)DUNYA.birak();if(yeni==='ana')atari.ciz();
  for(const s of sayfalar)$(s).hidden=s!==id;
  if(id==='haftanin'||id==='sarkilar'){haftanin.ciz();haftanin.yenile()}
  document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin'].includes(id)?'oyunlar':['rehber','anilar'].includes(id)?'biletler':id==='harita'?'hayranlar':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));

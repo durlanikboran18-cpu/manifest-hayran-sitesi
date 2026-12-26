@@ -85,3 +85,9 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `karanlik.js`, `karanlik.css`: galeri. Fotoğraflar ipte asılı durur, ilk dokunuşta yavaşça belirir, sonrakinde açılır. Çevirileri `karanlik.js` içinde, belirenler yalnız tarayıcıda (`karanlik`) saklanır.
 - Fotoğraf eklemek: dosyayı en çok 1600 piksel WebP yapıp konum bilgisini silerek `photos/galeri/` klasörüne koy (`cwebp -q 80 -metadata none`). Konser fotoğrafı ise `icerik.js` içindeki albüme `foto:[{yol:'photos/galeri/ad.webp',yazi:'Alt yazı'}]` ekle; ilk fotoğraf albümün ipteki kapağı olur. Ayrı albüm için `site.js` içindeki `galeri` listesine satır ekle. Dikey fotoğrafa `dik:1`, kırpılınca üstü görünsün diye `konum:0` yaz. Alt yazıların çevirisi `dil3.js` içine eklenir.
 - Lambanın rengi kırmızıdır, üye rengi seçilince o renge, bütün fotoğraflar belirince sıcak beyaza döner (`--lamba`).
+
+## Üye sayfalarının neon dünyaları (26 Aralık 2026)
+
+- `dunya.js`, `dunya.css`: her üyenin mekânı (`MEKAN`: ses dalgaları, hilalli şehir, buz pisti, kırmızı sahne, yağmurlu sokak, dans pisti), yanan ad tabelası ve kaydırdıkça akan hikâye. Metinler `icerik.js` içindeki `bio` listesinden gelir.
+- `TABELA`: her üye için dört neon çizim, `bio` bölümleriyle aynı sırada. Bir bölümün metni değişirse çizimi hâlâ uyuyor mu diye bakılmalı; bölüm eklenirse çizim de eklenmeli.
+- Katmanlar tuvale bir kez çizilir, sonra yalnız transform ve opacity değişir. Sayfadan çıkınca tuvaller boşaltılır.

@@ -1,0 +1,82 @@
+/* Üye sayfasındaki neon dünyalar (dunya.js). --n: üyenin neon rengi */
+#uye{padding-top:0;background:#070508}
+.nd-film{position:relative;overflow-x:clip}
+.nd-sahne{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:strict;background:#070508}
+.nd-sahne>:is(canvas,.nd-canli){position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 60%;will-change:transform}
+/* Altta sayfanın siyahına karışır, yazılar da bunun üstünde okunur */
+.nd-sahne:after{content:"";position:absolute;inset:0;background:linear-gradient(#07050800 52%,#070508b8 82%,#070508)}
+.nd-orta,.nd-canli{opacity:.12}.nd-arka{opacity:.35}
+.nd-yandi :is(.nd-arka,.nd-orta,.nd-canli){opacity:1;transition:opacity 1.3s .5s}
+.nd-tabelalar>div{--boy:min(78vw,42vh);position:absolute;left:calc(50% - var(--boy)/2);top:calc(33% - var(--boy)/2 + 20px);width:var(--boy);height:var(--boy);visibility:hidden;will-change:transform,opacity}
+.nd-tabelalar>div:before{content:"";position:absolute;inset:-28%;border-radius:50%;background:radial-gradient(closest-side,#070508e0 35%,#07050800)}
+.nd-tabelalar canvas{position:absolute;inset:0;width:100%;height:100%}.nd-tabelalar canvas+canvas{opacity:0}
+
+.nd-akis{position:relative;margin-top:-100vh;margin-top:-100lvh}
+.nd-giris{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px - var(--alt,0px));padding-block:20px 12vh;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1.1fr) minmax(0,1fr);gap:12px clamp(24px,5vw,72px)}
+.nd-giris .back{grid-column:1/-1;justify-self:start;background:#070508b8}
+.nd-giris .sol{width:min(100%,330px,42vh);min-width:210px;justify-self:center;align-self:center;grid-area:2/2/4/3}
+.nd-giris .pic{filter:none}
+.nd-yan{container-type:inline-size;min-width:0;align-self:end}
+#uye .nd-giris>.text:before{content:"";position:absolute;inset:-40px -50px;z-index:-1;background:radial-gradient(closest-side,#070508d9 45%,#07050800)}
+#uye .nd-giris :is(.role,.text){text-shadow:0 0 10px #070508,0 0 4px #070508,0 1px 2px #070508}
+.nd-yan .role{margin-top:18px;font-size:clamp(20px,2vw,26px);font-weight:700}
+.nd-giris .text{position:relative;isolation:isolate;align-self:start;grid-area:3/1;font-size:18px;max-width:54ch}
+
+/* Ad tabelası: sönük harfin üstünde yanan harf durur, yalnız onun opaklığı değişir */
+.nd-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#uye .nd-ad{outline:0;text-shadow:none;font-size:18px;line-height:1}
+.nd-ad :is(b,em){display:block;font-style:normal;font-weight:800;white-space:nowrap}
+.nd-ad b{font-size:min(calc(100cqw/var(--harf)/.84),158px);line-height:1.12}
+.nd-ad em{font-size:clamp(26px,7.6cqw,56px);line-height:1.25}
+.nd-ad i{position:relative;display:inline-block;font-style:normal;color:#4b4254}
+.nd-ad i:after{content:attr(data-h);position:absolute;left:0;top:0;opacity:0;color:color-mix(in srgb,var(--n) 16%,#fff);text-shadow:0 0 .04em var(--n),0 0 .14em var(--n),0 0 .42em color-mix(in srgb,var(--n) 75%,#0000)}
+.nd-yandi .nd-ad i:after{opacity:1;animation:nd-yan .8s calc(.3s + var(--i)*.09s) both}
+@keyframes nd-yan{0%{opacity:0}20%{opacity:.85}45%{opacity:.25}75%,to{opacity:1}}
+
+/* Bölümler: yazı altta, film altyazısı gibi bir süre durur, sonra akıp gider */
+.nd-hikaye{list-style:none;margin:0;padding:0}
+.nd-bolum{height:130vh;height:130svh;width:min(1240px,100% - 32px);margin-inline:auto}
+.nd-bolum>div{position:sticky;top:calc(58vh - var(--alt,0px)*.7);top:calc(58svh - var(--alt,0px)*.7);isolation:isolate}
+.nd-bolum>div:before{content:"";position:absolute;inset:-34px -40px;z-index:-1;background:radial-gradient(closest-side,#070508f2 55%,#07050800)}
+.nd-bolum h2{font-size:clamp(25px,6.4vw,54px);line-height:1.12;color:#fff;text-shadow:0 0 .05em var(--n),0 0 .34em color-mix(in srgb,var(--n) 60%,#0000)}
+.nd-bolum p{margin-top:12px;font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:52ch}
+
+/* Kısaca: filmin sonundaki jenerik */
+#uye .nd-son{margin-top:clamp(40px,7vw,90px);text-align:center}
+.nd-jenerik{margin:28px 0 0;display:grid;gap:14px}
+.nd-jenerik div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(16px,2.4vw,32px);align-items:baseline}
+.nd-jenerik dt{text-align:end;color:color-mix(in srgb,var(--n) 62%,#fff);font-weight:600}
+.nd-jenerik dd{margin:0;text-align:start;font-size:clamp(18px,2vw,24px);font-weight:800;line-height:1.3;overflow-wrap:break-word}
+
+/* Kıpırdayan parçalar: hepsi yalnız transform ve opacity */
+.nd-canli>*{position:absolute}
+.nd-cubuk{transform-origin:50% 100%;border-radius:99px 99px 0 0;background:linear-gradient(color-mix(in srgb,var(--r) 60%,#fff),var(--r) 12%,color-mix(in srgb,var(--r) 22%,#070508));animation:nd-ses var(--s) var(--g) ease-in-out infinite alternate}
+@keyframes nd-ses{0%{transform:scaleY(.35)}40%{transform:scaleY(.8)}65%{transform:scaleY(.5)}to{transform:scaleY(1)}}
+.nd-yildiz{width:18px;height:18px;background:radial-gradient(closest-side,#fff 12%,#c9a8ff66 30%,#0000);animation:nd-gozkirp var(--s) var(--g) ease-in-out infinite alternate}
+@keyframes nd-gozkirp{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.25)}}
+.nd-kayan{width:min(210px,40vw);height:3px;border-radius:3px;background:linear-gradient(90deg,#fff,#c9a8ff 20%,#0000);opacity:0;animation:nd-kay 9s var(--g) linear infinite}
+@keyframes nd-kay{0%{transform:rotate(-24deg) translateX(0);opacity:0}2%{opacity:1}12%{transform:rotate(-24deg) translateX(-90vw);opacity:0}to{transform:rotate(-24deg) translateX(-90vw);opacity:0}}
+canvas:is(.nd-kar,.nd-yagmur){left:0;top:0;width:100%;height:200%;animation:nd-in 13s linear infinite}
+canvas.nd-kar.uzak{animation-duration:26s}canvas.nd-yagmur{animation-duration:1.15s}canvas.nd-yagmur.uzak{animation-duration:2.1s}
+@keyframes nd-in{from{transform:translateY(-50%)}to{transform:none}}
+.nd-huzme{top:-6%;width:min(52vw,520px);height:88%;margin-left:calc(min(52vw,520px)/-2);transform-origin:50% 0;clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,var(--r) 60%,#fff),color-mix(in srgb,var(--r) 42%,#0000) 40%,#0000 94%);opacity:.5;animation:nd-tara var(--s) var(--g) ease-in-out infinite alternate}
+@keyframes nd-tara{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+.nd-karo{inset:0;width:100%;height:100%;animation:nd-karo 3.9s var(--g) ease-in-out infinite}
+@keyframes nd-karo{0%,to{opacity:.08}50%{opacity:.95}}
+.nd-benek{aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#fffb,var(--r) 40%,#0000);opacity:.75;animation:nd-gez var(--s) var(--g) ease-in-out infinite alternate}
+@keyframes nd-gez{from{transform:none}to{transform:translate(var(--x),22vh)}}
+.nd-dur .nd-canli>*{animation-play-state:paused}
+.ef-kapali .nd-canli>*,.ef-kapali .nd-film .nd-ad i:after{animation:none}.ef-kapali .nd-karo{opacity:.4}
+.ef-kapali .nd-film :is(canvas,.nd-canli){transition:none}
+@media(prefers-reduced-motion:reduce){.nd-canli>*,.nd-ad i:after{animation:none!important}.nd-karo{opacity:.4}.nd-film :is(canvas,.nd-canli){transition:none!important}}
+
+@media(min-width:901px){
+ .nd-tabelalar>div{--boy:min(40vw,64vh);top:calc(50% - var(--boy)/2)}
+ .nd-bolum>div{top:40vh;top:40svh;width:43%}
+ .nd-bolum:nth-child(even)>div{margin-left:57%}
+}
+@media(max-width:760px){
+ .nd-giris{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px;align-content:start;padding-bottom:22vh}
+ .nd-giris .sol{width:min(66vw,270px)}.nd-giris :is(.sol,.text){grid-area:auto}.nd-giris .text{margin-top:14px}
+ .nd-bolum>div:before{inset:-30px -16px}
+}
