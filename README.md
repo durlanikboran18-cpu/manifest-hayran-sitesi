@@ -91,3 +91,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `dunya.js`, `dunya.css`: her üyenin mekânı (`MEKAN`: ses dalgaları, hilalli şehir, buz pisti, kırmızı sahne, yağmurlu sokak, dans pisti), yanan ad tabelası ve kaydırdıkça akan hikâye. Metinler `icerik.js` içindeki `bio` listesinden gelir.
 - `TABELA`: her üye için dört neon çizim, `bio` bölümleriyle aynı sırada. Bir bölümün metni değişirse çizimi hâlâ uyuyor mu diye bakılmalı; bölüm eklenirse çizim de eklenmeli.
 - Katmanlar tuvale bir kez çizilir, sonra yalnız transform ve opacity değişir. Sayfadan çıkınca tuvaller boşaltılır.
+
+## Güvenlik güncellemesi (26 Aralık 2026)
+
+- `veritabani/007-guvenlik.sql`: yönetim şifresine deneme sınırı, IPv6 bağlantılarında ağ başına sınır, öneri saatinin denetimi. Yeni yönetim işlevi eklenirse şifreyi `manifest_ic_yonetici` ile denetlemeli.

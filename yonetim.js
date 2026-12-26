@@ -1,10 +1,12 @@
 // Yönetim sayfası
 {
+// Sayfa başka bir sitenin içine gömülüp düğmelerine gizlice bastırılamasın
+if(top!==self){document.documentElement.replaceChildren();throw Error('gömülemez')}
 // Bu sayfanın adresi gizli değildir, koruyan şey şifredir: şifre her istekte veritabanında denetlenir, yanlışsa hiçbir kayıt dönmez.
 const ADRES='https://tjckidaimyixqbfrched.supabase.co',ANAHTAR='sb_publishable_7L56zLyjEjV5cRvE_y_WTw_BCC7o41d';
 const $=i=>document.getElementById(i);
 let sifre='';try{sifre=sessionStorage.getItem('yonetim')||''}catch{}
-const cagir=async(ad,v)=>{const r=await fetch(`${ADRES}/rest/v1/rpc/manifest_${ad}`,{method:'POST',headers:{apikey:ANAHTAR,'Content-Type':'application/json'},body:JSON.stringify({p_sifre:sifre,...v})});if(!r.ok){const m=await r.text();throw Error(m.includes('sifre yanlis')?'Şifre yanlış.':'Bağlantı kurulamadı, biraz sonra tekrar dene.')}return r.json()};
+const cagir=async(ad,v)=>{const r=await fetch(`${ADRES}/rest/v1/rpc/manifest_${ad}`,{method:'POST',headers:{apikey:ANAHTAR,'Content-Type':'application/json'},body:JSON.stringify({p_sifre:sifre,...v})});if(!r.ok){const m=await r.text();throw Error(r.status===403||m.includes('sifre yanlis')?'Şifre yanlış.':r.status===429?'Çok fazla yanlış deneme oldu. 15 dakika sonra tekrar dene.':'Bağlantı kurulamadı, biraz sonra tekrar dene.')}return r.json()};
 const tarih=x=>new Date(x).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
 const kart=(yazi,alt,isler)=>{
  const li=document.createElement('li'),p=document.createElement('p'),s=document.createElement('small'),d=document.createElement('div');p.textContent=yazi;s.textContent=alt;
