@@ -39,3 +39,11 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 ## Konser defteri
 
 - `anilar.js`, `anilar.css`: konser defteri ve yıl kartı, çevirileriyle birlikte. Tablosu `veritabani/005-konser-defteri.sql`. `depo.js` içinde `defterAcik:false` yapmak gizler.
+
+- `anilar.js`, `anilar.css`: konser defteri ve yıl kartı, çevirileriyle birlikte. `depo.js` içindeki `defterAcik` true olana kadar görünmez. Önce `veritabani/005-konser-defteri.sql` çalıştırılmalı.
+
+## Hayran haritası (26 Aralık 2026)
+
+- `harita.js`, `harita.css`: `#harita` sayfası ve ana sayfadaki küçük harita, çevirileri de içinde. Ziyaretçi yalnız şehrini seçer; konum izni istenmez.
+- `harita-veri.js`: kıyılar, sınırlar (Natural Earth, kamu malı) ve 223 şehir. Betikle üretilir, elle değiştirilmez. Şehir eklenirse `manifest_harita_sec` işlevindeki listeye de eklenmeli.
+- `veritabani/006-harita.sql`: şehir tablosu. Beş kişiden az olan şehirde sayı dönmez, şehir oy ve duvar kayıtlarıyla eşleştirilemez.

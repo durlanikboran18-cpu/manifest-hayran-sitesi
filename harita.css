@@ -1,0 +1,32 @@
+/* Hayran haritası */
+.hr-duzen{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;align-items:start}
+.hr-kutu{position:relative;height:clamp(420px,46vw,620px);scroll-margin-top:72px}
+.hr-kutu canvas,.hr-ana canvas{display:block;width:100%;height:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hr-gorunum{position:absolute;top:6px;left:6px;display:flex;gap:8px}
+.hr-gorunum button{width:auto;height:44px;padding:0 16px;border-radius:12px;font:700 15px Figtree,sans-serif;color:#fff;background:#151018;border:2px solid #ffffff38}
+.hr-gorunum button:hover{border-color:var(--neon)}
+.hr-gorunum [aria-pressed=true]{background:var(--hot);border-color:var(--hot)}
+.hr-ozet{font-weight:700;margin-top:10px;min-height:1.5em}
+.hr-balon{position:absolute;z-index:1;width:max-content;max-width:min(270px,100% - 16px);display:grid;gap:4px;padding:14px 16px;border-radius:4px 20px 4px 20px;background:#151018;border:2px solid var(--neon)}
+.hr-balon[hidden]{display:none}
+.hr-balon b{font:700 17px/1.25 Unbounded,sans-serif}
+.hr-balon .dugme{margin-top:8px}
+.hr-form{border-radius:6px 28px 6px 28px}
+.hr-form .durum:empty{display:none}
+.hr-form .ikinci{justify-content:center}.hr-form .ikinci[hidden]{display:none}
+.hr-form .dugme:not(.ikinci){font-size:18px}
+.hr-form small{font-size:15px;line-height:1.45;color:#d9c8d2}
+.hr-liste{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 32px}
+.hr-liste li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff24}
+.hr-liste li:before{content:"";flex:none;width:6px;height:24px;border-radius:3px;background:var(--c)}
+.hr-liste b{overflow-wrap:anywhere}.hr-liste span{margin-left:auto;text-align:end;color:#d9c8d2}
+.hr-ana .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:center}
+.hr-ana .hr-tuvalkutu{height:clamp(280px,36vw,460px)}
+.hr-ana p{margin-top:14px;max-width:40ch;font-size:18px}
+.hr-ana .dugme{display:inline-flex;align-items:center;margin-top:22px;text-decoration:none}
+@media(max-width:900px){
+.hr-duzen,.hr-ana .in{grid-template-columns:minmax(0,1fr)}
+.hr-kutu{height:min(116vw,560px);margin-inline:-16px}
+.hr-gorunum{left:16px}.hr-gorunum button{padding:0 13px}
+}
+#harita h1{overflow-wrap:break-word;hyphens:auto}
