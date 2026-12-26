@@ -19,6 +19,8 @@ setInterval(()=>{if(!document.hidden)Object.keys(dinleyen).forEach(yenile)},6000
 window.DEPO={
  // false yapılırsa blog, hesap ve girişli işaretleme gizlenir
  uyelikAcik:true,
+ // Konser defteri: veritabani/005-konser-defteri.sql çalıştırılınca true yapılır, o zamana kadar hiçbir yerde görünmez
+ defterAcik:false,
  uye:istek,
  cagir,
  kimlik:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(gizli)).then(hex),

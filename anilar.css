@@ -1,0 +1,45 @@
+/* Konser defteri: gidilen gece bilete dönüşür ve yanar */
+.an-davet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,340px);gap:36px clamp(32px,7vw,110px);align-items:center}
+.an-davet p{margin:18px 0 26px;max-width:46ch;font-size:19px}
+.an-davet figure{margin:0;text-align:center}
+.an-davet canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;border:2px solid #ffffff2e;transform:rotate(2.500deg)}
+.an-davet figcaption{margin-top:22px;font-weight:700}
+.an-ozet{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.an-ozet div{flex:1 1 300px;max-width:520px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;padding:22px 24px;border-radius:6px 28px 6px 28px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,#120d15),#120d15 70%);border:2px solid color-mix(in srgb,var(--c) 60%,#120d15)}
+.an-ozet b{font:800 clamp(34px,4.6vw,52px)/1 Unbounded,sans-serif}
+.an-ozet span{font-weight:700;font-size:18px}
+.an-ozet .dugme{grid-column:1/-1;margin-top:14px;justify-self:start}
+.an-yil{margin-top:clamp(44px,6vw,72px)}
+.an-liste{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.an-liste li{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;border-radius:18px;background:#0f0b13;border:2px dashed #ffffff30;overflow:hidden}
+.an-liste time{align-self:stretch;display:flex;align-items:center;padding:16px 20px;font:700 17px/1.3 Unbounded,sans-serif;color:#d8c9d3;border-right:2px dashed #ffffff30}
+.an-yer{padding:16px 22px}.an-yer h3{font-size:21px}
+.an-say{color:var(--vurgu);font-weight:700}
+.an-sag{padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 18px}
+.an-liste .var{background:color-mix(in srgb,var(--c) 14%,#120d15);border:2px solid var(--c)}
+.an-liste .var time{background:var(--c);color:#170410;border-right-color:#17041066}
+.an-not{grid-column:2/-1;padding:0 22px 18px;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+.an-liste li>.durum{grid-column:1/-1;padding:0 22px 16px}
+.an-form{grid-column:1/-1;background:none;border-radius:0;border-top:2px dashed #ffffff30;padding:20px 22px 12px;max-width:760px}
+.an-form fieldset{border:0;margin:0;padding:0}.an-form legend{padding:0;font-weight:600}
+.an-form>a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--vurgu)}
+/* Işık çubukları: seçilen ve solundakiler yanar */
+.an-isik{display:inline-flex;gap:7px;padding:4px}
+.an-isik i,.an-puan i{display:block;width:9px;height:32px;border-radius:5px;background:#4a3d52;transform:rotate(12deg)}
+.an-isik .on{background:var(--c);box-shadow:0 0 12px var(--c)}
+.an-puan{display:flex;margin-top:6px}
+.an-puan label{position:relative;display:grid;place-items:center;width:56px;height:76px;cursor:pointer;border-radius:14px}
+.an-form .an-puan input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.an-puan i{width:15px;height:54px;border-radius:8px;transition:background .15s,box-shadow .15s,transform .2s}
+.an-puan label:has(input:checked) i,.an-puan label:has(~label input:checked) i{background:var(--c);box-shadow:0 0 20px var(--c)}
+.an-puan label:has(:focus-visible){outline:3px solid var(--vurgu)}
+.an-puan label:hover i{transform:rotate(-6deg)}
+@media(max-width:760px){
+ .an-davet{grid-template-columns:minmax(0,1fr)}.an-davet figure{width:min(270px,76%);margin-inline:auto}
+ .an-liste li{grid-template-columns:104px minmax(0,1fr)}
+ .an-liste time{padding:14px 12px;font-size:14px;overflow-wrap:anywhere;grid-row:span 2}
+ .an-yer{padding:16px 16px 0}.an-yer h3{font-size:19px}
+ .an-sag{padding:12px 16px 16px;justify-content:flex-start}
+ .an-not{padding-inline:16px}.an-form{padding-inline:16px}
+}
+.an-form .islem .dugme{background:var(--hot);border-color:var(--hot);font-size:16px}.an-form .islem .dugme:hover{background:#b8005c}

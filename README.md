@@ -35,3 +35,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `isik-dil.js`: çeviriler. `isik-tanit.css`: anasayfadaki tanıtım bölümü.
 - Şarkı listesi ve tempolar `isik.js` içindeki `SARKI`'da. Yeni şarkı çıkınca oraya da eklenmeli.
 - Parlama saniyede en çok iki kez olur (`ARALIK`). Işığa duyarlı epilepsi yüzünden bu sınır yükseltilmemeli.
+
+## Konser defteri
+
+- `anilar.js`, `anilar.css`: konser defteri ve yıl kartı, çevirileriyle birlikte. `depo.js` içindeki `defterAcik` true olana kadar görünmez. Önce `veritabani/005-konser-defteri.sql` çalıştırılmalı.

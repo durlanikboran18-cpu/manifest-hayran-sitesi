@@ -2,25 +2,27 @@
 // Şifre tarayıcıda tutulmaz. Yetki her istekte veritabanında denetlenir, buradaki kontroller yalnız kolaylık içindir.
 window.UYELIK=({$,t,yerel,dil,yaz,adet,kizlar,rozetBak,sakla})=>{
 let jeton=sakla('uye-jeton')||'',ben=null,kod='',kip='giris',yazilar=null,acik=null,gelen=null,donus='';
-const HATA={cok_deneme:'Çok fazla deneme oldu. Biraz bekleyip tekrar dene.',ad_uygun_degil:'Kullanıcı adı 3-20 karakter olmalı. Harf, rakam, nokta ve alt çizgi kullanabilirsin.',sifre_zayif:'Şifre en az 10 karakter olmalı. Kullanıcı adını içermemeli, çok bilinen bir şifre olmamalı.',yil:'Doğum yılını kontrol et.',yas:'Üye olmak için en az 14 yaşında olmalısın. Siteyi üye olmadan da gezebilirsin.',ad_ayrilmis:'Bu kullanıcı adı site için ayrılmış. Başka bir ad seç.',ad_alinmis:'Bu kullanıcı adı alınmış.',giris_yanlis:'Kullanıcı adı ya da şifre yanlış.',kurtarma_yanlis:'Kullanıcı adı ya da kurtarma kodu yanlış.',giris_gerek:'Oturumun kapanmış, tekrar gir.',yazi_uygun_degil:'Başlık en az 3, yazı en az 40 karakter olmalı.',gunluk_sinir:'Bir günde en fazla üç yazı gönderebilirsin.'};
+const HATA={cok_deneme:'Çok fazla deneme oldu. Biraz bekleyip tekrar dene.',ad_uygun_degil:'Kullanıcı adı 3-20 karakter olmalı. Harf, rakam, nokta ve alt çizgi kullanabilirsin.',sifre_zayif:'Şifre en az 10 karakter olmalı. Kullanıcı adını içermemeli, çok bilinen bir şifre olmamalı.',yil:'Doğum yılını kontrol et.',yas:'Üye olmak için en az 14 yaşında olmalısın. Siteyi üye olmadan da gezebilirsin.',ad_ayrilmis:'Bu kullanıcı adı site için ayrılmış. Başka bir ad seç.',ad_alinmis:'Bu kullanıcı adı alınmış.',giris_yanlis:'Kullanıcı adı ya da şifre yanlış.',kurtarma_yanlis:'Kullanıcı adı ya da kurtarma kodu yanlış.',giris_gerek:'Oturumun kapanmış, tekrar gir.',ani_uygun_degil:'Bu konser deftere eklenemedi.',yazi_uygun_degil:'Başlık en az 3, yazı en az 40 karakter olmalı.',gunluk_sinir:'Bir günde en fazla üç yazı gönderebilirsin.'};
 const cagir=async(ad,v)=>{const r=await window.DEPO.uye(ad,v).catch(e=>{if(/ad ayrilmis/.test(e.message))return{hata:'ad_ayrilmis'};throw e});if(r?.hata){if(r.hata==='giris_gerek')unut();throw Error(HATA[r.hata]||'Bir şey ters gitti. Biraz sonra tekrar dene.')}return r};
-const unut=()=>{jeton='';kip='giris';ben=null;acik=null;sakla('uye-jeton','');ustYaz();blogYukle();gelYukle()};
-const gir=r=>{jeton=r.jeton;ben={ad:r.ad,yetiskin:r.yetiskin};kod=r.kurtarma||'';sakla('uye-jeton',jeton);ustYaz();ciz();blogYukle();gelYukle();if(!kod&&donus){const d=donus;donus='';location.hash=d}};
+const unut=()=>{jeton='';kip='giris';ben=null;acik=null;sakla('uye-jeton','');ustYaz();haberVer();blogYukle();gelYukle()};
+const gir=r=>{jeton=r.jeton;ben={ad:r.ad,yetiskin:r.yetiskin};kod=r.kurtarma||'';sakla('uye-jeton',jeton);ustYaz();haberVer();ciz();blogYukle();gelYukle();if(!kod&&donus){const d=donus;donus='';location.hash=d}};
 const ustYaz=()=>{
  $('uyelik-ad').textContent=ben?ben.ad:t('Giriş yap');$('hesapac-ad').textContent=ben?ben.ad:t('Üye ol');
  // Ana sayfadaki çağrı: üye olmayana iki düğme, üyeye selam
  const c=$('uyecagri');
  c.innerHTML=ben?`<b></b><a class="dugme ikinci" href="#hesap">${t('Hesabım')}</a><a class="dugme" href="#blog">${t('Bloga yaz')}</a>`:`<b>${t('Bloga yaz, gideceğin konseri işaretle.')}</b><a class="dugme" href="#hesap" data-kipac="yeni">${t('Üye ol')}</a><a class="dugme ikinci" href="#hesap" data-kipac="giris">${t('Giriş yap')}</a>`;
  if(ben)c.querySelector('b').textContent=t('Merhaba {0}',ben.ad)};
+// Giriş, çıkış ve açılıştaki oturum denetimi bitince konser defteri haber alır
+const haberVer=()=>document.dispatchEvent(new Event('uyedegisti'));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-kipac]');if(a&&!ben){kip=a.dataset.kipac;ciz()}});
-const hata=(e,x)=>{e.textContent=t(x.message in{}||Object.values(HATA).includes(x.message)?x.message:'Bağlantı kurulamadı. Biraz sonra tekrar dene.')};
+const neden=x=>Object.values(HATA).includes(x.message)?x.message:'Bağlantı kurulamadı. Biraz sonra tekrar dene.',hata=(e,x)=>{e.textContent=t(neden(x))};
 const alan=(id,ad,ek,not)=>`<label for="${id}">${t(ad)}<input id="${id}" ${ek} required>${not?`<small>${t(not)}</small>`:''}</label>`;
 
 // Hesap sayfası
 const ciz=()=>{
  const k=$('hesapalan');
  if(kod){k.innerHTML=`<div class="form dar"><h2>${t('Kurtarma kodunu sakla')}</h2><p>${t('Şifreni unutursan hesabına yalnız bu kodla dönebilirsin. Ekran görüntüsünü al ya da bir yere yaz. Bir daha gösterilmez.')}</p><output class="kodkutu">${kod.match(/.{1,5}/g).join('-')}</output><button type="button" class="dugme" data-kod>${t('Sakladım, devam et')}</button></div>`;k.scrollIntoView({block:'center',behavior:'instant'});return}
- if(ben){k.innerHTML=`<div class="form dar"><h2></h2><p>${t(ben.yetiskin?'Hesabın 18 yaş üstü olarak kayıtlı.':'Hesabın 18 yaş altı olarak kayıtlı. Yazı yazabilir ve konser işaretleyebilirsin.')}</p><div class="islem"><a href="#blog">${t('Bloga git')}</a><a href="#biletler">${t('Konserlere git')}</a><button type="button" data-cik>${t('Çıkış yap')}</button></div><details class="silme"><summary>${t('Hesabımı sil')}</summary><form id="silform"><p>${t('Hesabın, yazıların ve konser işaretlerin hemen ve kalıcı olarak silinir.')}</p>${alan('h-sil','Şifren','type="password" autocomplete="current-password" maxlength="72"')}<button class="dugme">${t('Kalıcı olarak sil')}</button></form></details><p class="durum" role="status" id="h-durum"></p></div>`;
+ if(ben){k.innerHTML=`<div class="form dar"><h2></h2><p>${t(ben.yetiskin?'Hesabın 18 yaş üstü olarak kayıtlı.':'Hesabın 18 yaş altı olarak kayıtlı. Yazı yazabilir ve konser işaretleyebilirsin.')}</p><div class="islem"><a href="#blog">${t('Bloga git')}</a><a href="#biletler">${t('Konserlere git')}</a>${DEPO.defterAcik?`<a href="#anilar">${t('Konser defterim')}</a>`:''}<button type="button" data-cik>${t('Çıkış yap')}</button></div><details class="silme"><summary>${t('Hesabımı sil')}</summary><form id="silform"><p>${t(DEPO.defterAcik?'Hesabın, yazıların, konser işaretlerin ve konser defterin hemen ve kalıcı olarak silinir.':'Hesabın, yazıların ve konser işaretlerin hemen ve kalıcı olarak silinir.')}</p>${alan('h-sil','Şifren','type="password" autocomplete="current-password" maxlength="72"')}<button class="dugme">${t('Kalıcı olarak sil')}</button></form></details><p class="durum" role="status" id="h-durum"></p></div>`;
   k.querySelector('h2').textContent=t('Merhaba {0}',ben.ad);
   $('silform').onsubmit=e=>gonder(e,async()=>{await cagir('uye_sil',{p_jeton:jeton,p_sifre:$('h-sil').value});unut();ciz()});return}
  const y=new Date().getFullYear();
@@ -75,6 +77,6 @@ const gelYukle=async()=>{try{gelen=await cagir('gelenler',{p_jeton:jeton||null})
 $('bilet').addEventListener('click',async e=>{const b=e.target.closest('[data-gel]');if(!b||!gelen)return;if(!ben){girisIste('biletler');return}
  const g=b.dataset.gel,v=!gelen.benim.includes(g);b.disabled=true;$('gdurum').textContent='';try{await cagir('gel',{p_jeton:jeton,p_konser:g,p_var:v});await gelYukle()}catch(x){hata($('gdurum'),x);gelCiz()}});
 
-(async()=>{if(jeton)try{ben=await window.DEPO.uye('ben',{p_jeton:jeton});if(!ben){jeton='';sakla('uye-jeton','')}}catch{}ustYaz();ciz();blogYukle();gelYukle()})();
-return{ciz:()=>{ustYaz();ciz();blogCiz();gelCiz()}};
+(async()=>{if(jeton)try{ben=await window.DEPO.uye('ben',{p_jeton:jeton});if(!ben){jeton='';sakla('uye-jeton','')}}catch{}ustYaz();haberVer();ciz();blogYukle();gelYukle()})();
+return{ciz:()=>{ustYaz();ciz();blogCiz();gelCiz()},uye:()=>ben,cagir:(ad,v)=>cagir(ad,{p_jeton:jeton,...v}),girisIste,neden};
 };
