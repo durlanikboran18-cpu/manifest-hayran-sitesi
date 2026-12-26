@@ -919,7 +919,7 @@ const koleksiyon=KOLEKSIYON({$,t,kizlar,sakla,yerel,dil:()=>dil,bugunTR,rozetBak
 EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>tunel.renk?.(r)});
 dilUygula();rozetBak(true);
 history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)donuyor=a.matches('.back')},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)donuyor=a.matches('.back,[data-don]')},true);
 const sayfaAdi=()=>{const h=location.hash.slice(1);return kizlar.some(k=>k.id===h)?h:h.startsWith('album-')?'galeri':sayfalar.includes(h)&&$(h)?h:'ana'};
 addEventListener('hashchange',()=>EFEKT.gec(()=>ac(),sayfaAdi()));ac(true);EFEKT.basla(sayfaAdi());
 
@@ -930,9 +930,6 @@ $('menu').onclose=()=>{document.documentElement.style.overflow=''};
 $('menu').onclick=e=>{const a=e.target.closest('a');if(!a)return;$('menu').close();if(a.hash===location.hash){e.preventDefault();ac()}};
 const go=d=>$('line').scrollBy({left:d*286,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('tekrar').onclick=()=>window.ACILIS?.oyna();
-// Chrome kurulum izni verirse footer'daki düğme görünür
-let kurulum;addEventListener('beforeinstallprompt',e=>{e.preventDefault();kurulum=e;$('kur').hidden=false});
-$('kur').onclick=async()=>{await kurulum?.prompt();$('kur').hidden=true};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('line').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
 }

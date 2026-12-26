@@ -48,6 +48,8 @@ const oyna=()=>{
 };
 window.ACILIS={oyna};
 // Bağlantı doğrudan açılınca oynar. Sekme başına bir kez; bölüm adresiyle gelenlere ve hareketi azaltanlara gösterilmez.
-let gordu=true;try{gordu=sessionStorage.getItem('acilis');sessionStorage.setItem('acilis',1)}catch{}
+// Ana ekrandan uygulama gibi açılınca yalnız ilk sefer oynar, her açılışta bekletmez.
+const kayit=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true?localStorage:sessionStorage;
+let gordu=true;try{const k=kayit();gordu=k.getItem('acilis');k.setItem('acilis',1)}catch{}
 if(!gordu&&(!location.hash||location.hash==='#ana')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)oyna();
 })();

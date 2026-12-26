@@ -52,3 +52,11 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `efekt.js` sayfanın başında yüklenir, seçilen üye rengi böylece ilk karede görünür. Renkler `efekt.css` başındaki `data-uye` satırlarında; yeni stillerde pembe yazmak yerine `--neon`, `--vurgu`, `--hot` (yazısı `--hot-y`) ve `--parlak` kullanılmalı.
 - Konser günü site kendiliğinden konser gecesine geçer; tarih ve saat `site.js` içindeki `konser` listesinden, Orta Avrupa saatiyle okunur. Önizleme: adresin sonuna `?konser` eklenir.
 - Menüdeki "Efektler" düğmesi ve cihazın hareketi azaltma ayarı hepsini durdurur. Yanıp sönme saniyede ikiyi geçmemeli.
+
+## Alt menü ve uygulama gibi açılma (26 Aralık 2026)
+
+- `alt-menu.js`, `alt-menu.css`: 760 pikselden dar ekranda altta duran neon menü, çevirileri de içinde. Yeni bir sayfa hangi düğmeyi yakacaksa `alt-menu.js` içindeki `GRUP` listesine eklenir; listede olmayan sayfalar Menü düğmesini yakar.
+- `--alt`: menünün kapladığı yükseklik (geniş ekranda 0). Ekranın altına sabitlenen ya da `100svh` boyunda olan her yeni parça bunu hesaba katmalı.
+- `site-sw.js`: siteyi internetsiz de açar. İnternet varken hep yeni dosya gelir, dosya eklenince burada değişiklik gerekmez. `isik.html` kendi `isik-sw.js` dosyasını kullanır.
+- `simge/neon.svg`: uygulama simgesinin kaynağı; `simge/neon-*.png` bundan üretildi.
+- Ana ekrandan açılınca yarış açılışı yalnız ilk sefer oynar (`acilis.js`).

@@ -1,0 +1,49 @@
+/* Telefonda alt neon menü (alt-menu.js). --alt, menünün kapladığı yükseklik; masaüstünde 0. */
+:root{--alt:0px}
+/* viewport-fit=cover: yan çevrilen telefonda içerik çentiğin altına girmesin */
+body,#menu{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+#altmenu,.am-kur{display:none}
+.tn-sahne{height:calc(100svh - var(--alt))}
+.st-sahne{height:calc(100svh - var(--sbas) - var(--alt))}
+#toast{bottom:calc(24px + var(--alt))}
+.uygulama footer .ekle{display:none}
+@media(max-width:760px){
+ :root{--alt:calc(64px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:var(--alt)}
+ body{padding-bottom:var(--alt)}
+ .hero{min-height:min(860px,calc(100svh - 60px - var(--alt)))}
+ .tn-alt{padding-bottom:14px}
+ #menuac{display:none}
+ #altmenu{position:fixed;inset:auto 0 0;z-index:45;height:var(--alt);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;overflow:visible;background:#0b080d;border-top:2px solid color-mix(in srgb,var(--neon) 42%,#0b080d);box-shadow:0 -6px 22px -6px color-mix(in srgb,var(--neon) 45%,#0000);transition:transform .22s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+ /* Klavye açıkken yazı alanının üstüne binmesin */
+ #altmenu.yaziyor{transform:translateY(110%);visibility:hidden}
+ #altmenu :is(a,button){all:unset;box-sizing:border-box;position:relative;height:62px;display:grid;justify-items:center;align-content:center;gap:4px;color:#cbbdc7;font:700 12px/1.2 Figtree,sans-serif;text-align:center;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+ #altmenu :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:14px}
+ #altmenu svg{width:26px;height:26px;overflow:visible;transition:transform .3s cubic-bezier(.2,1.5,.4,1)}
+ /* Parlama canlı filtre değil, aynı çizginin geniş ve saydam kopyası */
+ #altmenu .isi{stroke:var(--neon);stroke-width:8;opacity:0}
+ #altmenu :is(a,button):active svg{transform:scale(.86)}
+ #altmenu [aria-current]{color:#fff}
+ #altmenu [aria-current] svg{color:color-mix(in srgb,var(--vurgu) 45%,#fff);transform:translateY(-1px)}
+ #altmenu [aria-current] .isi{opacity:.42;animation:amyan .5s linear}
+ /* Seçili bölümün üstündeki neon tüp ve far ışığı */
+ .am-far{position:absolute;left:env(safe-area-inset-left);top:-2px;width:calc((100% - env(safe-area-inset-left) - env(safe-area-inset-right))/5);height:64px;pointer-events:none;transform:translateX(calc(var(--i,0)*100%));transition:transform .42s cubic-bezier(.3,1.25,.5,1)}
+ .am-far:before{content:"";position:absolute;inset:0 6%;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,var(--neon) 46%,#0000),#0000 88%)}
+ .am-far:after{content:"";position:absolute;left:calc(50% - 20px);top:-1px;width:40px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--neon) 35%,#fff);box-shadow:0 0 6px 1px var(--neon),0 0 18px 4px color-mix(in srgb,var(--neon) 60%,#0000)}
+ /* Menü açıkken kapatma düğmesi, Menü düğmesinin tam yerinde durur */
+ #menu #menukapat{position:fixed;z-index:2;top:auto;bottom:calc(6px + env(safe-area-inset-bottom));right:calc(10vw - 26px);background:var(--hot);color:var(--hot-y);box-shadow:0 0 0 6px #070508}
+ .mn{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .mn-ust .mn-ara{margin-right:0}
+ .am-kur{display:block;margin-top:14px;border-radius:18px;background:#120d15}
+ .am-kur[hidden]{display:none}
+ .am-kur button{all:unset;box-sizing:border-box;width:100%;min-height:72px;padding:10px 18px 10px 10px;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:14px;cursor:pointer}
+ .am-kur button:focus-visible{outline:3px solid #fff;border-radius:18px}
+ .am-kur img{width:52px;height:52px;border-radius:12px;display:block}
+ .am-kur b{display:block;font-size:17px;color:#fff}.am-kur small{display:block;font-size:15px;line-height:1.35;color:#e6d8e0}
+ .am-kur p{padding:0 18px 16px;font-size:16px}
+}
+/* Üstteki Menü düğmesinin boşalttığı yere arama gelir */
+@media(min-width:386px) and (max-width:480px){.arac a[href="#ara"]{display:grid}}
+@keyframes amyan{0%{opacity:0}30%{opacity:.6}55%{opacity:.12}100%{opacity:.42}}
+.ef-kapali :is(.am-far,#altmenu,#altmenu svg){transition:none}.ef-kapali #altmenu .isi{animation:none!important}
+@media(prefers-reduced-motion:reduce){.am-far,#altmenu,#altmenu svg{transition:none!important}#altmenu .isi{animation:none!important}}
