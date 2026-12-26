@@ -11,8 +11,8 @@ const RENK=[
  {id:'sueda',ad:'Sueda',c:'#93d321'},{id:'hilal',ad:'Hilal',c:'#8a3dff'},{id:'lidya',ad:'Lidya',c:'#ff6fe6'},
  {id:'mina',ad:'Mina',c:'#ff1f35'},{id:'zeynep',ad:'Zeynep',c:'#1f7dff'},{id:'esin',ad:'Esin',c:'#ffd60a'},
  {id:'alti',ad:'manifest'}];
-// Şarkının ışık temposu (dakikadaki vuruş). Ölçülmüş değer değil, başlangıç ayarı: hayran vuruşa dokununca kendi değeri saklanır.
-const SARKI={'Tralala':122,'Toz Pembe':100,'Hileli':116,'Daha İyi':108,'Başrol Sensin':112,'Amatör':126,'Rüya':104,'Snap':120,'KTS':128,'Arıyo':110,'Manifest':124,'Zehir':106,'Hayır':118,'Zamansızdık':96,'Yaşanacaksa':102,'Durma':130,'pVg':132,'Rampapapam':128};
+// Şarkıların temposu (dakikadaki vuruş), 26 Aralık 2026'da resmî 30 saniyelik önizlemelerden ölçüldü. Konserde tempo değişebilir: hayran vuruşa dokununca kendi değeri saklanır.
+const SARKI={'Tralala':125,'Toz Pembe':130,'Hileli':114,'Daha İyi':98,'Başrol Sensin':105,'Amatör':103,'Rüya':160,'Snap':146,'KTS':110,'Arıyo':110,'Manifest':110,'Zehir':130,'Hayır':97,'Zamansızdık':100,'Yaşanacaksa':100,'Durma':135,'pVg':144,'Rampapapam':105};
 const BOS=110;
 // Işığa duyarlı epilepsi için sınır: WCAG saniyede en çok üç parlamaya izin verir, biz ikide duruyoruz.
 const ARALIK=500,KARANLIK=.55;
