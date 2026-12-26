@@ -60,3 +60,10 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `site-sw.js`: siteyi internetsiz de açar. İnternet varken hep yeni dosya gelir, dosya eklenince burada değişiklik gerekmez. `isik.html` kendi `isik-sw.js` dosyasını kullanır.
 - `simge/neon.svg`: uygulama simgesinin kaynağı; `simge/neon-*.png` bundan üretildi.
 - Ana ekrandan açılınca yarış açılışı yalnız ilk sefer oynar (`acilis.js`).
+
+## Atari salonu (26 Aralık 2026)
+
+- `atari.js`, `atari.css`: ana sayfadaki Oyunlar bölümü. Her oyun bir makine; ekranlardaki piksel gösterileri, jeton, "Rastgele oyun" ve çeviriler `atari.js` içinde.
+- Yeni oyun eklerken `index.html`'deki `.at-salon` listesine bir satır, `atari.js` içindeki `EKRAN`'a aynı `data-o` adıyla bir çizim eklenmeli. Sütun sayıları (6, 4, 2) 12 makineye göre; sayı değişirse son sıra eksik kalır.
+- Işıklı satırdaki rekorlar `site.js` içindeki `skorlar` işlevinden gelir, tarayıcıdaki kayıtlardan okunur.
+- Ekranlar yalnız görünürken, saniyede 8 kare çizilir.

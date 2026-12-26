@@ -1,0 +1,84 @@
+/* Atari salonu (#oyunlar, atari.js): her oyun bir makine. --s sütun sayısı, --c makinenin rengi */
+#oyunlar{position:relative;overflow:hidden;overflow:clip;padding-bottom:0;background:linear-gradient(#070508,#140b1b 22%,#0e0a11)}
+#oyunlar:before{content:"";position:absolute;inset:0 0 auto;height:620px;pointer-events:none;background:radial-gradient(46% 62% at 50% 24%,color-mix(in srgb,var(--neon) 24%,#0000),#0000)}
+
+/* Tabela: iki sıra ampul dönüşümlü yanar */
+.at-tabela{position:relative;width:fit-content;max-width:100%;margin:0 auto clamp(36px,5vw,60px);padding:30px clamp(34px,6vw,84px) 32px;text-align:center;border-radius:34px;background:#0b060e;box-shadow:inset 0 0 0 3px var(--neon),inset 0 0 0 24px #1b0f20,inset 0 0 0 25.5px color-mix(in srgb,var(--neon) 60%,#0000),0 0 60px color-mix(in srgb,var(--neon) 30%,#0000)}
+.at-tabela:after{content:"";position:absolute;left:50%;bottom:100%;width:46%;height:200px;translate:-50% 0;border-inline:3px solid #2b2031;pointer-events:none}
+.at-tabela h2{text-shadow:0 0 .05em color-mix(in srgb,var(--neon) 80%,#fff),0 0 .34em color-mix(in srgb,var(--neon) 60%,#0000);font-size:clamp(34px,7vw,84px);line-height:1.1}
+.at-tabela p{margin:4px 0 0;font-weight:700;font-size:clamp(17px,1.8vw,22px);color:var(--butter)}
+.at-ampul{position:absolute;inset:6px;pointer-events:none}
+.at-ampul i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#6b5636}
+.at-ampul i:after{content:"";position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(#fff6cf 26%,#ffd76a 44%,#ffd76a44 60%,#0000 72%);animation:at-ampul 1.6s steps(1) infinite}
+.at-ampul i:nth-child(even):after{animation-delay:-.8s}
+@keyframes at-ampul{50%{opacity:.12}}
+
+.at-salon{--s:6;--en:min(1240px,100vw - 32px);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--s),minmax(0,1fr));column-gap:26px;isolation:isolate}
+.at-salon li{position:relative;display:grid;padding-bottom:62px}
+/* Sıranın halısı, sıranın ilk makinesine bağlı durur ve ekranı boydan boya kaplar */
+.at-salon li:nth-child(6n+1):before{content:""}
+.at-salon li:before{position:absolute;z-index:-2;left:calc((var(--en) - 100vw)/2);width:100vw;bottom:0;height:150px;border-top:3px solid var(--neon);background:linear-gradient(#0e0a11aa,#0e0a1100 45%,#0e0a11 96%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150' fill='none' stroke-width='5' stroke-linecap='round'%3E%3Crect width='260' height='150' fill='%23170d2b'/%3E%3Cg opacity='.85'%3E%3Cpath d='m14 34 16-12 14 12 16-12 14 12' stroke='%236ff0d0'/%3E%3Cpath d='m196 122 15-11 13 11 15-11' stroke='%23f3d021'/%3E%3Cpath d='M112 26c20-14 40 14 60 0' stroke='%23ff4f9e'/%3E%3Cpath d='M26 118c18-13 36 13 54 0' stroke='%239d66ff'/%3E%3Cellipse cx='222' cy='42' rx='19' ry='10' stroke='%233f97ff'/%3E%3Cellipse cx='134' cy='78' rx='16' ry='8' stroke='%2393d321'/%3E%3Cpath d='m60 72 24-6-7 16zM150 118l26-5-9 15z' stroke='%23ff8dec'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.5'%3E%3Ccircle cx='98' cy='50' r='2.500'/%3E%3Ccircle cx='182' cy='70' r='2.500'/%3E%3Ccircle cx='20' cy='80' r='2.500'/%3E%3Ccircle cx='116' cy='130' r='2.500'/%3E%3Ccircle cx='246' cy='92' r='2.500'/%3E%3C/g%3E%3C/svg%3E") 50% 0}
+/* Makinenin halıya vuran ışığı */
+.at-salon li:after{content:"";position:absolute;z-index:-1;inset:auto -24px 8px;height:100px;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 58%,#0000),#0000);transition:opacity .25s;opacity:.75}
+.at-salon li:has(.at-mak:is(:hover,:focus-visible)):after{opacity:1}
+
+.at-mak{position:relative;display:grid;grid-template-columns:100%;grid-template-rows:auto auto auto auto 1fr;width:100%;padding:0;border:0;border-radius:0;background:none;color:#fff;font:inherit;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.at-mak:focus-visible{outline:4px solid var(--butter);outline-offset:6px}
+/* Koridora bakan yan yüz: soldaki makinelerde sağda, sağdakilerde solda */
+.at-mak:before{content:"";position:absolute;top:0;bottom:0;left:100%;width:14px;background:linear-gradient(color-mix(in srgb,var(--c) 62%,#000),color-mix(in srgb,var(--c) 22%,#08050a) 60%);clip-path:polygon(0 0,100% 16px,100% calc(100% - 16px),0 100%)}
+.at-salon li:nth-child(6n+4) .at-mak:before,.at-salon li:nth-child(6n+5) .at-mak:before,.at-salon li:nth-child(6n) .at-mak:before{left:auto;right:100%;transform:scaleX(-1)}
+/* Işıklı üst pano */
+.at-mak>b{position:relative;display:grid;place-items:center;min-height:84px;padding:10px 12px;border-radius:12px 12px 0 0;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:12;font:800 17px/1.2 Unbounded,sans-serif;color:#14060e;background:radial-gradient(75% 95% at 50% 46%,color-mix(in srgb,var(--c) 45%,#fff),var(--c) 82%);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 45%,#000)}
+.at-mak>b:after{content:"";position:absolute;inset:0;border-radius:inherit;background:#070508;opacity:0}
+/* Ekran */
+.at-cam{position:relative;display:block;padding:14px 12px 8px;background:linear-gradient(#000,#17101c);border-inline:6px solid var(--c)}
+.at-cam canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:9px/11px;background:#08040c;image-rendering:pixelated;box-shadow:0 0 0 3px #2c2333,0 0 22px color-mix(in srgb,var(--c) 42%,#0000)}
+.at-cam:after{content:"";position:absolute;inset:14px 12px 8px;border-radius:9px/11px;pointer-events:none;background:linear-gradient(118deg,#ffffff2b,#fff0 34%),repeating-linear-gradient(#0000 0 2px,#0003 2px 3px)}
+.at-led{display:grid;place-items:center;min-height:50px;padding:6px 8px;background:#17101c;border-inline:6px solid var(--c);color:var(--c);font-weight:800;font-size:15px;line-height:1.25}
+.at-led i{font-style:normal}
+/* Kumanda paneli */
+.at-kol{position:relative;z-index:1;display:block;margin-inline:-5px}
+.at-kol svg{display:block;width:100%;overflow:visible}
+.at-kol .cubuk{transform-origin:46px 34px;transition:transform .16s}
+.at-mak:is(:hover,:focus-visible) .cubuk{transform:rotate(16deg)}
+/* Gövde ve jeton kapağı */
+.at-mak>span:last-child{display:grid;grid-template-rows:1fr auto;gap:14px;padding:14px 12px 20px;hyphens:auto;overflow-wrap:anywhere;font-size:15px;line-height:1.4;border-inline:6px solid var(--c);background:linear-gradient(#0009,#0000 34px),linear-gradient(152deg,#0000 58%,color-mix(in srgb,var(--c) 58%,#000) 58% 66%,#0000 66% 71%,color-mix(in srgb,var(--c) 32%,#000) 71% 79%,#0000 79%),#1a1220}
+.at-jeton{position:relative;justify-self:center;width:74px;height:46px;border-radius:6px;background:linear-gradient(#3b3142,#241b2a);box-shadow:inset 0 0 0 2px #51455a}
+.at-jeton:before,.at-jeton:after{content:"";position:absolute;top:10px;width:14px;height:24px;border-radius:3px;background:linear-gradient(90deg,#0000 42%,#1a0509 42% 58%,#0000 58%),#ff5a4d;box-shadow:0 0 10px #ff5a4d88}
+.at-jeton:before{left:14px}.at-jeton:after{right:14px}
+.at-jeton i{position:absolute;z-index:1;left:10px;top:11px;width:22px;height:22px;border-radius:50%;opacity:0;background:radial-gradient(circle at 35% 30%,#fff3b8,#f3b921 60%,#a8730a)}
+
+/* Makine açılışı: ekran çizgiden genişler, pano iki kez kırpıp yanar */
+.at-hazir li:not(.yan) .at-mak>b:after{opacity:.6}
+.at-hazir li:not(.yan) canvas{opacity:0}
+.at-hazir li:not(.yan):after{opacity:0}
+.at-hazir .yan canvas{animation:at-ac .42s var(--g,0s) cubic-bezier(.2,.8,.3,1) both}
+.at-hazir .yan .at-mak>b:after{animation:at-pano 1.3s var(--g,0s) steps(1) both}
+@keyframes at-ac{0%{transform:scale(.7,.015);opacity:1}45%{transform:scale(1,.015);opacity:1}to{transform:none;opacity:1}}
+@keyframes at-pano{0%{opacity:.6}20%{opacity:0}32%{opacity:.5}72%{opacity:0}}
+/* Jeton at, ekran öne gelsin */
+.oynuyor .at-jeton i{animation:at-jeton .3s ease-in both}
+.oynuyor .at-cam{z-index:2}
+.oynuyor .at-cam canvas{animation:at-gir .3s .06s cubic-bezier(.5,0,.8,.4) both!important}
+@keyframes at-jeton{0%{transform:translate(26px,34px) scale(1.5);opacity:0}25%{opacity:1}70%{transform:none;opacity:1}to{transform:scaleX(.15);opacity:0}}
+@keyframes at-gir{to{transform:scale(1.32)}}
+
+@media(max-width:1120px){
+ .at-salon{--s:4}
+ .at-salon li:nth-child(n):before{content:none}.at-salon li:nth-child(4n+1):before{content:""}
+ .at-salon li:nth-child(n) .at-mak:before{left:100%;right:auto;transform:none}
+ .at-salon li:nth-child(4n+3) .at-mak:before,.at-salon li:nth-child(4n) .at-mak:before{left:auto;right:100%;transform:scaleX(-1)}
+}
+@media(max-width:760px){
+ .at-salon{--s:2;column-gap:30px}
+ .at-salon li{padding-bottom:42px}
+ .at-salon li:nth-child(n):before{content:none;height:110px}.at-salon li:nth-child(odd):before{content:""}
+ .at-salon li:nth-child(n) .at-mak:before{left:100%;right:auto;transform:none;width:12px}
+ .at-salon li:nth-child(even) .at-mak:before{left:auto;right:100%;transform:scaleX(-1)}
+ .at-mak>b{min-height:78px;padding:8px;font-size:clamp(13px,3.9vw,17px)}
+ .at-cam{padding:10px 8px 6px;border-inline-width:5px}.at-cam:after{inset:10px 8px 6px}
+ .at-mak>span:last-child{gap:10px;padding-block:10px 14px}.at-jeton{height:40px}.at-jeton:before,.at-jeton:after{top:8px}.at-jeton i{top:8px}
+ .at-led,.at-mak>span:last-child{border-inline-width:5px;padding-inline:8px}
+}
+.ef-kapali :is(.at-hazir .yan canvas,.at-hazir .yan .at-mak>b:after){animation:none}.ef-kapali .at-ampul i:after{animation:none}
+@media(prefers-reduced-motion:reduce){.at-ampul i:after,.at-hazir .yan canvas,.at-hazir .yan .at-mak>b:after{animation:none}.at-kol .cubuk{transition:none}}

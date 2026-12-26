@@ -884,7 +884,7 @@ const ac=ilk=>{
  if(id==='koleksiyon')koleksiyon.ciz();
  if(id==='sarkilar')sarki??=SARKITUNEL($('sarkilar'),SGRUP,t,{adet,kazanan:haftanin.kazanan});
  onceki=id;
- $('ana').hidden=!!(k||say);u.hidden=!k;
+ $('ana').hidden=!!(k||say);u.hidden=!k;if(yeni==='ana')atari.ciz();
  for(const s of sayfalar)$(s).hidden=s!==id;
  if(id==='haftanin'||id==='sarkilar'){haftanin.ciz();haftanin.yenile()}
  document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin'].includes(id)?'oyunlar':['rehber','anilar'].includes(id)?'biletler':id==='harita'?'hayranlar':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -900,7 +900,7 @@ const dilUygula=()=>{
  sabit.forEach(f=>f());veriCiz();koleksiyon.ciz();ciz();testCiz();gunCiz();surCiz();rozetCiz();araCiz();haf.k.forEach((_,i)=>hafKart(i));
  for(const[el,p]of canli)el.isConnected?yz(el,...p):canli.delete(el);
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
- katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();uyelik?.ciz();anilar&&anilar.ciz();
+ katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();atari.ciz();uyelik?.ciz();anilar&&anilar.ciz();
  const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);
  EFEKT.ciz();
 };
@@ -916,6 +916,12 @@ if(!anilar)document.querySelectorAll('[data-defter]').forEach(e=>e.remove());
 if(!uyelik)document.querySelectorAll('[data-uyelik]').forEach(e=>e.remove());
 // Günlük kart koleksiyonu
 const koleksiyon=KOLEKSIYON({$,t,kizlar,sakla,yerel,dil:()=>dil,bugunTR,rozetBak:()=>rozetBak(),paylas});
+// Oyunlar atari salonu: makinelerin ışıklı satırındaki rekorlar
+const atari=ATARI({$,t,skorlar:()=>{
+ const q=Math.max(0,...quiz.map(q=>+enIyi(q.id)||0)),kv=KOLEKSIYON.oku(),g=js('gunun'),sz=Object.keys(js('soz-rekor')).length,kr=+sakla('kart-rekor')||0,sr=+sakla('sureli-rekor')||0,rz=js('rozetler'),rn=rozet.filter(r=>rz[r.id]).length;
+ return{quiz:q&&t('Rekor: {0}',q+'/10'),koleksiyon:kv.gun===bugunTR()&&t('Albümün: {0} / {1}',Object.keys(kv.k).length,24),kimsoyluyor:sz&&t('Bitirdiğin şarkı: {0} / {1}',sz,ICERIK.parca.length),
+  kartlar:kr&&t('En iyi: {0} hamle',kr),sureli:sr&&t('Rekor: {0}',sr),gunun:g.gun===bugunTR()&&t('Serim: {0}',adet(+g.seri||1,'gün')),rozetler:rn&&t('Sende: {0} / {1}',rn,rozet.length)};
+}});
 EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>tunel.renk?.(r)});
 dilUygula();rozetBak(true);
 history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
