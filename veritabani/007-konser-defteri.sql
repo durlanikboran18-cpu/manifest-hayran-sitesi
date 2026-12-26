@@ -1,4 +1,4 @@
--- 5. sürüm: konser defteri. Yalnız yeni tablo ve üç işlev ekler, eski kayıtlara dokunmaz; iki kez çalıştırılabilir.
+-- 7. sürüm: konser defteri. Yalnız yeni tablo ve üç işlev ekler, eski kayıtlara dokunmaz; iki kez çalıştırılabilir.
 -- Notu yalnız sahibi alır. Herkese giden bilgi konser başına kişi sayısı, en az üç puan varsa ortalamadır.
 begin;
 

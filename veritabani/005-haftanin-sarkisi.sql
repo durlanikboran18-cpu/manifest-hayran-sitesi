@@ -1,4 +1,4 @@
--- Haftanın şarkısı: hayranlar her hafta bir şarkıya oy verir, kazanan sonraki hafta şarkılar tünelinin girişinde durur.
+-- 5. sürüm. Haftanın şarkısı: hayranlar her hafta bir şarkıya oy verir, kazanan sonraki hafta şarkılar tünelinin girişinde durur.
 -- Yalnız yeni tablo ve işlev ekler, öbür oylamalara dokunmaz; iki kez çalıştırılabilir.
 begin;
 

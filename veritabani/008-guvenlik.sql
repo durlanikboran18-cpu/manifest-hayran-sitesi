@@ -1,4 +1,4 @@
--- 7. sürüm: yönetim şifresine deneme sınırı ve küçük sıkılaştırmalar. Kayıtlı verilere dokunmaz; iki kez çalıştırılabilir.
+-- 8. sürüm: yönetim şifresine deneme sınırı ve küçük sıkılaştırmalar. Kayıtlı verilere dokunmaz; iki kez çalıştırılabilir.
 begin;
 
 -- 1) IPv6 kullanan biri tek bağlantıdan milyarlarca adres üretebilir. Sınırlar tek adrese değil, bağlantının tamamına (/64) uygulanır

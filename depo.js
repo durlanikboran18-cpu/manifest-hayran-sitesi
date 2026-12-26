@@ -19,7 +19,7 @@ setInterval(()=>{if(!document.hidden)Object.keys(dinleyen).forEach(yenile)},6000
 window.DEPO={
  // false yapılırsa blog, hesap ve girişli işaretleme gizlenir
  uyelikAcik:true,
- // false yapılırsa konser defteri gizlenir (tablosu: veritabani/005-konser-defteri.sql)
+ // false yapılırsa konser defteri gizlenir (tablosu: veritabani/007-konser-defteri.sql)
  defterAcik:true,
  uye:istek,
  cagir,

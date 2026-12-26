@@ -1,4 +1,4 @@
--- manifest hayran sitesi: oylar, duvar, puan tablosu ve öneriler (Supabase / Postgres)
+-- 1. sürüm. manifest hayran sitesi: oylar, duvar, puan tablosu ve öneriler (Supabase / Postgres)
 -- Tabloya doğrudan erişim yoktur; site yalnız aşağıdaki üç işlevi çağırabilir.
 -- Her ziyaretçinin tarayıcısı rastgele bir anahtar üretir. Tabloda anahtarın kendisi değil özeti durur,
 -- böylece kimse başkasının kaydını değiştiremez. Uygunsuz mesajı silmek için Supabase panelinden satırı sil.

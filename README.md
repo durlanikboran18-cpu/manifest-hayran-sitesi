@@ -6,7 +6,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `dil.js`, `dil2.js`: İngilizce, Almanca ve Fransızca çeviriler
 - `kartfoto.js`, `photos/`: üye görselleri
 - `depo.js`: oylar, duvar, puanlar ve öneriler için Supabase bağlantısı
-- `veritabani/veritabani.sql`: Supabase tarafında bir kez çalıştırılacak tablo ve işlevler
+- `veritabani/001-temel.sql`: Supabase tarafında bir kez çalıştırılacak tablo ve işlevler
 
 ## Sonradan eklenenler
 
@@ -38,7 +38,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 ## Konser defteri
 
-- `anilar.js`, `anilar.css`: konser defteri ve yıl kartı, çevirileriyle birlikte. Tablosu `veritabani/005-konser-defteri.sql`. `depo.js` içinde `defterAcik:false` yapmak gizler.
+- `anilar.js`, `anilar.css`: konser defteri ve yıl kartı, çevirileriyle birlikte. Tablosu `veritabani/007-konser-defteri.sql`. `depo.js` içinde `defterAcik:false` yapmak gizler.
 
 ## Hayran haritası (26 Aralık 2026)
 
@@ -94,4 +94,6 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 ## Güvenlik güncellemesi (26 Aralık 2026)
 
-- `veritabani/007-guvenlik.sql`: yönetim şifresine deneme sınırı, IPv6 bağlantılarında ağ başına sınır, öneri saatinin denetimi. Yeni yönetim işlevi eklenirse şifreyi `manifest_ic_yonetici` ile denetlemeli.
+- Veritabanı dosyaları numara sırasıyla, 001'den 008'e çalıştırılır. Her numara bir kez kullanılır; yeni dosya 009'dan devam eder.
+- `veritabani/008-guvenlik.sql`: yönetim şifresine deneme sınırı, IPv6 bağlantılarında ağ başına sınır, öneri saatinin denetimi. Yeni yönetim işlevi eklenirse şifreyi `manifest_ic_yonetici` ile denetlemeli.
+- `yonetim.js` şifreyi karşılaştırmaz ve saklamaz: yazılan şifre yalnız sayfa açıkken bellekte durur, her istekte veritabanına gider, kararı `manifest_ic_yonetici` verir.

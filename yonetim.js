@@ -5,7 +5,8 @@ if(top!==self){document.documentElement.replaceChildren();throw Error('gömülem
 // Bu sayfanın adresi gizli değildir, koruyan şey şifredir: şifre her istekte veritabanında denetlenir, yanlışsa hiçbir kayıt dönmez.
 const ADRES='https://tjckidaimyixqbfrched.supabase.co',ANAHTAR='sb_publishable_7L56zLyjEjV5cRvE_y_WTw_BCC7o41d';
 const $=i=>document.getElementById(i);
-let sifre='';try{sifre=sessionStorage.getItem('yonetim')||''}catch{}
+// Şifre tarayıcıya kaydedilmez, yalnız sayfa açıkken bellekte durur. Sayfa yenilenince yeniden sorulur
+let sifre='';try{sessionStorage.removeItem('yonetim')}catch{}
 const cagir=async(ad,v)=>{const r=await fetch(`${ADRES}/rest/v1/rpc/manifest_${ad}`,{method:'POST',headers:{apikey:ANAHTAR,'Content-Type':'application/json'},body:JSON.stringify({p_sifre:sifre,...v})});if(!r.ok){const m=await r.text();throw Error(r.status===403||m.includes('sifre yanlis')?'Şifre yanlış.':r.status===429?'Çok fazla yanlış deneme oldu. 15 dakika sonra tekrar dene.':'Bağlantı kurulamadı, biraz sonra tekrar dene.')}return r.json()};
 const tarih=x=>new Date(x).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
 const kart=(yazi,alt,isler)=>{
@@ -30,9 +31,8 @@ const yukle=async mesaj=>{
  koy('oneriler',l.filter(k=>k.tur==='oneriler').flatMap(k=>(k.veri.liste||[]).map(x=>({k,x}))).sort((a,b)=>b.x.t-a.x.t).map(({k,x})=>kart(x.metin,`${x.tur}, ${tarih(x.t)}`,[['Sil','sil',{...v(k),p_t:x.t}]])),'Henüz öneri yok.');
  koy('puanlar',l.filter(k=>k.tur==='puanlar').map(k=>kart(k.veri.ad||'İsimsiz',`Toplam puan: ${['sarki','uye','genel'].reduce((a,q)=>a+(k.veri[q]||0),0)}`,[['Sil','sil',v(k)]])),'Tabloda kimse yok.');
 };
-const cik=()=>{sifre='';try{sessionStorage.removeItem('yonetim')}catch{}$('ic').hidden=true;$('giris').hidden=false;for(const i of['yazi-bekleyen','yazi-yayin','bekleyen','duvar','oneriler','puanlar'])$(i).replaceChildren()};
-$('giris').onsubmit=async e=>{e.preventDefault();sifre=$('sifre').value.trim();$('durum').textContent='Bakılıyor.';try{await yukle();try{sessionStorage.setItem('yonetim',sifre)}catch{}$('sifre').value=''}catch(x){$('durum').textContent=x.message}};
+const cik=()=>{sifre='';$('ic').hidden=true;$('giris').hidden=false;for(const i of['yazi-bekleyen','yazi-yayin','bekleyen','duvar','oneriler','puanlar'])$(i).replaceChildren()};
+$('giris').onsubmit=async e=>{e.preventDefault();sifre=$('sifre').value.trim();$('durum').textContent='Bakılıyor.';try{await yukle();$('sifre').value=''}catch(x){sifre='';$('durum').textContent=x.message}};
 $('yenile').onclick=()=>yukle('Liste güncel.').catch(e=>{$('durum').textContent=e.message});
 $('cik').onclick=()=>{cik();$('durum').textContent='Çıkış yapıldı.'};
-if(sifre)yukle().catch(e=>{cik();$('durum').textContent=e.message});
 }

@@ -1,4 +1,4 @@
--- Üyelik, blog ve "Ben de geliyorum". Tablolar dışarıya kapalıdır, erişim yalnız aşağıdaki işlevlerledir.
+-- 3. sürüm. Üyelik, blog ve "Ben de geliyorum". Tablolar dışarıya kapalıdır, erişim yalnız aşağıdaki işlevlerledir.
 create extension if not exists pgcrypto with schema extensions;
 
 create table public.manifest_uye (
