@@ -67,7 +67,7 @@ big5:[
  ['30 Ocak 2025','3. final','Altı isim okundu','Beş kişilik plan son anda değişti. Sueda, Hilal, Lidya, Zeynep, Mina ve Esin grup oldu.','sueda hilal lidya mina zeynep esin'],
  ['16 Şubat 2025','Sonrası','İlk konser','Finalden 17 gün sonra manifest adıyla ilk konserlerini verdiler.','sueda hilal lidya mina zeynep esin']],
 
-// Galeri: v listesindeki videolar YouTube'dan gömülür. Kendi fotoğrafını eklemek için foto listesine {yol,yazi} yaz.
+// Galeri: v listesindeki videolar YouTube'dan gömülür. Albüme fotoğraf eklemek için satıra foto:[{yol,yazi}] yaz (README, "Karanlık oda").
 album:[
  {id:'wembley',ad:'Wembley',tarih:'16 Ekim 2026',yer:'OVO Arena Wembley, Londra',ani:'Wembley konserinden bir anı',c:1,v:[['xZGDIMGd0zw','Tralala'],['3llakrvC5fo','Wannabe'],['pGA-Fn44PlQ','Hileli, davul kamerası'],['v7aVuN7NTlU','Bir hayranın Wembley günlüğü'],['25y1kkRpQn8','Wembley Arena’da ilk kez']]},
  {id:'sunnyhill',ad:'Sunny Hill',tarih:'31 Temmuz 2026',yer:'Priştine, Kosova',ani:'Sunny Hill Festivali’nden bir anı',c:2,v:[['sf5d_cBXADM','Festival günlüğü'],['anCfzA9ggFc','Festival yolculuğu ve Dua Lipa ile buluşma']]},

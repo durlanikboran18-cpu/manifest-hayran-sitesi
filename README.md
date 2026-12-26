@@ -79,3 +79,9 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 - `kaset.js`, `kaset.css`: ana sayfada tünelin altındaki kaset (`#yolculuk`), çevirileri de içinde. Grubun yolculuğu dokuz dönem; ilk dördü A yüzünde, kalanı B yüzünde. Eski "Şarkı şarkı yolculuk" kartlarının yerine geçti.
 - Yeni dönem ya da kayıt `kaset.js` içindeki `DONEM` listesine eklenir. `iz` satırındaki ad `site.js` şarkı listelerinde aynen geçiyorsa o şarkıya bağlanır. Turne bittiğinde "Boş bant" dönemi yeniden yazılmalı; şehirleri `site.js` içindeki `konser` listesinden gelir.
+
+## Karanlık oda (26 Aralık 2026)
+
+- `karanlik.js`, `karanlik.css`: galeri. Fotoğraflar ipte asılı durur, ilk dokunuşta yavaşça belirir, sonrakinde açılır. Çevirileri `karanlik.js` içinde, belirenler yalnız tarayıcıda (`karanlik`) saklanır.
+- Fotoğraf eklemek: dosyayı en çok 1600 piksel WebP yapıp konum bilgisini silerek `photos/galeri/` klasörüne koy (`cwebp -q 80 -metadata none`). Konser fotoğrafı ise `icerik.js` içindeki albüme `foto:[{yol:'photos/galeri/ad.webp',yazi:'Alt yazı'}]` ekle; ilk fotoğraf albümün ipteki kapağı olur. Ayrı albüm için `site.js` içindeki `galeri` listesine satır ekle. Dikey fotoğrafa `dik:1`, kırpılınca üstü görünsün diye `konum:0` yaz. Alt yazıların çevirisi `dil3.js` içine eklenir.
+- Lambanın rengi kırmızıdır, üye rengi seçilince o renge, bütün fotoğraflar belirince sıcak beyaza döner (`--lamba`).

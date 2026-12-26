@@ -86,7 +86,7 @@ const kutla=(yer,{renkler,buyuk}={})=>{
 };
 
 // ---- Far ışığı: bilgisayarda imleci izler, yakındaki kart ve düğmeler aydınlanır; telefonda dokunulan yerden ışık yayılır ----
-const PARLAR=':is(.box,.kat,.pill,.dugme,.duz,.song,.haber li,.facts div,.rozetler li,.uclu article,.gunluk li,.form,.kardes a,.oylar button,.mesajlar li,.tur li,.sonuclar a,.islem :is(a,button),.an-ozet div,.albumler a,.vkap,.menudugme,.kutu,.hesapac,.kapisma button,.tn-ok button,.tn-gec,#kl-serit i,.sz-liste button)';
+const PARLAR=':is(.box,.kat,.pill,.dugme,.duz,.song,.haber li,.facts div,.rozetler li,.uclu article,.gunluk li,.form,.kardes a,.oylar button,.mesajlar li,.tur li,.sonuclar a,.islem :is(a,button),.an-ozet div,.vkap,.menudugme,.kutu,.hesapac,.kapisma button,.tn-ok button,.tn-gec,#kl-serit i,.sz-liste button)';
 const MENZIL=170;
 let far=null,fx=0,fy=0,hx=0,hy=0,farKare=0,aday=[],adayAn=-1e9,adayS=0,yanan=new Set();
 const sondur=()=>{yanan.forEach(e=>{e.classList.remove('ef-yakin');e.style.removeProperty('--f')});yanan.clear();aday=[];adayAn=-1e9;if(far)far.style.opacity=0};
@@ -252,5 +252,5 @@ const kur=s=>{
  azalt.addEventListener?.('change',()=>{ciz();sayfa()});
  bosta(()=>{if(!sakin())perdeKur()});
 };
-window.EFEKT={kur,gec,kutla,nokta,ciz:()=>ciz(),basla:ad=>{simdi=ad;sayfa()},NEON};
+window.EFEKT={sakin,kur,gec,kutla,nokta,ciz:()=>ciz(),basla:ad=>{simdi=ad;sayfa()},NEON};
 }

@@ -288,9 +288,9 @@ const test=[
  ['Yeni bir kursa yazılıyorsun. Hangisi?',['Koro','Yazılım','Piyano','Latin dansları','Hip hop','Dans sporu']],
  ['Üniversitede hangi dersi seçersin?',['Tasarım','Bilgisayar','Yabancı dil ve edebiyat','Sanat ve kültür','İletişim','Psikoloji']],
  ['Sahnede nerede olmak istersin?',['Ana mikrofonda','Dansın en önünde','Duygusal nakaratta','Gösterişli girişte','Enerjik geçişlerde','Zor dans bölümünde']]];
-// Galeriye fotoğraf eklemek için dosyayı photos/ klasörüne koy ve listeye satır ekle
-const galeri=[{id:'kartlar',ad:'Amatör kartları',alt:'Altı üye, altı renk',foto:kizlar.map(k=>({yol:`photos/${k.id}.webp`,yazi:k.ad}))},
- {id:'yaris',ad:'Yarış gecesi',alt:'Açılış sahnemizden kareler',genis:1,foto:['Izgarada bekleyiş','Bir, iki, üç','Dört, beş, altı','Işıklar yandı','Kalkış','İlk viraj','Yan yana'].map((y,i)=>({yol:`photos/yaris/${i+1}.webp`,yazi:y}))}];
+// Galeriye fotoğraf eklemek: README, "Karanlık oda". dik: dikey baskı, konum: kırpılınca görünen yer (0 üst, 1 alt), kapak: ipte duran fotoğrafın sırası
+const galeri=[{id:'kartlar',ad:'Amatör kartları',alt:'Altı üye, altı renk',kapak:4,foto:kizlar.map(k=>({yol:`photos/${k.id}.webp`,yazi:k.ad,dik:1,konum:.06}))},
+ {id:'yaris',ad:'Yarış gecesi',alt:'Açılış sahnemizden kareler',foto:['Izgarada bekleyiş','Bir, iki, üç','Dört, beş, altı','Işıklar yandı','Kalkış','İlk viraj','Yan yana'].map((y,i)=>({yol:`photos/yaris/${i+1}.webp`,yazi:y}))}];
 // Haber eklemek için listeye satır ekle: [tarih, başlık, metin, kaynak adı, kaynak adresi]
 const haberler=[
  ['2026-12-07','İlk Avrupa arena turnesi duyuruldu','manifest Mayıs 2027’de Almanya, Hollanda ve Belçika’da altı konser verecek. Turne 16 Mayıs’ta Hamburg’da başlıyor.','Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/'],
@@ -298,7 +298,7 @@ const haberler=[
  ['2026-10-09','İlk İngilizce şarkı “Tralala” çıktı','Şarkı, Wembley konserinden bir hafta önce yayımlandı.','Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],
  ['2026-08-03','Grubun Londra’ya taşınacağı açıklandı','Tolga Akış, üyelerin eylülde Londra’ya taşınacağını duyurdu.','NTV','https://www.ntv.com.tr/yasam/galeri-manifest-grubu-turkiyeden-ayriliyor-surpriz-karari-menajerleri-acikladi-1735794'],
  ['2026-08-02','Sunny Hill’de Katy Perry’den önce sahnedeydiler','Grup, Priştine’deki festivalde Katy Perry’den hemen önce çaldı.','Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494']];
-const tum=galeri.flatMap(g=>g.foto);
+const tum=[...galeri,...ICERIK.album].flatMap(g=>g.foto||[]);
 const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['LANXESS arena','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Festhalle','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html'],['Uber Arena','https://www.uber-arena.de/en/faqs'],['Ziggo Dome','https://www.ziggodome.nl/belangrijk/'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
 
 const pic=k=>`<img class="pic" src="photos/${k.id}.webp" width="740" height="1190" loading="lazy" decoding="async" alt="${t('{0} kartı',k.ad)}">`;
@@ -414,16 +414,22 @@ let en=innerWidth;addEventListener('resize',()=>{if(en===innerWidth)return;en=in
 }
 // Galeri: albüm kapakları, sonra albümün içi (#album-wembley gibi)
 let albumId='';
+const karanlik=KARANLIK({$,t,sakla,neon:ICERIK.neon});
 const sahneCiz=c=>{const r=ICERIK.neon;return`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0d0911" d="M0 0h400v300H0z"/>${[-60,-25,10,45].map((a,i)=>`<path d="M${120+i*55} 0 ${40+i*70+a} 230h${70}z" fill="${r[(c+i)%6]}" opacity=".32"/>`).join('')}<path d="M0 225h400v75H0z" fill="#050306"/>${Array.from({length:40},(_,i)=>`<circle cx="${i*10.300}" cy="${232+(i*37%17)}" r="8" fill="#050306"/><path d="M${i*10.300} ${226+(i*37%17)}v-${8+i*29%14}" stroke="${r[(i+c)%6]}" stroke-width="2.500" stroke-linecap="round"/>`).join('')}</svg>`};
 const kucuk=(v,b)=>`<img src="https://i.ytimg.com/vi/${v}/${b||'hq720'}.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">`;
 const galeriCiz=()=>{
  const A=ICERIK.album,a=A.find(x=>x.id===albumId),g=galeri.find(x=>x.id===albumId),k=$('galerialan');
  {const album=(a||g)&&!anadan;$('galerigeri').textContent=t(album?'Tüm albümlere dön':'Anasayfaya dön');$('galerigeri').href=album?'#galeri':'#ana'}
  $('galeribas').textContent=a||g?t((a||g).ad):t('Galeri');
- $('galerialt').textContent=a?[a.tarih&&t(a.tarih),t(a.yer)].filter(Boolean).join(', '):g?t(g.alt):t('Bir konser seç, o geceye dön.');
- if(a)k.innerHTML=`<div class="videolar">${a.v.map(([v,ad])=>`<figure><button type="button" class="vkap" data-v="${v}" aria-label="${t('{0}, videoyu oynat',t(ad))}"><span class="kapakg">${sahneCiz(a.c)}${kucuk(v)}</span><span class="oynat"><svg width="34" height="34" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M10 5v24l19-12z"/></svg></span></button><figcaption><b>${t(ad)}</b><span>${t(a.ani)}</span><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">${t('YouTube’da aç')}</a></figcaption></figure>`).join('')}</div><p class="not">${t('Videolar YouTube’dan gelir, hakları çekenlere ve yayımlayanlara aittir. Bu konserde çektiğin bir fotoğraf varsa öneri sayfasından haber ver.')}</p>`;
- else if(g)k.innerHTML=`<div class="album2${g.genis?' genis':''}">${g.foto.map(p=>`<button type="button" data-g="${tum.indexOf(p)}" aria-label="${t('{0}, büyüt',t(p.yazi))}"><img src="${p.yol}" alt="" loading="lazy"><span>${t(p.yazi)}</span></button>`).join('')}</div>`;
- else k.innerHTML=`<div class="albumler">${A.map(x=>`<a href="#album-${x.id}"><span class="kapakg">${sahneCiz(x.c)}${kucuk(x.v[0][0])}</span><b>${t(x.ad)}</b><span>${x.tarih?t(x.tarih)+', ':''}${adet(x.v.length,'video')}</span></a>`).join('')}${galeri.map(x=>`<a href="#album-${x.id}"><span class="kapakg"><img src="${x.foto[x.genis?0:4].yol}" alt="" loading="lazy" style="object-position:50% 18%"></span><b>${t(x.ad)}</b><span>${adet(x.foto.length,'görsel')}</span></a>`).join('')}</div>`;
+ $('galerialt').textContent=a?[a.tarih&&t(a.tarih),t(a.yer)].filter(Boolean).join(', '):g?t(g.alt):'';
+ const ipe=l=>l.map(p=>({no:p.yol,ad:p.yazi,yol:p.yol,g:tum.indexOf(p),dik:p.dik,konum:p.konum??.5}));
+ karanlik.temizle();$('galeri').classList.toggle('ko-ic',!!(a||g));
+ if(a){const f=a.foto||[];k.innerHTML=`${f.length?`<h2 class="ko-ara">${t('Videolar')}</h2>`:''}<div class="videolar">${a.v.map(([v,ad])=>`<figure><button type="button" class="vkap" data-v="${v}" aria-label="${t('{0}, videoyu oynat',t(ad))}"><span class="kapakg">${sahneCiz(a.c)}${kucuk(v)}</span><span class="oynat"><svg width="34" height="34" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M10 5v24l19-12z"/></svg></span></button><figcaption><b>${t(ad)}</b><span>${t(a.ani)}</span><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">${t('YouTube’da aç')}</a></figcaption></figure>`).join('')}</div><p class="not">${t('Videolar YouTube’dan gelir, hakları çekenlere ve yayımlayanlara aittir. Bu konserde çektiğin bir fotoğraf varsa öneri sayfasından haber ver.')}</p>`;
+  karanlik.kur(k,ipe(f),'Dokunduğun fotoğraf yavaşça belirir. Bir daha dokun, büyüsün.')}
+ else{k.innerHTML='';
+  if(g)karanlik.kur(k,ipe(g.foto),'Dokunduğun fotoğraf yavaşça belirir. Bir daha dokun, büyüsün.');
+  else karanlik.kur(k,[...A.map(x=>({no:'album-'+x.id,ad:x.ad,alt:[x.tarih&&t(x.tarih),adet(x.v.length,'video')].filter(Boolean).join(', '),yol:x.foto?.[0]?.yol||`https://i.ytimg.com/vi/${x.v[0][0]}/hq720.jpg`,yedek:'data:image/svg+xml,'+encodeURIComponent(sahneCiz(x.c).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"')),konum:.5,git:'#album-'+x.id})),
+   ...galeri.map(x=>{const p=x.foto[x.kapak||0];return{no:'album-'+x.id,ad:x.ad,alt:adet(x.foto.length,'görsel'),yol:p.yol,konum:p.konum??.5,git:'#album-'+x.id}})],'Dokunduğun fotoğraf yavaşça belirir. Bir daha dokun, o geceye dön.')}
 };
 // Kapak gelmezse altındaki çizim görünür
 document.addEventListener('error',e=>{if(e.target.matches?.('.kapakg img'))e.target.remove()},true);
@@ -549,11 +555,11 @@ $('yenioyun').onclick=hafYeni;hafYeni();
 
 // Galeri
 let gi=0;
-const gGoster=n=>{gi=(n+tum.length)%tum.length;$('g-img').src=tum[gi].yol;$('g-img').alt=t(tum[gi].yazi);$('g-yazi').textContent=`${t(tum[gi].yazi)}, ${gi+1} / ${tum.length}`};
+const gGoster=n=>{gi=(n+tum.length)%tum.length;$('g-img').src=tum[gi].yol;$('g-img').alt=t(tum[gi].yazi);$('g-yazi').textContent=`${t(tum[gi].yazi)}, ${gi+1} / ${tum.length}`;if(karanlik.gorundu(tum[gi].yol)&&!EFEKT.sakin())$('g-img').animate([{opacity:0},{opacity:1}],{duration:1600,easing:'ease-out'})};
+karanlik.buyutme(n=>{gGoster(n);$('buyuk').showModal()});
 $('galerialan').onclick=e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.v){const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');const d=document.createElement('div');d.className='vkap';d.append(f);b.replaceWith(d);f.focus()}
- else{gGoster(+b.dataset.g);$('buyuk').showModal()}};
+ const b=e.target.closest('button[data-v]');if(!b)return;
+ const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');const d=document.createElement('div');d.className='vkap';d.append(f);b.replaceWith(d);f.focus()};
 $('g-once').onclick=()=>gGoster(gi-1);$('g-sonra').onclick=()=>gGoster(gi+1);$('g-kapat').onclick=()=>$('buyuk').close();
 $('buyuk').onclick=e=>{if(e.target===$('buyuk'))$('buyuk').close()};
 $('buyuk').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)gGoster(gi+d)};
