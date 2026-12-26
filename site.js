@@ -136,7 +136,7 @@ const remiks=[
  {ad:'Outro (Extended Version)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'https://www.youtube.com/watch?v=Gzgik5eAPrY',sp:'https://open.spotify.com/track/658uSzuSa48lcD6fiWFwjT',kapak:'YWBN3vBrenA'}];
 // Soru eklemek için ilgili kategorinin sorular listesine satır ekle: [soru, doğru cevap, [üç yanlış], açıklama]
 // Her oyunda 10 soru gelir, önce çözülmemiş olanlar. Soru ve cevaplar düz metindir.
-const sayfalar=['kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist','haftanin'];
+const sayfalar=['kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist','haftanin'];
 const quiz=[
  {id:'sarki',ad:'Şarkıyı tamamla',alt:'Boşluğu doldur, hikâyesinden şarkıyı bul.',c:'#d6006c',t:'#fff',sorular:[
   ['KTS’nin açılımını tamamla: “Kalbimin Tek ___”','Sahibi',['Sırrı','Sesi','Sözü'],'KTS, “Kalbimin Tek Sahibi” demek.'],
@@ -724,7 +724,9 @@ const rozet=[
  {id:'katil',ad:'Yerim hazır',nasil:'Bir turne konserinde “Ben de geliyorum”a bas.',s:'<path d="M24 36h52v9a6 6 0 0 0 0 12v9H24v-9a6 6 0 0 0 0-12z"/>',c:'#d6006c',t:'#fff',v:()=>!!sakla('katil')},
  {id:'setlist',ad:'Setlist kâhini',nasil:'Setlist tahmininde 10 şarkının hepsini seç.',s:'<path d="M30 35h40M30 50h40M30 65h22" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>',c:'#43061f',t:'#fff0a3',v:()=>!!sakla('setlist-tam')},
  {id:'duello',ad:'Taraf tuttun',nasil:'Haftanın düellosunda oy ver.',s:'VS',c:'#fff0a3',t:'#43061f',v:()=>!!sakla('duello-oy')},
- {id:'kulak',ad:'Altın kulak',nasil:'“Kim söylüyor?” oyununda bir şarkıyı bitir.',s:'<path d="M42 28h16v24a8 8 0 0 1-16 0z"/><path d="M34 46a16 16 0 0 0 32 0M50 62v11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',c:'#ff8dbb',t:'#43061f',v:()=>!!sakla('soz-bitti')}];
+ {id:'kulak',ad:'Altın kulak',nasil:'“Kim söylüyor?” oyununda bir şarkıyı bitir.',s:'<path d="M42 28h16v24a8 8 0 0 1-16 0z"/><path d="M34 46a16 16 0 0 0 32 0M50 62v11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',c:'#ff8dbb',t:'#43061f',v:()=>!!sakla('soz-bitti')},
+ {id:'kartset',ad:'İlk set',nasil:'Kart koleksiyonunda bir üyenin dört kartını da topla.',s:'4/4',c:'#d6006c',t:'#fff',v:()=>KOLEKSIYON.ilkSet()},
+ {id:'kartalbum',ad:'Albüm dolu',nasil:'Kart koleksiyonundaki 24 kartın hepsini topla.',s:'24',c:'#43061f',t:'#fff0a3',v:()=>KOLEKSIYON.dolu()}];
 const madalyon=(r,var_)=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="color:${var_?r.t:'#43061f'}"><g fill="${var_?r.c:'#ffc9dd'}">${[0,30,60].map(a=>`<rect x="13" y="13" width="74" height="74" rx="14" transform="rotate(${a} 50 50)"/>`).join('')}</g><g fill="currentColor" ${var_?'':'opacity=".45"'}>${r.s.startsWith('<')?r.s:`<text x="50" y="61" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="${r.s.length>2?24:32}">${r.s}</text>`}</g></svg>`;
 const rozetCiz=()=>{const v=js('rozetler');$('rozetlist').innerHTML=rozet.map(r=>{const g=typeof v[r.id]==='string'&&v[r.id];return`<li class="${g?'':'kilit'}">${madalyon(r,g)}<h2>${t(r.ad)}</h2><p>${t(r.nasil)}${g?`<small>${t('Kazandın')}</small>`:''}</p></li>`}).join('')};
 let toastSaat;
@@ -788,7 +790,7 @@ const resim=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.on
 const kartCiz=async v=>{
  // Yazı tipi 1,5 saniyede gelmezse yedek tiple çizilir
  await Promise.race([Promise.all(['800 90px Unbounded','600 40px Unbounded'].map(f=>document.fonts.load(f,'AğŞç10/?'))).catch(()=>{}),new Promise(o=>setTimeout(o,1500))]);
- let foto=null;if(v.uye)try{await kartFoto();foto=await resim(KARTFOTO[v.uye.id])}catch{}
+ let foto=null;if(v.uye)try{if(!v.resim)await kartFoto();foto=await resim(v.resim||KARTFOTO[v.uye.id])}catch{}
  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
  const zemin=v.uye?.c||'#d6006c',yazi=v.uye?.t||'#fff';
  x.fillStyle=zemin;x.fillRect(0,0,1080,1920);
@@ -830,7 +832,7 @@ const araDizin=()=>[
  ...tumGecmis.map(g=>({tur:'Geçmiş konser',ad:t(g[2]),alt:`${aralik(g)} ${g[0].slice(0,4)}, ${t(g[4])}`,l:'biletler',h:g[0],ek:`${g[2]} ${g[3]} ${t(g[3])} ${g[5]} ${t(g[5])}`})),
  ...ICERIK.album.map(a=>({tur:'Albüm',ad:t(a.ad),alt:t(a.yer),l:'album-'+a.id,ek:`${a.ad} ${a.yer} ${a.v.map(v=>t(v[1])).join(' ')} foto video`})),
  ...haberler.map(n=>({tur:'Haber',ad:t(n[1]),alt:yaz({gun:n[0]},{day:'numeric',month:'long',year:'numeric'}),l:'haberler',h:n[1],ek:`${n[1]} ${n[2]} ${t(n[2])}`})),
- ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın şarkısı','haftanin'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Işık çubuğu','isik.html'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[['Blog','blog'],['Hesabım','hesap']]:[]].map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
+ ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Kart koleksiyonu','koleksiyon'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın şarkısı','haftanin'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Işık çubuğu','isik.html'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[['Blog','blog'],['Hesabım','hesap']]:[]].map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
 let araSon=[];
 const araCiz=()=>{
  const k=sade($('ara-k').value).split(/\s+/).filter(Boolean);
@@ -876,12 +878,13 @@ const ac=ilk=>{
  if(id==='sureli'&&!sur)surCiz();
  if(id==='rozetler')rozetCiz();
  if(id==='duello')duelloCiz();
+ if(id==='koleksiyon')koleksiyon.ciz();
  if(id==='sarkilar')sarki??=SARKITUNEL($('sarkilar'),SGRUP,t,{adet,kazanan:haftanin.kazanan});
  onceki=id;
  $('ana').hidden=!!(k||say);u.hidden=!k;
  for(const s of sayfalar)$(s).hidden=s!==id;
  if(id==='haftanin'||id==='sarkilar'){haftanin.ciz();haftanin.yenile()}
- document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','gunun','sureli','rozetler','duello','setlist','haftanin'].includes(id)?'oyunlar':id==='rehber'?'biletler':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin'].includes(id)?'oyunlar':id==='rehber'?'biletler':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(say){scrollTo({top:kal||0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef&&id==='sarkilar'&&sarki.bul(hedef)){hedef='';say.querySelector('h1').focus({preventScroll:true})}else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
  if(!k){if(kal!==undefined)scrollTo({top:kal,behavior:'instant'});else if(id==='ana')scrollTo({top:0,behavior:'instant'});else if(id&&$(id))$(id).scrollIntoView({behavior:'instant'});return}
  uyeCiz(k,n);
@@ -891,7 +894,7 @@ const ac=ilk=>{
 // Dil değiştirme: sayfa yenilenmez, oyunlar kaldığı yerden sürer
 const dilUygula=()=>{
  document.documentElement.lang=dil;document.title=t('manifest hayran sitesi');$('dil').value=dil;
- sabit.forEach(f=>f());veriCiz();ciz();testCiz();gunCiz();surCiz();rozetCiz();araCiz();haf.k.forEach((_,i)=>hafKart(i));
+ sabit.forEach(f=>f());veriCiz();koleksiyon.ciz();ciz();testCiz();gunCiz();surCiz();rozetCiz();araCiz();haf.k.forEach((_,i)=>hafKart(i));
  for(const[el,p]of canli)el.isConnected?yz(el,...p):canli.delete(el);
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
  katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();sarki?.yaz();haftanin.ciz();uyelik?.ciz();
@@ -904,6 +907,8 @@ const tunel=TUNEL($('hikaye'),ICERIK.durak,t);
 // Üyelik veritabanı kurulana kadar blog ve hesap görünmez, konser işaretleri eski yoldan sürer
 const uyelik=DEPO.uyelikAcik?UYELIK({$,t,yerel,dil:()=>dil,adet,rozetBak,sakla}):null;
 if(!uyelik)document.querySelectorAll('[data-uyelik]').forEach(e=>e.remove());
+// Günlük kart koleksiyonu
+const koleksiyon=KOLEKSIYON({$,t,kizlar,sakla,yerel,dil:()=>dil,bugunTR,rozetBak:()=>rozetBak(),paylas});
 dilUygula();rozetBak(true);
 history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)donuyor=a.matches('.back')},true);
