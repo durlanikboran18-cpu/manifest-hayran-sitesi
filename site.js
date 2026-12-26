@@ -408,7 +408,7 @@ $('cards').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.
 let en=innerWidth;addEventListener('resize',()=>{if(en===innerWidth)return;en=innerWidth;olc();yerles()});
 // Üstteki video yalnız görünürken oynar; açılış sahnesi ekrandayken ve sayfa aşağıdayken durur
 {const v=document.querySelector('.hero video');let gor=false;
- v.src=innerHeight>innerWidth?'acilis/garaj-dik.mp4':'acilis/garaj.mp4';v.onplaying=()=>{v.style.opacity=1};
+ const ad=innerHeight>innerWidth?'garaj-dik':'garaj',film=window.ACILIS?.garaj?.(ad)??[`acilis/${ad}.mp4`];v.src=film[0];v.onerror=()=>{film.shift();if(film[0]){v.src=film[0];ayar()}};v.onplaying=()=>{v.style.opacity=1};
  const ayar=()=>{if(gor&&!az&&!document.getElementById('acilis'))v.play().catch(()=>{});else v.pause()};
  new IntersectionObserver(([e])=>{gor=e.isIntersecting;ayar()}).observe(v);addEventListener('acilisbitti',ayar)}
 }
