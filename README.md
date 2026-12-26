@@ -94,6 +94,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 ## Güvenlik güncellemesi (26 Aralık 2026)
 
-- Veritabanı dosyaları numara sırasıyla, 001'den 008'e çalıştırılır. Her numara bir kez kullanılır; yeni dosya 009'dan devam eder.
+- Veritabanı dosyaları numara sırasıyla, 001'den başlayarak çalıştırılır. Her numara bir kez kullanılır; yeni dosya son numaradan devam eder.
 - `veritabani/008-guvenlik.sql`: yönetim şifresine deneme sınırı, IPv6 bağlantılarında ağ başına sınır, öneri saatinin denetimi. Yeni yönetim işlevi eklenirse şifreyi `manifest_ic_yonetici` ile denetlemeli.
 - `yonetim.js` şifreyi karşılaştırmaz ve saklamaz: yazılan şifre yalnız sayfa açıkken bellekte durur, her istekte veritabanına gider, kararı `manifest_ic_yonetici` verir.
+- `veritabani/009-oy-siniri.sql`: bir bağlantıdan her oylamada saatte en çok 10, günde en çok 30 yeni kişi oy verebilir. Sayılar `manifest_ic_yeni_siniri` işlevinde.
