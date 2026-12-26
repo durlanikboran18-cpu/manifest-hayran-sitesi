@@ -70,19 +70,23 @@ const uc=U(cubuk,['kam','kiv','odak','hiz','yakin','zaman']),uy=U(yazi,['kam','k
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
 
 // Duraktaki dev neon yazılar
-const doku=duraklar.map(()=>gl.createTexture());
-dokuCiz=()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1024;c.height=320;
- duraklar.forEach((d,i)=>{
+// Parlamalı yazı çizmek yavaş: sayfa açılırken hepsi birden değil, boş zamanda teker teker, bulunulan duraktan başlayarak hazırlanır
+const doku=duraklar.map(()=>{const d=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,d);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array(4));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);return d});
+let eskiler=new Set,yaziHazir=false,sirada=false;
+const siradaki=()=>{sirada=false;if(kayip||!yaziHazir||!eskiler.size)return;const i=[...eskiler].sort((a,b)=>Math.abs(a-s)-Math.abs(b-s))[0];eskiler.delete(i);yaziCiz(i);iste()};
+const iste=()=>{if(!sirada&&yaziHazir&&eskiler.size){sirada=true;AKICI.bosta(siradaki)}};
+dokuCiz=()=>{eskiler=new Set(duraklar.keys());iste()};
+const yaziCiz=i=>{const c=document.createElement('canvas'),x=c.getContext('2d'),o=AKICI.hafif?.5:1,d=duraklar[i];c.width=1024*o;c.height=320*o;x.scale(o,o);
   const s=t(d.dev),r='rgb('+(d.renk==='alti'?ALTI:renkAt(i,0)).map(v=>v*255|0)+')';let b=210;
   x.shadowBlur=0;x.fillStyle='#000';x.fillRect(0,0,1024,320);x.textAlign='center';x.textBaseline='middle';
   do x.font=`800 ${b}px Unbounded,sans-serif`;while(x.measureText(s).width>900&&(b-=6)>40);
-  x.lineJoin='round';x.shadowColor=r;x.strokeStyle=r;x.lineWidth=18;x.shadowBlur=46;x.strokeText(s,512,165);x.shadowBlur=18;x.strokeText(s,512,165);
+  x.lineJoin='round';x.shadowColor=r;x.strokeStyle=r;x.lineWidth=18;x.shadowBlur=46*o;x.strokeText(s,512,165);x.shadowBlur=18*o;x.strokeText(s,512,165);
   x.shadowBlur=0;x.lineWidth=6;x.strokeStyle='#fff';x.strokeText(s,512,165);
   // İçi koyu doldurulur: harflerin üst üste binen iç çizgileri görünmez, neon tüp gibi yalnız dış hat kalır
   x.fillStyle='rgb('+(d.renk==='alti'?ALTI:renkAt(i,0)).map(v=>v*46|0)+')';x.fillText(s,512,165);
   gl.bindTexture(gl.TEXTURE_2D,doku[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)})};
-dokuCiz();document.fonts?.load('800 40px Unbounded','İĞŞ1').then(dokuCiz,()=>{});
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};
+dokuCiz();Promise.race([document.fonts?.load('800 40px Unbounded','İĞŞ1'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{yaziHazir=true;iste()});
 
 // Öndeki ışıklar: kampta 15 aday, finalden sonra altı renk
 let h=new Float32Array(HAREKET*11),hn=0;
@@ -96,23 +100,21 @@ const kartlar=(z,s,zaman)=>{
   hk(x-.28,.36,b-.72,.09,.03,0,0,1,.1,.16,g*1.3);hk(x+.28,.36,b-.72,.09,.03,0,0,1,.1,.16,g*1.3)}
 };
 
-let en=1,boy=1,kalite=Math.min(devicePixelRatio||1,1.6);
-const olc=()=>{en=sahne.clientWidth;boy=sahne.clientHeight;tuval.width=Math.max(1,Math.round(en*kalite));tuval.height=Math.max(1,Math.round(boy*kalite))};
+let en=1,boy=1;
+const olc=()=>{en=sahne.clientWidth;boy=sahne.clientHeight;tuval.width=Math.max(1,Math.round(en*kalite.k));tuval.height=Math.max(1,Math.round(boy*kalite.k))},kalite=AKICI.kalite(1.6,.6,olc);
 new ResizeObserver(olc).observe(sahne);
-let s=0,once=0,hiz=0,son=0,kare=0,gorunur=false,yavas=0,kayip=false;
+let s=0,once=0,hiz=0,son=0,kare=0,gorunur=false,kayip=false,kmSon=-1;
 const hedef=()=>{const r=kok.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))*(N-1)};
 const goster=i=>{if(i===akt)return;akt=i;[...liste.children].forEach((e,j)=>{e.className=j===i?'on':j<i?'gecti':'';e.querySelector('a')?.setAttribute('tabindex',j===i?0:-1)});[...nokta.children].forEach((e,j)=>j===i?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'));tarih.textContent=t(duraklar[i].tarih)};
 const ciz=an=>{
  kare=0;if(!gorunur||kayip)return;
- const dt=son?Math.min(60,an-son):16;son=an;
- // Kare süresi uzarsa çözünürlük düşer, akıcılık korunur
- if(dt>24){if(++yavas>14&&kalite>.6){kalite*=.8;yavas=0;olc()}}else yavas=Math.max(0,yavas-.25);
+ if(son)kalite.kare(an-son);const dt=son?Math.min(60,an-son):16;son=an;
  const f=hedef();s+=(f-s)*(1-Math.exp(-dt/150));if(Math.abs(f-s)<.0004)s=f;
  hiz+=(Math.min(1,Math.abs(s-once)/dt*420)-hiz)*(1-Math.exp(-dt/180));once=s;
  // Duraklarda yavaşlar, aralarda hızlanır
  const i0=Math.floor(s),u=s-i0,yum=u<.5?4*u*u*u:1-(-2*u+2)**3/2,z=(i0+u*.35+yum*.65)*ARA,zaman=an/1000;
  goster(Math.min(N-1,Math.round(s)));
- kmYazi.textContent=Math.round(hiz*180);ibre.style.transform=`rotate(${-120+hiz*240}deg)`;
+ const km=Math.round(hiz*180);if(km!==kmSon){kmSon=km;kmYazi.textContent=km;ibre.style.transform=`rotate(${-120+hiz*240}deg)`}
  const oran=en/boy,fy=1.5,kx=Math.sin(z*.021)*1.1,bukum=Math.cos(z*.021)*.0016,yer=oran<1?.2:.12;
  gl.viewport(0,0,tuval.width,tuval.height);gl.clearColor(.022,.014,.026,1);gl.clear(gl.COLOR_BUFFER_BIT);
  const ortak=v=>{gl.uniform4f(v.kam,kx,1.9+Math.sin(zaman*.8)*.04,z,0);gl.uniform4f(v.kiv,bukum*(1-Math.max(0,1-Math.abs(s-Math.round(s))*4)),0,-Math.cos(z*.021)*.03,yer);gl.uniform2f(v.odak,fy/oran,fy)};

@@ -66,7 +66,7 @@ setInterval(()=>{if(acik.size&&!document.hidden&&!$('biletler').hidden)say()},10
 
 // Salon bir kez çizilir; sonra yalnız ışık huzmeleri ve kalabalık katmanları transform ile oynar
 const salonCiz=li=>{
- const s=li.querySelector('.ty-salon'),[arka,k1,k2]=s.querySelectorAll('canvas'),G=s.clientWidth,Y=s.clientHeight,o=Math.min(2,devicePixelRatio||1);if(!G)return;
+ const s=li.querySelector('.ty-salon'),[arka,k1,k2]=s.querySelectorAll('canvas'),G=s.clientWidth,Y=s.clientHeight,o=AKICI.oran(2,1.25);if(!G)return;
  const hazir=(c,h)=>{c.width=G*o;c.height=h*o;const x=c.getContext('2d');x.scale(o,o);return x};
  let x=hazir(arka,Y),g=x.createRadialGradient(G/2,Y*.55,0,G/2,Y*.55,G*.62);
  g.addColorStop(0,'#5a1648');g.addColorStop(.45,'#260b29');g.addColorStop(1,'#08050c');x.fillStyle=g;x.fillRect(0,0,G,Y);
@@ -211,7 +211,7 @@ const acisi=()=>{const q=Math.max(0,Math.min(N,v)),i=Math.min(N-1,Math.floor(q))
 const uyan=()=>{if(!istek&&gorunur)istek=requestAnimationFrame(kare)};
 if(varMi){
  addEventListener('scroll',uyan,{passive:true});
- new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width),h=Math.round(e.contentRect.height);if(!w||!h||w===G&&h===Y)return;const en=w!==G;G=w;Y=h;o=Math.min(2,devicePixelRatio||1);tuval.width=G*o;tuval.height=Y*o;if(en)zemin=null;uyan()}).observe(tuval);
+ new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width),h=Math.round(e.contentRect.height);if(!w||!h||w===G&&h===Y)return;const en=w!==G;G=w;Y=h;o=AKICI.oran(2,1.25);tuval.width=G*o;tuval.height=Y*o;if(en)zemin=null;uyan()}).observe(tuval);
  new IntersectionObserver(([e])=>{gorunur=e.isIntersecting;if(gorunur){sonK=performance.now();uyan()}}).observe(tuval);
  document.fonts?.ready.then(uyan);
  const bul=e=>{const q=Math.max(0,Math.min(N,v)),i=Math.min(N-1,Math.floor(q)),p=parcalar[i],[cx,cy,k]=kamera(v,nokta(p,yumusak(q-i)*p.boy));let en=null,u=38;for(const d of duraklar){const m=Math.hypot((d.x-cx)*k+G/2-e.offsetX,(d.y-cy)*k+(Y-ALT())/2-e.offsetY);if(m<u){u=m;en=d}}return en&&liste.querySelector(`[data-ad="${en.k.gun}"]`)};

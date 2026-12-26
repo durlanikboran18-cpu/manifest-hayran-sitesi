@@ -1,0 +1,11 @@
+/* Zayıf telefonlarda akıcılık (akici.js) */
+/* Ekran dışındaki sürekli animasyonlar bekler, görününce kaldığı yerden sürer */
+.uyku>*,.uyku>:before,.uyku>:after{animation-play-state:paused!important}
+.ty-bilet:not(.acik,.salonlu) :is(.ty-isin i,.ty-kitle){animation-play-state:paused}
+/* Yalnız zayıf cihazda: hareketli öğenin üstünde her karede yeniden hesaplanan canlı parlama yerine hazır gölge */
+.hafif .hs-kapak{filter:none;border-radius:6px;box-shadow:0 0 38px color-mix(in srgb,var(--c) 45%,#0000)}
+.hafif .kl-egik{filter:none}
+.hafif #uye .bio>.pic{filter:none}
+/* Uzaktaki kar ve yağmur ekran boyunda ikinci bir katman; yakındaki yeter */
+.hafif .nd-canli>.uzak{display:none}
+.hafif .nd-canli>.nd-benek:nth-child(even){display:none}

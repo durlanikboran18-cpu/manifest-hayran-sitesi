@@ -67,20 +67,27 @@ const sahne=(tuval,secilen)=>{
  let G=0,Y=0,o=1,kam=GOR.hepsi.slice(),hedef=null,gorunur=false,istek=0,sonKare=0,patlama=null,zeminM=null,oncekiM=null,adlar=[],eski=true,secili=null;
  const olc=(c=kam)=>{const k=Math.min(G/(c[2]-c[0]),Y/(c[3]-c[1]));return[k,G/2-k*(c[0]+c[2])/2,Y/2-k*(c[1]+c[3])/2]};
  const yer=(s,[k,a,b])=>s===DIGER?[G-46,Y-34]:[s.x*k+a,s.y*k+b];
- const boya=()=>{ // harita: kara, noktalar, sınırlar, kıyı
-  const m=zeminM=olc(hedef?hedef.e:kam),[k,a,b]=m;zemin.width=G*o;zemin.height=Y*o;
+ // Harita: kara, noktalar, sınırlar, kıyı. Çizmek uzun sürer, bu yüzden adımlara bölünür: ilk seferinde her adım ayrı bir ana düşer.
+ // Yalnız boy ya da görünüm değişince yeniden çizilir; yeni ışık ve dil değişikliği yalnız adları yeniler.
+ let bicim='',adimlar=null;const kucuk=yap(1,1).getContext('2d'),bitir=()=>kucuk.drawImage(zemin,0,0,1,1);
+ const zeminCiz=function*(m){
+  const[k,a,b]=m;zemin.width=G*o;zemin.height=Y*o;
   z.setTransform(o,0,0,o,0,0);z.fillStyle='#070508';z.fillRect(0,0,G,Y);
   const har=()=>z.setTransform(o*k,0,0,o*k,o*a,o*b);
   z.save();har();z.clip(kara,'evenodd');z.setTransform(o,0,0,o,0,0);z.fillStyle='#150d18';z.fillRect(0,0,G,Y);
   const n=yap(7*o,7*o),nx=n.getContext('2d');nx.fillStyle='#5b2a4d';nx.beginPath();nx.arc(3.5*o,3.5*o,.95*o,0,7);nx.fill();
-  z.setTransform(1,0,0,1,Math.round(a*o),Math.round(b*o));z.fillStyle=z.createPattern(n,'repeat');z.fillRect(-a*o,-b*o,G*o,Y*o);z.restore();
+  z.setTransform(1,0,0,1,Math.round(a*o),Math.round(b*o));z.fillStyle=z.createPattern(n,'repeat');z.fillRect(-a*o,-b*o,G*o,Y*o);z.restore();bitir();yield;
   z.lineJoin='round';har();
-  z.strokeStyle='#ff76b34d';z.lineWidth=.9/k;z.stroke(sinir);
-  z.strokeStyle='#ff4f9e26';z.lineWidth=6/k;z.stroke(kara);z.strokeStyle='#ff4f9ecc';z.lineWidth=1.1/k;z.stroke(kara);
+  z.strokeStyle='#ff76b34d';z.lineWidth=.9/k;z.stroke(sinir);bitir();yield;z.lineJoin='round';har();
+  z.strokeStyle='#ff4f9e26';z.lineWidth=6/k;z.stroke(kara);bitir();yield;z.strokeStyle='#ff4f9ecc';z.lineWidth=1.1/k;z.stroke(kara);bitir();yield;
   z.setTransform(o,0,0,o,0,0);
   z.fillStyle='#ffffff52';for(const s of SEHIR){const[p,q]=yer(s,m);z.beginPath();z.arc(p,q,1.4,0,7);z.fill()}
   // Kenarlar karanlığa karışır
   const kn=Math.min(56,G*.1);for(const[x1,y1,x2,y2]of[[0,0,kn,0],[G,0,G-kn,0],[0,0,0,kn],[0,Y,0,Y-kn]]){const g=z.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,'#070508');g.addColorStop(1,'#07050800');z.fillStyle=g;z.fillRect(0,0,G,Y)}
+ };
+ const hazirla=()=>{const m=olc(),y=[...m,G,Y,o].join();if(bicim!==y||!adimlar){bicim=y;adimlar=zeminCiz(m);zeminM=null}if(adimlar.next().done){adimlar=null;zeminM=m}};
+ const boya=()=>{
+  const m=olc(hedef?hedef.e:kam),y=[...m,G,Y,o].join();if(bicim!==y||!zeminM){if(bicim!==y||!adimlar)adimlar=zeminCiz(m);bicim=y;while(!adimlar.next().done);adimlar=null}zeminM=m;
   // Adlar: önce ziyaretçinin şehri, sonra parlaklar, kalan yere yön gösterenler; üst üste binen yazılmaz
   adlar=[];
   const yanan=liste().map(l=>l.s),dolu=[],sira=[...new Set([secili,benim(),...yanan,...YON].filter(Boolean))];
@@ -107,11 +114,14 @@ const sahne=(tuval,secilen)=>{
   if(patlama){const g=(zaman-patlama.bas)/1500;if(g>=1)patlama=null;else if(g>0){const[p,q]=yer(patlama.s,m);x.strokeStyle='#fff0a3';for(const f of[0,.18,.36]){const h=g*1.4-f;if(h>0&&h<1){x.globalAlpha=1-h;x.lineWidth=4*(1-h)+.5;x.beginPath();x.arc(p,q,9+h*120,0,7);x.stroke()}}x.globalAlpha=1}}
  };
  // Işıklar yavaş nefes alır, 30 kare yeter; görünüm kayarken ve patlamada tam hız
- const dongu=zaman=>{istek=0;if(!gorunur||!G)return;if(hedef||patlama||eski||zaman-sonKare>32){sonKare=zaman;ciz(zaman)}if(!az||hedef||patlama)uyan()};
+ const dongu=zaman=>{istek=0;if(!gorunur||!G)return;if(!zeminM&&!hedef){hazirla();uyan();return}if(hedef||patlama||eski||zaman-sonKare>(AKICI.hafif?64:32)){sonKare=zaman;ciz(zaman)}if(!az||hedef||patlama)uyan()};
  const uyan=()=>{if(!istek&&gorunur)istek=requestAnimationFrame(dongu)};
  const tazele=()=>{eski=true;uyan()};
- new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width),h=Math.round(e.contentRect.height);if(!w||!h||w===G&&h===Y)return;G=w;Y=h;o=Math.min(2,devicePixelRatio||1);tuval.width=G*o;tuval.height=Y*o;tazele();secilen?.()}).observe(tuval);
+ new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width),h=Math.round(e.contentRect.height);if(!w||!h||w===G&&h===Y)return;G=w;Y=h;o=AKICI.oran(2,1.25);tuval.width=G*o;tuval.height=Y*o;tazele();secilen?.()}).observe(tuval);
  new IntersectionObserver(([e])=>{gorunur=e.isIntersecting;if(gorunur){getir();uyan()}}).observe(tuval);
+ // Harita ekrana gelmeden, boş zamanda hazırlanır
+ const onden=()=>{if(G&&!zeminM&&!hedef){hazirla();if(!zeminM)AKICI.bosta(onden)}};
+ new IntersectionObserver(([e],g)=>{if(e.isIntersecting){g.disconnect();AKICI.bosta(onden)}},{rootMargin:'1400px'}).observe(tuval);
  document.fonts?.ready.then(tazele);
  return{tazele,
   git:g=>{const e=GOR[g];if(az||!zeminM)kam=e.slice();else{onceki.width=zemin.width;onceki.height=zemin.height;onceki.getContext('2d').drawImage(zemin,0,0);oncekiM=zeminM;hedef={den:kam.slice(),e,bas:0}}tazele()},

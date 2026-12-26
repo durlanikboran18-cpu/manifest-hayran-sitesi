@@ -19,7 +19,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 ## Neon tünel sürümü (25 Aralık 2026)
 
-- `tunel.js`: ana sayfanın açılışındaki, kaydırdıkça ilerleyen yol (WebGL2, kütüphanesiz). Kare süresi uzarsa çözünürlüğü düşürür; WebGL2 yoksa ya da hareket azaltma açıksa düz liste gösterir.
+- `tunel.js`: ana sayfanın açılışındaki, kaydırdıkça ilerleyen yol (WebGL2, kütüphanesiz). Kare süresi uzarsa çözünürlüğü düşürür (`akici.js`); WebGL2 yoksa ya da hareket azaltma açıksa düz liste gösterir.
 - `icerik.js`: tünel durakları, biyografiler, Big5 günlüğü, galeri albümleri ve şarkı bölümlerini kimin söylediği. Dağılım hayran etiketlerinden derlendi.
 - `sarki-tunel.js`, `sarki-kapak.js`, `sarki-tunel.css`: şarkılar sayfası. Kapaklar tünelde gelir, seçilenin plağı çıkıp döner; aynı şarkılar liste olarak da açılır. Şarkılar ve bağlantılar `site.js` içindeki `tekli`, `album` ve `remiks` listelerinden okunur, kapakların çizimi ve renkleri `sarki-kapak.js` içinde. Gerçek kapaklar siteye kopyalanmaz, `kapak` alanındaki resmî YouTube kaydından gösterilir. `sarki-tunel.js` başındaki `GERCEK` false yapılırsa hepsi çizimlere döner.
 - `haftanin.js`, `haftanin.css`, `veritabani/005-haftanin-sarkisi.sql`: haftanın şarkısı oylaması (`#haftanin`) ve çevirileri. Hafta pazartesi 00.00'da (Türkiye) değişir. Kazanan, `sarki-tunel.js` içinde girişteki ilk yere konur; kazanan yoksa orada oylamaya çağıran kapak durur. Düellodan ayrıdır.
@@ -99,3 +99,9 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `veritabani/008-guvenlik.sql`: yönetim şifresine deneme sınırı, IPv6 bağlantılarında ağ başına sınır, öneri saatinin denetimi. Yeni yönetim işlevi eklenirse şifreyi `manifest_ic_yonetici` ile denetlemeli.
 - `yonetim.js` şifreyi karşılaştırmaz ve saklamaz: yazılan şifre yalnız sayfa açıkken bellekte durur, her istekte veritabanına gider, kararı `manifest_ic_yonetici` verir.
 - `veritabani/009-oy-siniri.sql`: bir bağlantıdan her oylamada saatte en çok 10, günde en çok 30 yeni kişi oy verebilir. Sayılar `manifest_ic_yeni_siniri` işlevinde.
+
+## Zayıf telefonlarda akıcılık (26 Aralık 2026)
+
+- `akici.js`, `akici.css`: `efekt.js`'ten önce yüklenir. Donanımı zayıf olan ya da kaydırırken kare düşüren cihazda `<html>` `hafif` sınıfını alır; tuvaller daha az pikselle çizilir, uzaktaki kar ve yağmur gibi ikinci katmanlar kalkar. Güçlü cihazda görünüm değişmez. Denemek için adresin sonuna `?hafif` eklenir.
+- Sonsuz dönen CSS animasyonları ekran dışında kendiliğinden durur (`uyku` sınıfı kapsayıcıya konur). Yeni animasyonda bir şey yapmak gerekmez.
+- Yeni tuvalde piksel oranı için `AKICI.oran(güçlü, zayıf)`, sürekli çizilen WebGL için `AKICI.kalite()` kullanılmalı. Uzun süren çizim sayfa açılırken değil, `AKICI.bosta()` ile parça parça yapılmalı.

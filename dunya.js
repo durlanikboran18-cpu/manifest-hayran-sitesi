@@ -126,7 +126,7 @@ const MEKAN=[
  arka(x,W,H,n,k){const r=zar(55),h=H*UFUK,c=W/2;x.fillStyle='#0d0a06';x.fillRect(0,0,W,H);isilti(x,c,h*.1,Math.max(W,H)*.6,n,.34);
   for(let i=0;i<22;i++){const a=Math.PI*(.04+i/21*.92),w=.018+r()*.03,R=Math.hypot(W,H);x.fillStyle=i%3?n:k;x.globalAlpha=.05+r()*.09;x.beginPath();x.moveTo(c,-10);x.lineTo(c+Math.cos(a-w)*R,Math.sin(a-w)*R);x.lineTo(c+Math.cos(a+w)*R,Math.sin(a+w)*R);x.fill()}x.globalAlpha=1},
  orta(x,W,H,n){const h=H*UFUK;x.fillStyle='#0c0906';x.fillRect(0,h,W,H-h);karolar(x,W,H,(i,j)=>(i*7+j*13)%5===0?.16:0,n);izgara(x,W,H,n,.8);cizgi(x,n,2.4,1,p=>{p.moveTo(0,h);p.lineTo(W,h)})},
- canli(a,W,H,n,k){for(const q of[0,1,2]){const c=document.createElement('canvas');c.className='nd-karo';c.style.setProperty('--g',-q*1.3+'s');c.width=W*.6;c.height=H*.6;const x=c.getContext('2d');x.scale(.6,.6);karolar(x,W,H,(i,j)=>((i*5+j*3)%9+9)%9===q*3?.75:0,q===1?k:n);a.append(c)}
+ canli(a,W,H,n,k){for(const q of[0,1,2]){const c=document.createElement('canvas');c.className='nd-karo';c.style.setProperty('--g',-q*1.3+'s');c.width=W*.6;c.height=H*(1-UFUK)*.6;const x=c.getContext('2d');x.scale(.6,.6);x.translate(0,-H*UFUK);karolar(x,W,H,(i,j)=>((i*5+j*3)%9+9)%9===q*3?.75:0,q===1?k:n);a.append(c)}
   const r=zar(71);for(let i=0;i<16;i++)parca(a,'nd-benek',`left:${r()*100}%;top:${r()*56}%;width:${8+r()*16}px;--r:${i%3?n:k};--s:${7+r()*7}s;--g:${-r()*12}s;--x:${(r()-.5)*46}vw`)}}];
 // Dans pistinin karoları, izgara() ile aynı bakış açısı
 const karolar=(x,W,H,guc,renk)=>{const h=H*UFUK,c=W/2,ad=Math.max(90,W/9),B=H-h;x.fillStyle=renk;
@@ -150,14 +150,14 @@ const kur=(kok,n)=>{
  const ciz=()=>{
   const w=sahne.clientWidth,h=sahne.clientHeight;if(!w||!h)return;
   if(w!==W||h!==H){
-   W=w;H=h;genis=W>900;const q=genis?1:Math.min(devicePixelRatio||1,1.5);
+   W=w;H=h;genis=W>900;const q=genis?1:AKICI.oran(1.5,1);
    for(const[c,f]of[[arka,M.arka],[orta,M.orta]]){c.width=Math.round(W*q);c.height=Math.round(H*q);const x=c.getContext('2d');x.scale(q,q);f(x,W,H,r,k)}
    canli.querySelectorAll('canvas').forEach(c=>{c.width=c.height=0});canli.replaceChildren();M.canli(canli,W,H,r,k);tb.forEach(t=>t.cizili=0)}
   // Bölümün ortası: yazının ekranda durduğu sürenin yarısı
   const ust=kok.getBoundingClientRect().top;mrk=bol.map(b=>{const z=b.firstElementChild,l=b.getBoundingClientRect(),d=parseFloat(getComputedStyle(z).top)||0;return[l.top-ust+(l.height-z.offsetHeight)/2-d,l.height]});
   y=-1;iste();
  };
- const cizTabela=i=>{const t=tb[i];if(!t||t.cizili)return;t.cizili=1;const b=Math.min(720,Math.round(t.e.offsetWidth*Math.min(2,devicePixelRatio||1)));tabela(t.s,TABELA[n][i],n,false,b);tabela(t.y,TABELA[n][i],n,true,b)};
+ const cizTabela=i=>{const t=tb[i];if(!t||t.cizili)return;t.cizili=1;const b=Math.min(720,Math.round(t.e.offsetWidth*AKICI.oran(2,1.25)));tabela(t.s,TABELA[n][i],n,false,b);tabela(t.y,TABELA[n][i],n,true,b)};
  const adim=an=>{
   kare=0;if(!gorunur||bitti||!mrk.length)return;
   const dt=son?Math.min(50,an-son):16;son=an;const dur=az.matches||html.classList.contains('ef-kapali'),hedef=-kok.getBoundingClientRect().top;
