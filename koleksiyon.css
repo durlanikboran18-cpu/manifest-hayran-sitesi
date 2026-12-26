@@ -11,8 +11,8 @@
 #kl-serit a:hover .kl-mini{transform:rotate(4deg) scale(1.1)}
 .kl-soz b{display:block;font:800 clamp(18px,2.2vw,26px)/1.2 Unbounded,sans-serif;overflow-wrap:break-word}
 .kl-soz>span{display:block;margin-top:4px}
-#kl-serit i{font-style:normal;font-weight:800;min-height:48px;padding:0 24px;border-radius:24px;background:var(--hot);color:#fff;display:flex;align-items:center}
-#kl-serit a:hover i{background:#ff8dbb;color:#2a0615}
+#kl-serit i{font-style:normal;font-weight:800;min-height:48px;padding:0 24px;border-radius:24px;background:var(--hot);color:var(--hot-y);display:flex;align-items:center}
+#kl-serit a:hover i{background:var(--parlak);color:#2a0615}
 
 /* Bugünün kartı */
 #koleksiyon .bhead .in{grid-template-columns:minmax(0,1fr)}#koleksiyon h1{font-size:clamp(28px,9.4vw,88px)}

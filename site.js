@@ -335,7 +335,7 @@ const no=k=>kizlar.indexOf(k)+1,mod=(a,b)=>((a%b)+b)%b;
 const yuzler=k=>`<span class="ic"><span class="yuz"><img src="photos/neon/${k.id}.webp" decoding="async" alt="" draggable="false"></span><span class="yuz arka"><img src="photos/neon/${k.id}-arka.webp" decoding="async" alt="" draggable="false"><strong>${no(k)}</strong><b>${k.ad.split(' ')[0]}</b><span>${t(k.rol)}</span><span>${t(k.bilgi['Doğum']).split(',')[0]}</span></span></span>`;
 const kart3=k=>`<button type="button" class="k3" data-id="${k.id}" style="--c:${k.c}" aria-label="${k.ad}">${yuzler(k)}</button>`;
 const OK=d=>`<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const DIREK=`<svg viewBox="-200 -200 400 400" width="100%" height="100%" aria-hidden="true"><circle r="176" fill="none" stroke="#1d1722" stroke-width="40"/><circle r="176" fill="none" stroke="#3b3043" stroke-width="4"/><circle r="194" fill="none" stroke="#ff4f9e" stroke-width="4"/><path d="M-160-14h320l-8 46-92 10-34 118h-52l-34-118-92-10z" fill="#241c2a"/><path d="M-12-196h24v40h-24z" fill="#fff0a3"/><circle r="50" fill="#0c090e" stroke="#ff4f9e" stroke-width="4"/><text y="9" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="#fff">manifest</text></svg>`;
+const DIREK=`<svg viewBox="-200 -200 400 400" width="100%" height="100%" aria-hidden="true"><circle r="176" fill="none" stroke="#1d1722" stroke-width="40"/><circle r="176" fill="none" stroke="#3b3043" stroke-width="4"/><circle r="194" fill="none" style="stroke:var(--neon)" stroke-width="4"/><path d="M-160-14h320l-8 46-92 10-34 118h-52l-34-118-92-10z" fill="#241c2a"/><path d="M-12-196h24v40h-24z" fill="#fff0a3"/><circle r="50" fill="#0c090e" style="stroke:var(--neon)" stroke-width="4"/><text y="9" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="#fff">manifest</text></svg>`;
 
 kizCiz=()=>{
  const kok=$('cards');kok.className='';
@@ -482,7 +482,7 @@ const ciz=odak=>{
   o.innerHTML=`${y?`<div class="yarim"><div><h2>${t('Kaldığın yerden devam etmek ister misin?')}</h2><p>${t('{0}, soru {1} / {2}',t(y.ad),oyun.i+1,oyun.sira.length)}</p></div><div class="go"><button class="ana" data-devam>${t('Devam et')}</button><button class="yan" data-kat="${y.id}">${t('Yeniden başla')}</button></div></div><h2 class="ya">${t('Ya da bir kategori seç')}</h2>`:''}<div class="kats">${quiz.map(q=>{const e=enIyi(q.id);return`<button class="kat" data-kat="${q.id}" style="--c:${q.c};--t:${q.t}"><b>${t(q.ad)}</b><span>${t(q.alt)} ${t('{0} soru.',q.sorular.length)}</span><i>${e===null?t('Başla'):t('En iyi puanın: {0}',+e)}</i></button>`}).join('')}</div>`;return}
  const q=quiz.find(k=>k.id===oyun.id),top=oyun.sira.length,D=oyun.sira.map(i=>q.sorular[i]),puan=oyun.cevap.filter((c,i)=>c===D[i][1]).length;
  if(oyun.i>=top){
-  enIyi(q.id,puan);rozetBak();const y=D.map((d,i)=>[d,oyun.cevap[i]]).filter(([d,c])=>c!==d[1]);
+  enIyi(q.id,puan);rozetBak();if(odak&&puan===top)EFEKT.kutla(null,{buyuk:true});const y=D.map((d,i)=>[d,oyun.cevap[i]]).filter(([d,c])=>c!==d[1]);
   o.innerHTML=`<div class="soru"><h2 tabindex="-1">${t('{0}: sonucun',t(q.ad))}</h2><div class="puan">${puan}/${top}</div><p>${t(puan===top?'Hepsini bildin, tebrikler!':puan>=top*.7?'Çok iyi, grubu yakından takip ediyorsun.':puan>=top*.4?'Fena değil. Bir tur daha atarsan yükselir.':'Sitede biraz dolaşıp tekrar dene.')}</p><div class="sonuc" style="justify-content:flex-start"><button class="ana" data-kat="${q.id}">${t('Yeni 10 soru çöz')}</button><button class="yan" data-paylas="quiz">${t('Paylaşım kartı yap')}</button><button class="yan" data-kat="">${t('Kategorilere dön')}</button></div><form class="takma" id="puanform"><label for="p-ad">${t('Takma adınla puan tablosuna ekle')}<input id="p-ad" maxlength="24" autocomplete="off" required></label><button class="ana">${t('Tabloya ekle')}</button><p class="durum" id="p-durum" role="status" style="flex:1 0 100%"></p></form>${yanlisListe(y)}</div>`;
  }else{
   const d=D[oyun.i],c=oyun.cevap[oyun.i],bitti=c!==undefined;
@@ -585,7 +585,7 @@ const oyCiz=o=>{
  yz($('oydurum'),top?['Toplam oy: {0}.',top]:'Henüz oy yok, ilk oyu sen ver.',benim>=0?['Senin oyun: {0}. Başka şarkıya tıklayarak değiştirebilirsin.',aday[benim]]:'');
  if(benim>=0){sakla('oy-verildi',1);rozetBak()}
 };
-$('oylar').onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;try{await db.yaz('oylar',{sarki:aday[+b.dataset.o]})}catch{yz($('oydurum'),'Oyun kaydedilemedi.',YOK)}};
+$('oylar').onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;try{await db.yaz('oylar',{sarki:aday[+b.dataset.o]});EFEKT.kutla(EFEKT.nokta(b))}catch{yz($('oydurum'),'Oyun kaydedilemedi.',YOK)}};
 
 // Seçimi hemen gösterir, arkadan kaydeder. Peş peşe tıklamalarda yalnız son hali gider.
 const secici=(tur,ciz,hata)=>{
@@ -637,7 +637,7 @@ const duelloCiz=()=>{
  if(odak)[...el.querySelectorAll('[data-d]')].find(b=>b.dataset.d===odak)?.focus({preventScroll:true});
  if(dSon.benim.length){sakla('duello-oy',1);rozetBak()}
 };
-$('duelloalan').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;try{await db.yaz('duello',{sarki:b.dataset.d});dHata=''}catch{dHata='Oyun kaydedilemedi.';duelloCiz()}};
+$('duelloalan').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;const p=EFEKT.nokta(b);try{await db.yaz('duello',{sarki:b.dataset.d});dHata='';EFEKT.kutla(p)}catch{dHata='Oyun kaydedilemedi.';duelloCiz()}};
 const duvarCiz=()=>{
  const l=satir.map(d=>({...d.veri,id:d.id})).map(d=>({id:d.id,ad:metin(d.ad,24)||t('İsimsiz'),mesaj:metin(d.mesaj,200),t:Number(d.t)||0,onay:d.onay})).filter(d=>d.mesaj).sort((a,b)=>b.t-a.t);
  $('mesajlar').replaceChildren(...l.map(d=>{
@@ -737,6 +737,7 @@ const rozetBak=sessiz=>{
  y.forEach(r=>{v[r.id]=bugunTR()});sakla('rozetler',JSON.stringify(v));rozetCiz();
  if(sessiz)return;
  yz($('toast'),['Yeni rozet: {0}',y.map(r=>t(r.ad)).join(', ')]);clearTimeout(toastSaat);toastSaat=setTimeout(()=>yz($('toast'),''),4500);
+ EFEKT.kutla({x:innerWidth/2,y:innerHeight-60},{buyuk:true});
 };
 
 // Günün sorusu: soru, Türkiye'deki tarihten hesaplanır; böylece aynı gün herkese aynı soru ve aynı şık sırası gelir
@@ -854,7 +855,7 @@ const uyeCiz=(k,n)=>{
  u.style.setProperty('--c',k.c);u.style.setProperty('--t',k.t);
  const ok=d=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`,yan=(z,yazi,d)=>`<a href="#${z.id}" style="--k:${ICERIK.neon[kizlar.indexOf(z)]}"><img src="photos/${z.id}.webp" alt=""><span><small>${t(yazi)}</small>${z.ad.split(' ')[0]}</span>${ok(d)}</a>`;
  u.style.setProperty('--n',ICERIK.neon[n]);
- u.innerHTML=`<div class="in"><a class="back" href="#kizlar">${t('Tüm kızlara dön')}</a><div class="bio"><div class="sol">${pic(k)}</div><div><h1 tabindex="-1">${k.ad}</h1><p class="role">${t(k.rol)}</p><p class="text">${t(k.yazi)}</p><ol class="yasam">${ICERIK.bio[k.id].map(([b,y])=>`<li><h2>${t(b)}</h2><p>${t(y)}</p></li>`).join('')}</ol></div></div>
+ u.innerHTML=`<div class="in"><a class="back" href="#kizlar">${t('Tüm kızlara dön')}</a><div class="bio"><div class="sol"><span class="holo">${pic(k)}</span><button type="button" class="dugme" data-boya="${k.id}"></button></div><div><h1 tabindex="-1">${k.ad}</h1><p class="role">${t(k.rol)}</p><p class="text">${t(k.yazi)}</p><ol class="yasam">${ICERIK.bio[k.id].map(([b,y])=>`<li><h2>${t(b)}</h2><p>${t(y)}</p></li>`).join('')}</ol></div></div>
  <div class="bioek"><h2>${t('Kısaca')}</h2><dl class="facts">${Object.entries(k.bilgi).map(b=>`<div><dt>${t(b[0])}</dt><dd>${t(b[1])}</dd></div>`).join('')}</dl></div>
  <div class="bioek"><h2>${t('Şarkılarda onun sesi')}</h2><p>${t('Her çizgi bir şarkı. Renkli parçalarda {0} öne çıkıyor, taralı parçaları hep birlikte söylüyorlar.',k.ad.split(' ')[0])}</p>${soz.harita(n)}<a class="dugme ikinci" style="margin-top:24px" href="#kimsoyluyor">${t('Kim söylüyor? oyununu oyna')}</a></div>
  <nav class="kardes" aria-label="${t('Diğer üyeler')}">${yan(o,'Önceki üye','m14 5-7 7 7 7')}${yan(s,'Sonraki üye','m10 5 7 7-7 7')}</nav></div>`;
@@ -889,7 +890,7 @@ const ac=ilk=>{
  document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin'].includes(id)?'oyunlar':['rehber','anilar'].includes(id)?'biletler':id==='harita'?'hayranlar':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(say){scrollTo({top:kal||0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef&&id==='sarkilar'&&sarki.bul(hedef)){hedef='';say.querySelector('h1').focus({preventScroll:true})}else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
  if(!k){if(kal!==undefined)scrollTo({top:kal,behavior:'instant'});else if(id==='ana')scrollTo({top:0,behavior:'instant'});else if(id&&$(id))$(id).scrollIntoView({behavior:'instant'});return}
- uyeCiz(k,n);
+ uyeCiz(k,n);EFEKT.ciz();
  scrollTo({top:0,behavior:'instant'});
  if(!ilk)u.querySelector('h1').focus({preventScroll:true});
 };
@@ -901,6 +902,7 @@ const dilUygula=()=>{
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
  katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();uyelik?.ciz();anilar&&anilar.ciz();
  const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);
+ EFEKT.ciz();
 };
 $('dil').onchange=e=>{dil=e.target.value;sakla('dil',dil);const g=new Set((sakla('diller')||'').split(',').filter(d=>yerel[d]));g.add(dil);sakla('diller',[...g].join());dilUygula();rozetBak()};
 const soz=SOZ({$,t,adet,kizlar,sakla,kar,paylas,bitince:()=>rozetBak()});
@@ -914,10 +916,12 @@ if(!anilar)document.querySelectorAll('[data-defter]').forEach(e=>e.remove());
 if(!uyelik)document.querySelectorAll('[data-uyelik]').forEach(e=>e.remove());
 // Günlük kart koleksiyonu
 const koleksiyon=KOLEKSIYON({$,t,kizlar,sakla,yerel,dil:()=>dil,bugunTR,rozetBak:()=>rozetBak(),paylas});
+EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>tunel.renk?.(r)});
 dilUygula();rozetBak(true);
 history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)donuyor=a.matches('.back')},true);
-addEventListener('hashchange',()=>ac());ac(true);
+const sayfaAdi=()=>{const h=location.hash.slice(1);return kizlar.some(k=>k.id===h)?h:h.startsWith('album-')?'galeri':sayfalar.includes(h)&&$(h)?h:'ana'};
+addEventListener('hashchange',()=>EFEKT.gec(()=>ac(),sayfaAdi()));ac(true);EFEKT.basla(sayfaAdi());
 
 // Menü
 $('menuac').onclick=()=>{$('menu').showModal();document.documentElement.style.overflow='hidden'};

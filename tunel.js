@@ -17,7 +17,7 @@ if(!gl){kok.classList.add('duz');return{yaz}}
 
 const N=duraklar.length,ARA=62,UZAK=13,SON=(N-1)*ARA+UZAK;
 const RENK=['#93d321','#8f4dff','#ff8dec','#ff2b3f','#2b8cff','#f3d021'].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
-const PEMBE=[1,.18,.52];
+const PEMBE=[1,.18,.52],ALTI=[1,.31,.62];
 const program=(v,f)=>{const p=gl.createProgram();for(const[tur,k]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const s=gl.createShader(tur);gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+k);gl.compileShader(s);gl.attachShader(p,s)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p};
 // Ortak kamera: yol kıvrılır (kiv.x) ve inip çıkar (kiv.y), yat: dönerken yana yatma
 const KAMERA=`uniform vec4 kam;uniform vec4 kiv;uniform vec2 odak;out float uz;
@@ -55,6 +55,8 @@ for(let z=-4;z<SON+130;z+=4){for(const x of[-5.4,5.4])ekle(x,.01,z,.05,2.02,0,2,
 {let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;for(let i=0;i<220;i++)ekle((rnd()-.5)*26,.3+rnd()*11,rnd()*90,0,0,0,3,1,.75,.88,.55)}
 // Büyük konserlerin yanında ışık çubuğu sallayan seyirci (tür 4)
 {let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;duraklar.forEach((d,i)=>{if(d.seyirci)for(let k=0;k<360;k++){const y=rnd(),x=8+y*13;ekle((k%2?1:-1)*(x+rnd()*2),.5+y*7+rnd()*.5,i*ARA-8+rnd()*50,.2,.018,Math.PI/2,4,...RENK[k%6],.95)}})}
+// Üye rengi değişince boyanacak çubuklar: bantlar ve rengi belli olmayan durakların kemerleri
+const boyali=[];for(let i=0;i<D.length;i+=11)if(D[i+7]===PEMBE[0]&&D[i+8]===PEMBE[1]&&D[i+9]===PEMBE[2])boyali.push(i+7);
 const SABIT=D.length/11,HAREKET=100,veri=new Float32Array((SABIT+HAREKET)*11);veri.set(D);
 const kose=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,kose);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 const vao=gl.createVertexArray();gl.bindVertexArray(vao);
@@ -71,13 +73,13 @@ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
 const doku=duraklar.map(()=>gl.createTexture());
 dokuCiz=()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1024;c.height=320;
  duraklar.forEach((d,i)=>{
-  const s=t(d.dev),r=d.renk==='alti'?'#ff4f9e':'rgb('+renkAt(i,0).map(v=>v*255|0)+')';let b=210;
+  const s=t(d.dev),r='rgb('+(d.renk==='alti'?ALTI:renkAt(i,0)).map(v=>v*255|0)+')';let b=210;
   x.shadowBlur=0;x.fillStyle='#000';x.fillRect(0,0,1024,320);x.textAlign='center';x.textBaseline='middle';
   do x.font=`800 ${b}px Unbounded,sans-serif`;while(x.measureText(s).width>900&&(b-=6)>40);
   x.lineJoin='round';x.shadowColor=r;x.strokeStyle=r;x.lineWidth=18;x.shadowBlur=46;x.strokeText(s,512,165);x.shadowBlur=18;x.strokeText(s,512,165);
   x.shadowBlur=0;x.lineWidth=6;x.strokeStyle='#fff';x.strokeText(s,512,165);
   // İçi koyu doldurulur: harflerin üst üste binen iç çizgileri görünmez, neon tüp gibi yalnız dış hat kalır
-  x.fillStyle='rgb('+(d.renk==='alti'?[1,.31,.62]:renkAt(i,0)).map(v=>v*46|0)+')';x.fillText(s,512,165);
+  x.fillStyle='rgb('+(d.renk==='alti'?ALTI:renkAt(i,0)).map(v=>v*46|0)+')';x.fillText(s,512,165);
   gl.bindTexture(gl.TEXTURE_2D,doku[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)})};
 dokuCiz();document.fonts?.load('800 40px Unbounded','İĞŞ1').then(dokuCiz,()=>{});
@@ -130,5 +132,7 @@ tuval.addEventListener('webglcontextlost',e=>{e.preventDefault();kayip=true;kok.
 const git=i=>{const r=kok.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*Math.min(N-1,Math.max(0,i))/(N-1),behavior:'smooth'})};
 kok.addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-yon]');if(b)git(b.dataset.d?+b.dataset.d:akt+ +b.dataset.yon)});
 olc();goster(0);
-return{yaz:()=>{const a=akt;yaz();goster(Math.max(0,a))}};
+return{yaz:()=>{const a=akt;yaz();goster(Math.max(0,a))},
+ renk:r=>{const c=r==='#ff4f9e'?[1,.18,.52]:[1,3,5].map(i=>parseInt(r.slice(i,i+2),16)/255);c.forEach((v,i)=>{PEMBE[i]=v;ALTI[i]=r==='#ff4f9e'?[1,.31,.62][i]:v});boyali.forEach(i=>veri.set(PEMBE,i));
+  gl.bindBuffer(gl.ARRAY_BUFFER,tampon);gl.bufferSubData(gl.ARRAY_BUFFER,0,veri,0,D.length);dokuCiz()}};
 };

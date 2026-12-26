@@ -45,3 +45,10 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `harita.js`, `harita.css`: `#harita` sayfası ve ana sayfadaki küçük harita, çevirileri de içinde. Ziyaretçi yalnız şehrini seçer; konum izni istenmez.
 - `harita-veri.js`: kıyılar, sınırlar (Natural Earth, kamu malı) ve 223 şehir. Betikle üretilir, elle değiştirilmez. Şehir eklenirse `manifest_harita_sec` işlevindeki listeye de eklenmeli.
 - `veritabani/006-harita.sql`: şehir tablosu. Beş kişiden az olan şehirde sayı dönmez, şehir oy ve duvar kayıtlarıyla eşleştirilemez.
+
+## Efektler (26 Aralık 2026)
+
+- `efekt.js`, `efekt.css`: vites geçişi, üye rengi, kutlama, far ışığı, neon başlıklar, eğilen kartlar ve konser gecesi. Çevirileri `efekt.js` içinde.
+- `efekt.js` sayfanın başında yüklenir, seçilen üye rengi böylece ilk karede görünür. Renkler `efekt.css` başındaki `data-uye` satırlarında; yeni stillerde pembe yazmak yerine `--neon`, `--vurgu`, `--hot` (yazısı `--hot-y`) ve `--parlak` kullanılmalı.
+- Konser günü site kendiliğinden konser gecesine geçer; tarih ve saat `site.js` içindeki `konser` listesinden, Orta Avrupa saatiyle okunur. Önizleme: adresin sonuna `?konser` eklenir.
+- Menüdeki "Efektler" düğmesi ve cihazın hareketi azaltma ayarı hepsini durdurur. Yanıp sönme saniyede ikiyi geçmemeli.

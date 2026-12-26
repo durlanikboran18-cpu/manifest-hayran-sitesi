@@ -42,4 +42,4 @@
  .an-sag{padding:12px 16px 16px;justify-content:flex-start}
  .an-not{padding-inline:16px}.an-form{padding-inline:16px}
 }
-.an-form .islem .dugme{background:var(--hot);border-color:var(--hot);font-size:16px}.an-form .islem .dugme:hover{background:#b8005c}
+.an-form .islem .dugme{background:var(--hot);color:var(--hot-y);border-color:var(--hot);font-size:16px}.an-form .islem .dugme:hover{background:color-mix(in srgb,var(--hot) 82%,#000)}

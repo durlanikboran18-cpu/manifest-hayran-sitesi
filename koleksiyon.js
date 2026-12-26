@@ -138,7 +138,9 @@ window.KOLEKSIYON=({$,t,kizlar,sakla,yerel,dil,bugunTR,rozetBak,paylas})=>{
    await bekle(1000);
    alan.classList.remove('sayiyor','acildi');aciliyor=false;
   }
-  ciz();rozetBak();
+  ciz();EFEKT.ciz();rozetBak();
+  // Parlak kart nadir çıkar, konser gibi kutlanır
+  if(id.endsWith('neon'))EFEKT.kutla(EFEKT.nokta(alan.querySelector('.kl-kart')),{renkler:[Z.renk[id.split('-')[0]].a],buyuk:true});
   if(!$('koleksiyon').hidden)alan.querySelector('h2').focus({preventScroll:true});
  };
  const bak=id=>{

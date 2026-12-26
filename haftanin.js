@@ -71,8 +71,8 @@ const ciz=()=>{
 const yenile=async()=>{try{son=await DEPO.cagir('hafta_oku',{});hata=''}catch{if(!son)hata='Oylama şu an kullanılamıyor.'}degisti?.();ciz()};
 alan.addEventListener('click',async e=>{
  const b=e.target.closest('[data-oy]'),ad=b?.dataset.oy;if(!ad||mesgul||son.benim===ad)return;
- mesgul=denen=ad;hata='';ciz();
- try{await DEPO.cagir('hafta_yaz',{p_sarki:ad});son=await DEPO.cagir('hafta_oku',{})}catch{hata='Oyun kaydedilemedi.'}
+ const p=EFEKT.nokta(b);mesgul=denen=ad;hata='';ciz();
+ try{await DEPO.cagir('hafta_yaz',{p_sarki:ad});son=await DEPO.cagir('hafta_oku',{});EFEKT.kutla(p,{renkler:K.stil(ad).c.slice(0,2)})}catch{hata='Oyun kaydedilemedi.'}
  mesgul='';ciz()});
 // Sayfa açıkken başkalarının oyları dakikada bir gelir; hafta değişince de yeni kazanan kendiliğinden görünür
 const bak=()=>{if(!document.hidden&&(!$('haftanin').hidden||!$('sarkilar').hidden))yenile()};

@@ -140,10 +140,10 @@ Object.assign(window.DIL,{
 "Was wir speichern",
 "Ce que nous stockons"
 ],
-"Sitenin kendisi çerez koymaz. Tarayıcının yerel kaydında yalnız şunlar durur: seçtiğin dil, oyun rekorların ve rozetlerin, takma adın, oylarını sana bağlayan rastgele anahtar ve giriş yaptıysan oturum anahtarın. Bunlar istediğin özelliğin çalışması için gereklidir.": [
-"The site itself sets no cookies. Your browser’s local storage holds only your language, game records and badges, nickname, a random key that ties your votes to you and, if you signed in, your session key. These are needed for the features you use.",
-"Die Seite selbst setzt keine Cookies. Im lokalen Speicher liegen nur deine Sprache, Spielrekorde und Abzeichen, dein Spitzname, ein Zufallsschlüssel für deine Stimmen und nach dem Anmelden dein Sitzungsschlüssel. Das ist für die genutzten Funktionen nötig.",
-"Le site lui-même ne pose pas de cookie. Le stockage local contient seulement ta langue, tes records et badges, ton pseudo, une clé aléatoire liée à tes votes et, si tu es connecté, ta clé de session. C’est nécessaire aux fonctions utilisées."
+"Sitenin kendisi çerez koymaz. Tarayıcının yerel kaydında yalnız şunlar durur: seçtiğin dil, üye rengi ve efekt tercihin, oyun rekorların ve rozetlerin, takma adın, oylarını sana bağlayan rastgele anahtar ve giriş yaptıysan oturum anahtarın. Bunlar istediğin özelliğin çalışması için gereklidir.": [
+"The site itself sets no cookies. Your browser’s local storage holds only your language, your member colour and effects setting, game records and badges, nickname, a random key that ties your votes to you and, if you signed in, your session key. These are needed for the features you use.",
+"Die Seite selbst setzt keine Cookies. Im lokalen Speicher liegen nur deine Sprache, deine Mitgliedsfarbe und Effekteinstellung, Spielrekorde und Abzeichen, dein Spitzname, ein Zufallsschlüssel für deine Stimmen und nach dem Anmelden dein Sitzungsschlüssel. Das ist für die genutzten Funktionen nötig.",
+"Le site lui-même ne pose pas de cookie. Le stockage local contient seulement ta langue, la couleur de ta membre et ton choix d’effets, tes records et badges, ton pseudo, une clé aléatoire liée à tes votes et, si tu es connecté, ta clé de session. C’est nécessaire aux fonctions utilisées."
 ],
 "YouTube": [
 "YouTube",

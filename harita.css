@@ -5,7 +5,7 @@
 .hr-gorunum{position:absolute;top:6px;left:6px;display:flex;gap:8px}
 .hr-gorunum button{width:auto;height:44px;padding:0 16px;border-radius:12px;font:700 15px Figtree,sans-serif;color:#fff;background:#151018;border:2px solid #ffffff38}
 .hr-gorunum button:hover{border-color:var(--neon)}
-.hr-gorunum [aria-pressed=true]{background:var(--hot);border-color:var(--hot)}
+.hr-gorunum [aria-pressed=true]{background:var(--hot);color:var(--hot-y);border-color:var(--hot)}
 .hr-ozet{font-weight:700;margin-top:10px;min-height:1.5em}
 .hr-balon{position:absolute;z-index:1;width:max-content;max-width:min(270px,100% - 16px);display:grid;gap:4px;padding:14px 16px;border-radius:4px 20px 4px 20px;background:#151018;border:2px solid var(--neon)}
 .hr-balon[hidden]{display:none}
