@@ -1,15 +1,14 @@
-// Şarkı kapakları: hepsi sitenin kendi çizimi. Her şarkının rengi, tünel şekli ve deseni STIL içinde, şarkı adına göre durur.
-// Gerçek kapak kullanılacaksa şarkıya kapak:'yol.webp' yazmak yeter, çizimin yerine o görünür.
+// Sitenin kendi şarkı çizimleri: plağın ortasındaki etiket olur, gerçek kapak yüklenmezse kapağın yerine geçer. Her şarkının rengi, tünel şekli ve deseni STIL içinde, şarkı adına göre durur.
 {
 // c: iki neon renk ve koyu zemin, k: tünelin köşe sayısı, d: her halkada dönme, v: dakikadaki vuruş (yalnız ışıklar için, şarkının gerçek temposu değil)
 const STIL={
- 'Tralala':{c:['#ffd21f','#ff3b30','#3a0710'],k:8,d:.03,v:122,m:'nota'},
- 'Toz Pembe':{c:['#ff9ec2','#c9a2ff','#5b1f3f'],k:12,d:0,v:100,m:'bulut'},
+ 'Tralala':{c:['#ff3b30','#f4e6d8','#2a0808'],k:8,d:.03,v:122,m:'nota'},
+ 'Toz Pembe':{c:['#ff9ec2','#c9da3f','#5b1f3f'],k:12,d:0,v:100,m:'bulut'},
  'Hileli':{c:['#ff2347','#ffe9c9','#30030c'],k:4,d:0,v:116,m:'zar'},
- 'Daha İyi':{c:['#ff9a1f','#ffe45c','#4a1405'],k:5,d:0,v:108,m:'basamak'},
+ 'Daha İyi':{c:['#ff7a2a','#ffd9a8','#3a1204'],k:5,d:0,v:108,m:'basamak'},
  'Başrol Sensin':{c:['#ffe07a','#ff4f9e','#2a0620'],k:6,d:0,v:112,m:'spot'},
- 'Amatör':{c:['#ff2b3f','#f4f4ff','#17070c'],k:4,d:.045,v:126,m:'bayrak'},
- 'Rüya':{c:['#6fd6ff','#d08bff','#120b46'],k:12,d:.02,v:104,m:'ay'},
+ 'Amatör':{c:['#ff2b3f','#9d5bff','#17070c'],k:4,d:.045,v:126,m:'bayrak'},
+ 'Rüya':{c:['#2fd4e6','#ff6fb0','#120b46'],k:12,d:.02,v:104,m:'ay'},
  'Intro':{c:['#ff3140','#93d321','#0f0a10'],k:4,d:0,v:90,m:'isik'},
  'Snap':{c:['#d8ff2e','#ff3dbb','#1c0526'],k:3,d:.12,v:120,m:'patlama'},
  'KTS':{c:['#2f8bff','#ff5a1f','#03103a'],k:4,d:.09,v:128,m:'harf'},
@@ -21,11 +20,11 @@ const STIL={
  'Yaşanacaksa':{c:['#ff5f8f','#ffb03b','#3b0719'],k:6,d:.02,v:102,m:'kalp'},
  'Durma':{c:['#00d5ff','#ff2b8a','#04182e'],k:3,d:0,v:130,m:'ok'},
  'Outro':{c:['#ff7a3c','#b04bff','#1d0838'],k:12,d:0,v:88,m:'batis'},
- 'pVg (manifest Live Remix)':{c:['#b6ff3c','#2f8bff','#06122a'],k:6,d:.1,v:132,m:'cubuk'},
+ 'pVg (manifest Live Remix)':{c:['#a86bff','#ff3d5f','#140a2a'],k:6,d:.1,v:132,m:'cubuk'},
  'Amateur':{c:['#3c8cff','#ffffff','#06102c'],k:4,d:.045,v:126,m:'bayrak'},
  'Rampapapam (Arem & Arman Remix)':{c:['#ff8a1f','#ff3d7f','#33090e'],k:8,d:.06,v:128,m:'davul'},
- 'Zehir (Arem & Arman Remix)':{c:['#2effc0','#ff3dbb','#0c0726'],k:3,d:.08,v:124,m:'damla'},
- 'Manifest (Arem & Arman Remix)':{c:['#ffd21f','#ff4f9e','#2a0618'],k:6,d:.1,v:126,m:'alti'},
+ 'Zehir (Arem & Arman Remix)':{c:['#ff3030','#8cff2e','#240607'],k:3,d:.08,v:124,m:'damla'},
+ 'Manifest (Arem & Arman Remix)':{c:['#b78bff','#e8f26a','#180a34'],k:6,d:.1,v:126,m:'alti'},
  'Arıyo (Zeki Arkun Remix)':{c:['#ff7ad0','#4cc4ff','#1e0738'],k:8,d:.05,v:124,m:'telefon'},
  'Zehir (Motive Remix)':{c:['#ff5030','#d8ff2e','#260607'],k:3,d:.05,v:120,m:'damla'},
  'Hayır (AYDEED Remix)':{c:['#9a5bff','#4dffd2','#140636'],k:4,d:.4,v:128,m:'carpi'},

@@ -277,5 +277,5 @@ Object.assign(window.DIL,{
 "{0}, tünelde aç":["{0}, open in the tunnel", "{0}, im Tunnel öffnen", "{0}, ouvrir dans le tunnel"],
 "Plağı çıkar":["Pull out the record", "Platte rausholen", "Sortir le vinyle"],
 "Plağı kaldır":["Put the record away", "Platte einstecken", "Ranger le vinyle"],
-"Kapaklar bu site için çizildi, resmî albüm kapakları değildir.":["The covers were drawn for this site. They are not the official artwork.", "Die Cover wurden für diese Seite gezeichnet. Es sind nicht die offiziellen.", "Les pochettes ont été dessinées pour ce site. Ce ne sont pas les officielles."]
+"Kapaklar hak sahiplerine aittir ve YouTube’daki resmî yayından gösterilir. Plakların üstündeki çizimler bu siteye ait.": ["The covers belong to their rights holders and are shown from the official YouTube release. The drawings on the records are ours.", "Die Cover gehören ihren Rechteinhabern und kommen von der offiziellen Veröffentlichung auf YouTube. Die Zeichnungen auf den Platten sind von uns.", "Les pochettes appartiennent à leurs ayants droit et viennent de la publication officielle sur YouTube. Les dessins sur les vinyles sont les nôtres."]
 });

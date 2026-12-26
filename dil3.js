@@ -80,10 +80,10 @@ Object.assign(window.DIL,{
 "Die Datenbank läuft bei Supabase auf Servern in Frankfurt. Die Seiten liefert GitHub Pages aus. Diese Firmen können deine Verbindungsadresse in eigenen technischen Protokollen speichern. Deine Daten werden also außerhalb der Türkei verarbeitet.",
 "La base de données est chez Supabase, sur des serveurs à Francfort (Allemagne). Les pages passent par GitHub Pages. Ces sociétés peuvent garder ton adresse de connexion dans leurs journaux techniques. Tes données sont donc traitées hors de Turquie."
 ],
-"Galerideki kapak görselleri YouTube’dan yüklenir ve videoyu ya da şarkı bölümünü açtığında YouTube’un oynatıcısı çalışır. O sırada bağlantı adresin Google’a gider ve Google’ın kuralları geçerli olur.": [
-"Cover images in the gallery load from YouTube, and opening a video or song part starts YouTube’s player. Your connection address then goes to Google and Google’s terms apply.",
-"Vorschaubilder der Galerie kommen von YouTube, und beim Öffnen eines Videos oder Songteils startet der YouTube-Player. Dabei geht deine Verbindungsadresse an Google, und es gelten Googles Regeln.",
-"Les images de la galerie viennent de YouTube, et ouvrir une vidéo ou un extrait lance le lecteur YouTube. Ton adresse de connexion est alors transmise à Google, dont les règles s’appliquent."
+"Galerideki görseller ve şarkıların kapakları YouTube’dan yüklenir ve videoyu ya da şarkı bölümünü açtığında YouTube’un oynatıcısı çalışır. O sırada bağlantı adresin Google’a gider ve Google’ın kuralları geçerli olur.": [
+"Gallery images and song covers load from YouTube, and opening a video or song part starts YouTube’s player. Your connection address then goes to Google and Google’s terms apply.",
+"Galeriebilder und Song-Cover kommen von YouTube, und beim Öffnen eines Videos oder Songteils startet der YouTube-Player. Dabei geht deine Verbindungsadresse an Google, und es gelten Googles Regeln.",
+"Les images de la galerie et les pochettes viennent de YouTube, et ouvrir une vidéo ou un extrait lance le lecteur YouTube. Ton adresse de connexion est alors transmise à Google, dont les règles s’appliquent."
 ],
 "Yasal bir zorunluluk olduğunda bilgiler yetkili kurumlara verilebilir. Bunun dışında kimseyle paylaşılmaz.": [
 "If the law requires it, data may be given to the competent authorities. Otherwise it is not shared with anyone.",
@@ -260,10 +260,10 @@ Object.assign(window.DIL,{
 "Der Name manifest, Songs, Videos, Albumcover und Fotos der Mitglieder gehören ihren Rechteinhabern. Diese Seite beansprucht daran keine Rechte und verdient damit kein Geld.",
 "Le nom manifest, les chansons, clips, pochettes et photos des membres appartiennent à leurs titulaires. Ce site ne revendique aucun droit et n’en tire aucun revenu."
 ],
-"Videolar ve şarkı bölümleri sitede saklanmaz, YouTube’daki yayınından oynatılır. Şarkı sözleri bu yüzden sitede yazmaz.": [
-"Videos and song parts are not stored here; they play from YouTube. For the same reason we do not print lyrics.",
-"Videos und Songteile liegen nicht hier, sie laufen über YouTube. Aus demselben Grund zeigen wir keine Songtexte.",
-"Les vidéos et extraits ne sont pas stockés ici ; ils sont lus depuis YouTube. Pour la même raison, nous n’affichons pas les paroles."
+"Şarkı kapakları, videolar ve şarkı bölümleri sitede saklanmaz, YouTube’daki resmî yayınından gösterilir. Şarkı sözleri bu yüzden sitede yazmaz.": [
+"Song covers, videos and song parts are not stored here; they are shown from their official YouTube release. For the same reason we do not print lyrics.",
+"Song-Cover, Videos und Songteile liegen nicht hier, sie kommen von der offiziellen Veröffentlichung auf YouTube. Aus demselben Grund zeigen wir keine Songtexte.",
+"Les pochettes, vidéos et extraits ne sont pas stockés ici ; ils viennent de leur publication officielle sur YouTube. Pour la même raison, nous n’affichons pas les paroles."
 ],
 "İçeriğin kaldırılmasını istemek": [
 "Asking for removal",

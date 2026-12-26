@@ -2,9 +2,13 @@
 // Tek WebGL2 tuvali: neon çubuklar (tunel.js ile aynı yöntem) ve kapak, plak, ışıma çizen ikinci program.
 // WebGL2 yoksa ya da ziyaretçi hareketi azaltmak istiyorsa sayfa doğrudan liste olarak açılır.
 window.SARKITUNEL=(kok,gruplar,t)=>{
+// false yapılırsa bütün gerçek kapaklar kalkar, yerlerine sitenin kendi çizimleri gelir
+const GERCEK=true;
+// Resmî ses kaydının YouTube görselinde kapak ortadaki karededir
+const kapakYol=(id,ad)=>`https://i.ytimg.com/vi/${id}/${ad}.jpg`;
 const BAS=60; // sitenin üst çubuğunun yüksekliği
 const $=s=>kok.querySelector(s),K=window.SARKIKAPAK;
-const L=gruplar.flatMap(([g,l],gi)=>l.map(s=>({...s,g,gi}))),N=L.length;
+const L=gruplar.flatMap(([g,l],gi)=>l.map(s=>({...s,kapak:GERCEK&&s.kapak,g,gi}))),N=L.length;
 const yol=$('.st-yol'),sahne=$('.st-sahne'),tuval=$('canvas'),bilgi=$('.st-bilgi'),liste=$('.st-liste'),sonuc=$('.st-sonuc'),ilerle=$('.st-ilerle i');
 yol.style.setProperty('--adet',N);
 const kac=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -19,7 +23,7 @@ const listeCiz=()=>{
  const q=$('#st-ara').value.trim().toLocaleLowerCase('tr');
  sonuc.innerHTML=gruplar.map(([g],gi)=>{const l=L.map((x,i)=>[x,i]).filter(([x])=>x.gi===gi&&x.ad.toLocaleLowerCase('tr').includes(q));
   return l.length?`<h2>${t(g)}</h2><ul>${l.map(([x,i])=>`<li class="st-satir" data-ad="${kac(x.ad)}"><button type="button" class="kp" data-ac="${i}" aria-label="${kac(t('{0}, tünelde aç',x.ad))}"></button><div><b>${kac(x.ad)}</b><span>${kac(alt(x))}</span></div><div>${bag(x.yt,'YouTube',1)}${bag(x.sp,'Spotify',1)}</div></li>`).join('')}</ul>`:''}).join('')||`<p>${t('Bu adla bir şarkı yok.')}</p>`;
- sonuc.querySelectorAll('.kp').forEach(b=>{const x=L[b.dataset.ac];if(x.kapak){const r=new Image;r.src=x.kapak;r.alt='';b.append(r)}else b.append(K.ciz(x,128))});
+ sonuc.querySelectorAll('.kp').forEach(b=>{const x=L[b.dataset.ac];if(x.kapak){const r=new Image;r.loading='lazy';r.alt='';r.onerror=()=>r.replaceWith(K.ciz(x,128));r.src=kapakYol(x.kapak,'mqdefault');b.append(r)}else b.append(K.ciz(x,128))});
 };
 $('#st-ara').addEventListener('input',listeCiz);
 const grupYaz=()=>{$('.st-grup').innerHTML=gruplar.map(([g],i)=>`<button type="button" data-grup="${i}"${L[akt]?.gi===i?' aria-current="true"':''}>${t(g)}</button>`).join('')};grupYaz();
@@ -99,7 +103,7 @@ void main(){
  if(tur==0){
   k=mix(r1*.2,texture(d,vec2(uv.x*.5+.5,.5-uv.y*.5)).rgb,var);vec2 e=1.-abs(uv);float ke=min(e.x,e.y),pi=fwidth(ke)+.0001;a=smoothstep(0.,pi*1.5,ke);
   k+=.5*(1.-smoothstep(.004,.012,ke))*(.4+.6*uv.y);
-  k+=vec3(1.,.96,.92)*.2*exp(-pow((uv.x*.8+uv.y*.6-parla)*3.2,2.));
+  k+=vec3(1.,.96,.92)*.12*exp(-pow((uv.x*.8+uv.y*.6-parla)*3.2,2.));
  }else{
   float l=length(uv),pi=fwidth(l),t=atan(uv.y,uv.x);a=(1.-smoothstep(1.-pi*1.5,1.,l))*smoothstep(.026,.026+pi*1.5,l);
   float iz=l*230.,net=1.-smoothstep(.25,.9,fwidth(iz)),oluk=.5+.5*sin(iz)*net;
@@ -142,13 +146,15 @@ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
 // ---- Kapak dokuları: karede en çok bir tane hazırlanır, uzakta kalanlar silinir ----
 const bosDoku=gl.createTexture(),doku=Array(N).fill(null);let yaziHazir=false;
 gl.bindTexture(gl.TEXTURE_2D,bosDoku);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
-const yukle=(i,k)=>{const d=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,d);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);
- for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);doku[i]={d,v:0}};
+// d: kapak, e: gerçek kapaklı şarkıda plağın etiketi (şarkının kendi çizimi)
+const yukle=(i,k,e)=>{const d=dokuYap(k);doku[i]={d,e:e&&dokuYap(e),v:0}};
+const dokuYap=k=>{const d=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,d);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);
+ for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return d};
 const hazirla=()=>{if(!yaziHazir)return;const o=Math.round(s);
- for(let i=0;i<N;i++)if(doku[i]?.d&&Math.abs(i-o)>9){gl.deleteTexture(doku[i].d);doku[i]=null}
+ for(let i=0;i<N;i++)if(doku[i]?.d&&Math.abs(i-o)>9){gl.deleteTexture(doku[i].d);gl.deleteTexture(doku[i].e||null);doku[i]=null}
  for(let j=0;j<7;j++)for(const i of j?[o+j,...(j<3?[o-j]:[])]:[o])if(i>=0&&i<N&&!doku[i]){
   const x=L[i],b=en<700?512:768;if(!x.kapak){yukle(i,K.ciz(x,b));return}
-  doku[i]={};const r=new Image;r.onload=()=>{const c=document.createElement('canvas'),m=Math.min(r.naturalWidth,r.naturalHeight);c.width=c.height=b;c.getContext('2d').drawImage(r,(r.naturalWidth-m)/2,(r.naturalHeight-m)/2,m,m,0,0,b,b);if(!kayip)yukle(i,c)};r.onerror=()=>{if(!kayip)yukle(i,K.ciz(x,b))};r.src=x.kapak;return}};
+  doku[i]={};const r=new Image;r.crossOrigin='anonymous';r.onload=()=>{const c=document.createElement('canvas'),m=Math.min(r.naturalWidth,r.naturalHeight);c.width=c.height=b;c.getContext('2d').drawImage(r,(r.naturalWidth-m)/2,(r.naturalHeight-m)/2,m,m,0,0,b,b);if(!kayip)yukle(i,c,K.ciz(x,256))};r.onerror=()=>{if(!kayip)yukle(i,K.ciz(x,b))};r.src=kapakYol(x.kapak,'maxresdefault');return}};
 Promise.race([Promise.all(['800 40px Unbounded','800 40px Figtree'].map(f=>document.fonts.load(f,'Ağİş1'))),new Promise(r=>setTimeout(r,2500))]).then(()=>yaziHazir=true,()=>yaziHazir=true);
 
 // ---- Döngü ----
@@ -188,8 +194,8 @@ const ciz=an=>{
  const dort=()=>gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  const nesne=(c,ay)=>{gl.uniform1f(ur.ay,ay);bas(c);
   if(!ay&&c.e>.02){gl.uniform1i(ur.tur,2);gl.uniform1f(ur.guc,c.e*(.16+.3*isik*Math.min(1,kk)));gl.uniform1f(ur.boy,c.a*2.7);gl.uniform2f(ur.kay,0,0);dort();gl.uniform1f(ur.guc,c.guc)}
-  if(c.ac>.004){gl.uniform1i(ur.tur,1);gl.uniform1f(ur.aci,aci);gl.uniform1f(ur.boy,c.a*.95);const k=c.ac*c.a*(dik?1.08:1.22);gl.uniform2f(ur.kay,dik?0:k,dik?k:0);dort()}
-  gl.uniform1i(ur.tur,0);gl.uniform1f(ur.boy,c.a);gl.uniform2f(ur.kay,0,0);dort()};
+  if(c.ac>.004){gl.uniform1i(ur.tur,1);const e=doku[c.i]?.e;if(e)gl.bindTexture(gl.TEXTURE_2D,e);gl.uniform1f(ur.aci,aci);gl.uniform1f(ur.boy,c.a*.95);const k=c.ac*c.a*(dik?1.08:1.22);gl.uniform2f(ur.kay,dik?0:k,dik?k:0);dort()}
+  gl.uniform1i(ur.tur,0);gl.bindTexture(gl.TEXTURE_2D,doku[c.i]?.d||bosDoku);gl.uniform1f(ur.boy,c.a);gl.uniform2f(ur.kay,0,0);dort()};
  gl.useProgram(resim);gl.bindVertexArray(vaoR);ortak(ur);for(const c of ciftler)if(c.u<3)nesne(c,1);
  gl.useProgram(cubuk);gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,tampon);ortak(uc);
  for(const[a,v]of Object.entries({hiz,zaman,dalga,dalgaGuc,vurus:evre,isik,acik:Math.min(1,kk)}))gl.uniform1f(uc[a],v);
