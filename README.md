@@ -105,3 +105,8 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `akici.js`, `akici.css`: `efekt.js`'ten önce yüklenir. Donanımı zayıf olan ya da kaydırırken kare düşüren cihazda `<html>` `hafif` sınıfını alır; tuvaller daha az pikselle çizilir, uzaktaki kar ve yağmur gibi ikinci katmanlar kalkar. Güçlü cihazda görünüm değişmez. Denemek için adresin sonuna `?hafif` eklenir.
 - Sonsuz dönen CSS animasyonları ekran dışında kendiliğinden durur (`uyku` sınıfı kapsayıcıya konur). Yeni animasyonda bir şey yapmak gerekmez.
 - Yeni tuvalde piksel oranı için `AKICI.oran(güçlü, zayıf)`, sürekli çizilen WebGL için `AKICI.kalite()` kullanılmalı. Uzun süren çizim sayfa açılırken değil, `AKICI.bosta()` ile parça parça yapılmalı.
+
+## Şimdilik gizli bölümler (28 Aralık 2026)
+
+- `depo.js` içindeki `gizli` listesi: listedeki sayfa menüden, aramadan, ana sayfadan ve oyunlardan kalkar, adresi de ana sayfayı açar. Şu an `galeri` ve `kimsoyluyor` gizli. Yeniden açmak için adı listeden silmek yeter.
+- Galeriye fotoğraf eklemek yukarıdaki "Karanlık oda" bölümünde anlatılıyor. "Kim söylüyor?" bölümlerinin söyleyenleri `icerik.js` içindeki `parca` listesinde `b` alanındadır.

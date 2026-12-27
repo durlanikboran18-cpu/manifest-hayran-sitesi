@@ -147,13 +147,16 @@ const git=(b,{kay=false}={})=>{
  gidis={a:poz,b,s:0,kay,sure:kay?650:Math.min(1900,520+300*Math.abs(b-poz))};surdur()};
 const oynat=v=>{oynar=v&&!sakin();if(oynar&&poz>=SON-.01)git(0);tus.oynat.setAttribute('aria-pressed',oynar);tus.oynat.querySelector('path').setAttribute('d',oynar?DURDUR:OYNAT);tus.oynat.lastChild.textContent=t(oynar?'Durdur':'Oynat');surdur()};
 
+// Galeri gizliyken albüm bağlantıları düz yazı olur
+const kapali=l=>!!l?.startsWith('#album-')&&!!window.DEPO?.gizli?.includes('galeri');
 const yaz=()=>{
  kok.setAttribute('aria-label',t('Dönemler'));bul('.kst-tuslar').setAttribute('aria-label',t('Dönemler'));
  tus.geri.setAttribute('aria-label',t('Önceki döneme sar'));tus.ileri.setAttribute('aria-label',t('Sonraki döneme sar'));
  serit.innerHTML=DONEM.map((d,i)=>`<div class="kst-parca${d.bos?' bos':''}" style="--e:${d.c}"><span><b>${kod(i)}</b> ${t(d.ad)}</span><svg viewBox="0 0 300 64" preserveAspectRatio="none"><path d="${iz(i,d.bos)}"/></svg></div>`).join('');
  panel.innerHTML=DONEM.map(d=>`<article${d.bos?' class="bos"':''} style="--e:${d.c}"><p class="kst-ne">${t(d.ne)}</p><h3>${t(d.ad)}</h3><p>${t(d.yazi)}</p><ol>${d.iz.map(([ad,ne,link],n)=>{
+  if(kapali(link))link='';
   const sarki=!link&&sarkilar.some(s=>s.ad===ad),[a,e]=sarki?K.parcala(ad):[t(ad),''],ic=`${sarki?`<i class="kst-kapak" data-kapak="${kac(ad)}"></i>`:''}<b>${kac(a)}${e?` <small>${kac(e)}</small>`:''}</b><time>${t(ne)}</time>`;
-  return`<li style="--n:${n}">${sarki||link?`<a href="${link||'#sarkilar'}"${sarki?` data-sarki="${kac(ad)}"`:''}>${ic}</a>`:`<div>${ic}</div>`}</li>`}).join('')}</ol>${d.git?`<a class="pill" href="${d.git}">${t(d.dugme)}</a>`:''}</article>`).join('');
+  return`<li style="--n:${n}">${sarki||link?`<a href="${link||'#sarkilar'}"${sarki?` data-sarki="${kac(ad)}"`:''}>${ic}</a>`:`<div>${ic}</div>`}</li>`}).join('')}</ol>${d.git&&!kapali(d.git)?`<a class="pill" href="${d.git}">${t(d.dugme)}</a>`:''}</article>`).join('');
  const a=Math.max(0,akt);akt=-1;ac(a);oynat(oynar);kapakla();
 };
 // Küçük kapaklar yazı tipi hazır olunca çizilir

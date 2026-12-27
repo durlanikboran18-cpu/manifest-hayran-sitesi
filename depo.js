@@ -18,6 +18,8 @@ const dinleyen={},yenile=async t=>{const l=dinleyen[t];if(!l)return;try{const v=
 setInterval(()=>{if(!document.hidden)Object.keys(dinleyen).forEach(yenile)},60000);
 window.DEPO={
  // false yapılırsa blog, hesap ve girişli işaretleme gizlenir
+ // Şimdilik gizli sayfalar. Bir sayfayı yeniden açmak için adını listeden sil: 'galeri', 'kimsoyluyor'
+ gizli:['galeri','kimsoyluyor'],
  uyelikAcik:true,
  // false yapılırsa konser defteri gizlenir (tablosu: veritabani/007-konser-defteri.sql)
  defterAcik:true,
