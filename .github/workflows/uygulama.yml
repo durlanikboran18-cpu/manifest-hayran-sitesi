@@ -1,0 +1,74 @@
+# Mobil uygulamayı derler ve taklitçilerde gezer. Çıkan dosyalar çalışmanın sayfasında "Artifacts" altında durur.
+name: Mobil uygulama
+on:
+  push:
+    branches: [main, mobil-uygulama]
+    paths: ['uygulama/**', '.github/workflows/uygulama.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: uygulama-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: uygulama
+env:
+  DERLEME_NO: ${{ github.run_number }}
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 22, cache: npm, cache-dependency-path: uygulama/package-lock.json}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: 21, cache: gradle}
+      - run: npm ci
+      - name: Telefona kurulacak sürüm (APK) ve mağaza paketi (AAB)
+        run: |
+          npm run esitle
+          cd android && ./gradlew --no-daemon assembleDebug bundleRelease
+          mkdir -p ../cikti && cp app/build/outputs/apk/debug/app-debug.apk ../cikti/neon-hayran.apk && cp app/build/outputs/bundle/release/app-release.aab ../cikti/neon-hayran-imzasiz.aab
+      - uses: actions/upload-artifact@v4
+        with: {name: android, path: uygulama/cikti}
+      - name: Deneme sürümü
+        run: node hazirla.mjs --deneme && npx cap sync android && cd android && ./gradlew --no-daemon assembleDebug
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Taklitçide gez
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          working-directory: uygulama
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash araclar/android-dene.sh android/app/build/outputs/apk/debug/app-debug.apk kareler-android
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: android-kareler, path: uygulama/kareler-android}
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 22, cache: npm, cache-dependency-path: uygulama/package-lock.json}
+      - run: npm ci
+      - name: Gerçek iPhone için mağaza derlemesi (imzasız)
+        run: npm run esitle && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=$DERLEME_NO -quiet build
+      - name: Deneme sürümü
+        run: node hazirla.mjs --deneme && npx cap sync ios && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Taklitçide gez
+        run: |
+          ID=$(xcrun simctl list devices available | grep -m1 'iPhone 17 Pro Max' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
+          xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl install "$ID" /tmp/dd/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch --console-pty "$ID" app.neonhayran.mobil -AppleLanguages '(tr)' -AppleLocale tr_TR > /tmp/ios.log 2>&1 &
+          bash araclar/kareler.sh /tmp/ios.log kareler-iphone xcrun simctl io "$ID" screenshot
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: iphone-kareler, path: uygulama/kareler-iphone}

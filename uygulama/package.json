@@ -1,0 +1,27 @@
+{
+ "name": "neon-hayran-uygulamasi",
+ "version": "1.0.0",
+ "private": true,
+ "description": "manifest hayran sitesinin Android ve iPhone uygulaması",
+ "scripts": {
+  "hazirla": "node hazirla.mjs",
+  "esitle": "node hazirla.mjs && cap sync"
+ },
+ "dependencies": {
+  "@capacitor-community/keep-awake": "^8.0.1",
+  "@capacitor-community/screen-brightness": "^8.0.0",
+  "@capacitor/android": "^8.7.2",
+  "@capacitor/app": "^8.1.3",
+  "@capacitor/core": "^8.7.2",
+  "@capacitor/filesystem": "^8.1.7",
+  "@capacitor/haptics": "^8.0.3",
+  "@capacitor/ios": "^8.7.2",
+  "@capacitor/local-notifications": "^8.3.2",
+  "@capacitor/preferences": "^8.0.2",
+  "@capacitor/share": "^8.0.4",
+  "@capacitor/splash-screen": "^8.0.3"
+ },
+ "devDependencies": {
+  "@capacitor/cli": "^8.7.2"
+ }
+}

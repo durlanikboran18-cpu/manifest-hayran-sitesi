@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Neon Hayran</string>
+    <string name="title_activity_main">Neon Hayran</string>
+    <string name="package_name">app.neonhayran.mobil</string>
+    <string name="custom_url_scheme">app.neonhayran.mobil</string>
+</resources>

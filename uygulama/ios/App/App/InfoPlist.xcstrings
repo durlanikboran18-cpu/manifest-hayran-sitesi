@@ -1,0 +1,35 @@
+{
+ "sourceLanguage": "tr",
+ "strings": {
+  "NSMicrophoneUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Işık çubuğu müziğin ritmine göre yanıp sönsün diye. Ses kaydedilmez."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lets the light stick pulse to the music. No audio is recorded."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Damit der Lightstick im Takt der Musik leuchtet. Es wird nichts aufgenommen."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pour que le lightstick suive le rythme de la musique. Aucun son n’est enregistré."
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}
