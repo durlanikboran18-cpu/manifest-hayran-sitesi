@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- iPhone uygulamasındaki YouTube videoları için ara sayfa. YouTube, uygulama içinden gelen istekte adres görmeyince videoyu açmaz (hata 153);
+     bu sayfa sitenin adresinden istek yaptığı için açar. Sitede hiçbir yerden bağlantı verilmez. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}</style>
+</head>
+<body><script src="video.js"></script></body>
+</html>
