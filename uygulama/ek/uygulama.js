@@ -92,7 +92,7 @@ if(!isik)addEventListener('DOMContentLoaded',()=>{
   if(!yerli)return;
   const eski=(await P.LocalNotifications.getPending()).notifications;
   if(eski.length)await P.LocalNotifications.cancel({notifications:eski.map(({id})=>({id}))});
-  const l=[],simdi=Date.now(),ekle=(id,title,body,schedule,hash)=>l.push({id,title,body,schedule,extra:{hash},channelId:'hatirlatma',smallIcon:'ic_bildirim',iconColor:'#ff4f9e'});
+  const l=[],simdi=Date.now(),ekle=(id,title,body,schedule,hash)=>l.push({id,title,body,schedule,extra:{hash},channelId:'hatirlatma',isExactNotification:false,smallIcon:'ic_bildirim',iconColor:'#ff4f9e'});
   siradaki.forEach(k=>{
    if(!ayar.sehir.includes(k.sehir))return;
    // Numara tarihten gelir, konser listesi değişse de aynı kalır
@@ -101,7 +101,8 @@ if(!isik)addEventListener('DOMContentLoaded',()=>{
    if(+sabah>simdi)ekle(no*10+1,t('Bugün {0} konseri var',t(k.sehir)),yer,{at:sabah},'biletler')});
   if(ayar.hafta)ekle(1,t('Yeni haftanın oylaması başladı'),t('Bu haftanın şarkısını seç.'),{on:{weekday:2,hour:12,minute:0}},'haftanin');
   if(ayar.kart)ekle(2,t('Bugünün kartı seni bekliyor'),t('Kartını aç, koleksiyonunu büyüt.'),{on:{hour:18,minute:30}},'koleksiyon');
-  if(!l.length)return;
+  // İzin yalnız kullanıcı bir hatırlatma seçince sorulur, uygulama açılırken değil
+  if(!l.length||(await P.LocalNotifications.checkPermissions()).display!=='granted')return;
   if(!IOS)await sessiz(P.LocalNotifications.createChannel({id:'hatirlatma',name:t('Hatırlatmalar'),importance:4}));
   await P.LocalNotifications.schedule({notifications:l});
  };

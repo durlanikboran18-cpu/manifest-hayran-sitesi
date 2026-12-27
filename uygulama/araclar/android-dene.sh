@@ -3,6 +3,7 @@
 P=app.neonhayran.mobil
 adb shell wm size 1080x2160
 adb install -r "$1"&&adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+adb shell cmd locale set-app-locales $P --locales tr
 adb logcat -c;adb logcat -v raw >/tmp/android.log &
 adb shell am start -W -n $P/.MainActivity
 bash araclar/kareler.sh /tmp/android.log "$2" bash araclar/android-goruntu.sh;S=$?
