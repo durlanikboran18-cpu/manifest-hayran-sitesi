@@ -36,6 +36,10 @@ jobs:
   android-deneme:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    # Taklitçinin yazılımla çizim yolu ağır sayfalarda kapanabiliyor; iki ayrı yolla denenir
+    strategy:
+      fail-fast: false
+      matrix: {cizim: [swangle, lavapipe]}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -57,11 +61,11 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           working-directory: uygulama
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu ${{ matrix.cizim }} -no-snapshot -noaudio -no-boot-anim
           script: bash araclar/android-dene.sh android/app/build/outputs/apk/debug/app-debug.apk kareler-android
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: android-kareler, path: uygulama/kareler-android}
+        with: {name: "android-kareler-${{ matrix.cizim }}", path: uygulama/kareler-android}
   iphone:
     runs-on: macos-26
     timeout-minutes: 45
