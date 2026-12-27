@@ -2,7 +2,10 @@
 // "DENETIM" satırlarında telefon özelliklerinin gerçekten çalışıp çalışmadığını yazar. Sunucuya hiçbir şey yazmaz.
 (async()=>{
 const C=window.Capacitor,P=a=>C.registerPlugin(a),bekle=ms=>new Promise(o=>setTimeout(o,ms)),yaz=(...a)=>console.log('DENETIM '+a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '));
-const kare=async ad=>{console.log('KARE '+ad+' .');await bekle(6000)};
+// Sahnede çalışan animasyon sayısı ve saniyedeki kare de yazılır
+const hareket=async ad=>{const calisan=document.getAnimations().filter(a=>a.playState==='running').length;let n=0,b=performance.now();await new Promise(o=>{const f=()=>{n++;performance.now()-b<2000?requestAnimationFrame(f):o()};requestAnimationFrame(f)});
+ yaz('hareket',ad,{calisan,kare:Math.round(n*1000/(performance.now()-b)),azalt:matchMedia('(prefers-reduced-motion:reduce)').matches,hafif:document.documentElement.classList.contains('hafif'),kapali:document.documentElement.classList.contains('ef-kapali')})};
+const kare=async ad=>{console.log('KARE '+ad+' .');await bekle(4000);await hareket(ad)};
 const adim=+localStorage.getItem('deneme')||0,gec=(n,u)=>{localStorage.setItem('deneme',n);if(u)location.href=u;else location.reload()};
 addEventListener('error',e=>yaz('HATA',e.message));addEventListener('unhandledrejection',e=>yaz('REDDEDILDI',String(e.reason?.message||e.reason)));
 document.addEventListener('securitypolicyviolation',e=>yaz('CSP',e.blockedURI,e.violatedDirective));

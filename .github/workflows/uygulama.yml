@@ -43,6 +43,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_7
+          disable-animations: false
           working-directory: uygulama
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash araclar/android-dene.sh android/app/build/outputs/apk/debug/app-debug.apk kareler-android
