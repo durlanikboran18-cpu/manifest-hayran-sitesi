@@ -115,3 +115,8 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `video.html`, `video.js`: iPhone uygulamasındaki YouTube videolarının ara sayfası. Silinirse uygulamada video açılmaz.
 - İmza anahtarı ve mağaza şifreleri bu depoya yazılmaz.
 - `uygulama/magaza/`: mağaza metinleri, form cevapları ve simge.
+
+## Şimdilik gizli bölümler (28 Aralık 2026)
+
+- `depo.js` içindeki `gizli` listesi: listedeki sayfa menüden, aramadan, ana sayfadan ve oyunlardan kalkar, adresi de ana sayfayı açar. Şu an `galeri` ve `kimsoyluyor` gizli. Yeniden açmak için adı listeden silmek yeter.
+- Galeriye fotoğraf eklemek yukarıdaki "Karanlık oda" bölümünde anlatılıyor. "Kim söylüyor?" bölümlerinin söyleyenleri `icerik.js` içindeki `parca` listesinde `b` alanındadır.

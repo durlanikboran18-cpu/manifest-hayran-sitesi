@@ -32,7 +32,7 @@ if(adim===1){
  location.hash='hayranlar';await bekle(1500);await kay('#duvarform');await kare('07-duvar');
  location.hash='biletler';await bekle(1200);document.querySelector('[data-uy-ac]').click();await kare('08-hatirlatma');document.getElementById('uy-kapat').click();
  document.getElementById('menuac').click();await bekle(800);await kare('09-menu');document.getElementById('menukapat').click();
- const a=document.querySelector('a[href^="#album-"]');location.hash=a?a.hash:'galeri';await bekle(2500);
+ const a=document.querySelector('a[href^="#album-"]');location.hash=a?a.hash:'sarkilar';await bekle(2500);
  const v=document.querySelector('main:not([hidden]) button[data-v]');if(v){v.scrollIntoView({block:'center'});v.click();await bekle(6000);yaz('video',document.querySelector('main:not([hidden]) iframe')?.src||'yok')}else yaz('video','dugme yok');
  await kare('10-video');
  gec(2,'isik.html#sueda');return}

@@ -340,6 +340,26 @@ Object.assign(window.DIL,{
 "Rechtliches und Sicherheit",
 "Mentions légales et sécurité"
 ],
+"Şifre tekrar": [
+ "Password again",
+ "Passwort wiederholen",
+ "Mot de passe, encore une fois"
+],
+"Şifreyi göster": [
+ "Show password",
+ "Passwort anzeigen",
+ "Afficher le mot de passe"
+],
+"Şifreyi gizle": [
+ "Hide password",
+ "Passwort verbergen",
+ "Masquer le mot de passe"
+],
+"İki şifre aynı değil. Göz simgesine basıp kontrol et.": [
+ "The two passwords don’t match. Tap the eye icon to check.",
+ "Die beiden Passwörter sind nicht gleich. Tippe auf das Auge und prüfe sie.",
+ "Les deux mots de passe sont différents. Touche l’œil pour vérifier."
+],
 "Kısa ön bilgi": [
  "Quick notice",
  "Kurz vorab",

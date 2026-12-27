@@ -16,7 +16,7 @@ Kız grubu manifest'in hayranları için, hayranların hazırladığı uygulama.
 • Konser hatırlatması: gideceğin şehri seç, bir gün önce ve o sabah haber verelim.
 • Turne yolu ve şehir rehberi.
 • Her gün bir kart: 24 kartlık koleksiyonu tamamla.
-• 150 soruluk quiz, "Kim söylüyor?" ve daha fazlası.
+• 150 soruluk quiz, kart eşleştirme ve daha fazlası.
 • Haftanın şarkısına oy ver, hayran duvarına yaz.
 • Türkçe, İngilizce, Almanca ve Fransızca.
 
@@ -34,7 +34,7 @@ An app made by fans, for fans of the girl group manifest.
 • Concert reminders: pick your city and we'll tell you the day before and that morning.
 • Tour map and city guide.
 • One card a day: complete the set of 24.
-• A 150-question quiz, "Who's singing?" and more.
+• A 150-question quiz, a matching card game and more.
 • Vote for the song of the week and write on the fan wall.
 • Turkish, English, German and French.
 
@@ -51,7 +51,7 @@ Eine App von Fans für Fans der Girlgroup manifest.
 • Konzerterinnerung: am Tag davor und am Morgen des Konzerts.
 • Tourkarte und Stadtführer.
 • Jeden Tag eine Karte, 24 zum Sammeln.
-• Quiz mit 150 Fragen, „Wer singt?“ und mehr.
+• Quiz mit 150 Fragen, Kartenpaare und mehr.
 • Abstimmung zum Song der Woche und Fanwand.
 
 Keine Werbung, kein Konto nötig.
@@ -67,7 +67,7 @@ Une appli faite par des fans, pour les fans du girls band manifest.
 • Rappels de concert : la veille et le matin même.
 • Carte de la tournée et guide des villes.
 • Une carte par jour, 24 à collectionner.
-• Un quiz de 150 questions, « Qui chante ? » et plus encore.
+• Un quiz de 150 questions, un jeu de paires et plus encore.
 • Vote pour la chanson de la semaine et mur des fans.
 
 Sans pub, sans compte obligatoire.
