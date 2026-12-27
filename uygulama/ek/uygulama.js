@@ -153,7 +153,7 @@ if(!isik)addEventListener('DOMContentLoaded',()=>{
  $('uy-goster').onclick=()=>{gizli=[];yaz('gizlenen',gizli);bakan.forEach(f=>f?.());ciz()};
 
  // Dil değişince pencere ve kurulmuş bildirimler yeni dilde yazılır
- let once=dil();new MutationObserver(()=>{if(dil()===once)return;once=dil();ciz();sessiz(kur())}).observe(document.documentElement,{attributeFilter:['lang']});
- ciz();sessiz(kur());
+ let once=dil();new MutationObserver(()=>{if(dil()===once)return;once=dil();ciz();kur().catch(e=>console.warn('hatirlatma',e.message))}).observe(document.documentElement,{attributeFilter:['lang']});
+ ciz();kur().catch(e=>console.warn('hatirlatma',e.message));
 });
 }

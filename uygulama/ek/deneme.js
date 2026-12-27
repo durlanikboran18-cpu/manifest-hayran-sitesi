@@ -3,7 +3,7 @@
 (async()=>{
 const C=window.Capacitor,P=a=>C.registerPlugin(a),bekle=ms=>new Promise(o=>setTimeout(o,ms)),yaz=(...a)=>console.log('DENETIM '+a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '));
 // Sahnede çalışan animasyon sayısı ve saniyedeki kare de yazılır
-const hareket=async ad=>{const calisan=document.getAnimations().filter(a=>a.playState==='running').length;let n=0,b=performance.now();await new Promise(o=>{const f=()=>{n++;performance.now()-b<2000?requestAnimationFrame(f):o()};requestAnimationFrame(f)});
+const hareket=async ad=>{const calisan=document.getAnimations().filter(a=>a.playState==='running').length;let n=0,b=performance.now();await Promise.race([bekle(4000),new Promise(o=>{const f=()=>{n++;performance.now()-b<2000?requestAnimationFrame(f):o()};requestAnimationFrame(f)})]);
  yaz('hareket',ad,{calisan,kare:Math.round(n*1000/(performance.now()-b)),azalt:matchMedia('(prefers-reduced-motion:reduce)').matches,hafif:document.documentElement.classList.contains('hafif'),kapali:document.documentElement.classList.contains('ef-kapali')})};
 const kare=async ad=>{console.log('KARE '+ad+' .');await bekle(4000);await hareket(ad)};
 const adim=+localStorage.getItem('deneme')||0,gec=(n,u)=>{localStorage.setItem('deneme',n);if(u)location.href=u;else location.reload()};
@@ -21,7 +21,7 @@ if(adim===1){
  yaz('yedek',localStorage.getItem('yedek-deneme')==='1');
  yaz('ortam',{adres:location.href,guvenli:isSecureContext,ozet:!!crypto.subtle,sw:'serviceWorker'in navigator,ust:g.paddingTop,alt:g.paddingBottom,en:innerWidth,boy:innerHeight,tarayici:navigator.userAgent});
  try{yaz('veritabani',Array.isArray(await window.DEPO.cagir('oku',{p_tur:'duvar'})))}catch(e){yaz('veritabani HATA',e.message)}
- try{const b=(await P('LocalNotifications').getPending()).notifications;yaz('bildirim',b.length,b.map(x=>x.title+' | '+x.body))}catch(e){yaz('bildirim HATA',e.message)}
+ try{let b=[];for(let i=0;i<15&&!b.length;i++){b=(await P('LocalNotifications').getPending()).notifications;await bekle(1000)}yaz('bildirim',b.length,b.map(x=>x.title+' | '+x.body))}catch(e){yaz('bildirim HATA',e.message)}
  try{await P('Filesystem').writeFile({path:'d.txt',data:btoa('1'),directory:'CACHE'});yaz('dosya',true)}catch(e){yaz('dosya HATA',e.message)}
  await kare('01-ana');
  location.hash='sarkilar';await bekle(2500);await kare('02-sarkilar');
