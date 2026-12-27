@@ -17,6 +17,8 @@ const haberVer=()=>document.dispatchEvent(new Event('uyedegisti'));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-kipac]');if(a&&!ben){kip=a.dataset.kipac;ciz()}});
 const neden=x=>Object.values(HATA).includes(x.message)?x.message:'Bağlantı kurulamadı. Biraz sonra tekrar dene.',hata=(e,x)=>{e.textContent=t(neden(x))};
 const alan=(id,ad,ek,not)=>`<label for="${id}">${t(ad)}<input id="${id}" ${ek} required>${not?`<small>${t(not)}</small>`:''}</label>`;
+// Okudum kutusu işaretli gelmez. Metnin bağlantısı etiketin dışında durur, basınca kutu değişmez
+const onay=(id,yazi,hedef,ad)=>`<div class="onaykutu"><label for="${id}"><input type="checkbox" id="${id}" required><span>${t(yazi)}</span></label><a href="#${hedef}">${t(ad)}</a></div>`;
 
 // Hesap sayfası
 const ciz=()=>{
@@ -31,7 +33,8 @@ const ciz=()=>{
  ${kip==='kurtar'?alan('h-kod','Kurtarma kodu','maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false"'):''}
  ${alan('h-sifre',kip==='kurtar'?'Yeni şifre':'Şifre',`type="password" maxlength="72" autocomplete="${kip==='giris'?'current':'new'}-password"`,kip==='giris'?'':'En az 10 karakter. Başka sitede kullanmadığın bir şifre seç.')}
  ${kip==='yeni'?alan('h-yil','Doğum yılın',`type="number" inputmode="numeric" min="1920" max="${y}"`,'Yalnız yaş sınırı için tutulur, kimse görmez.'):''}
- <button class="dugme">${t({giris:'Giriş yap',yeni:'Üye ol',kurtar:'Şifreyi yenile'}[kip])}</button>${kip==='yeni'?`<p>${t('Üye olarak kullanım koşullarını kabul edersin.')} <a href="#kosullar">${t('Kullanım koşulları')}</a><br>${t('Bilgilerini nasıl kullandığımız aydınlatma metninde yazıyor.')} <a href="#gizlilik">${t('Aydınlatma metni')}</a></p>`:kip==='giris'?`<button type="button" class="yazidugme" data-kip="kurtar">${t('Şifremi unuttum')}</button>`:''}<p class="durum" role="status" id="h-durum"></p></form></div>`;
+ ${kip==='yeni'?`<div class="onbilgi"><b>${t('Kısa ön bilgi')}</b><p>${t('Kullanıcı adını, doğum yılını ve şifrenin geri çevrilemeyen özetini tutarız. Hesabını açmak ve yaş sınırını uygulamak için gerekir. Bilgiler Almanya’daki bir sunucuda durur. Hesabını silince hemen silinir.')}</p><p>${t('18 yaşından küçüksen üye olmadan önce velinle konuş.')}</p></div>${onay('h-okudum','Aydınlatma metnini okudum.','gizlilik','Aydınlatma metni')}${onay('h-kosul','Kullanım koşullarını kabul ediyorum.','kosullar','Kullanım koşulları')}`:''}
+ <button class="dugme">${t({giris:'Giriş yap',yeni:'Üye ol',kurtar:'Şifreyi yenile'}[kip])}</button>${kip==='giris'?`<button type="button" class="yazidugme" data-kip="kurtar">${t('Şifremi unuttum')}</button>`:''}<p class="durum" role="status" id="h-durum"></p></form></div>`;
  $('hesapform').onsubmit=e=>gonder(e,async()=>{
   const a=$('h-ad').value.trim(),s=$('h-sifre').value;
   gir(await(kip==='giris'?cagir('giris',{p_ad:a,p_sifre:s}):kip==='yeni'?cagir('uye_ol',{p_ad:a,p_sifre:s,p_yil:+$('h-yil').value}):cagir('sifre_yenile',{p_ad:a,p_kurtarma:$('h-kod').value.replace(/[^0-9a-f]/gi,''),p_sifre:s})))});

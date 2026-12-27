@@ -340,15 +340,30 @@ Object.assign(window.DIL,{
 "Rechtliches und Sicherheit",
 "Mentions légales et sécurité"
 ],
-"Üye olarak kullanım koşullarını kabul edersin.": [
-"By signing up you accept the terms of use.",
-"Mit der Registrierung akzeptierst du die Nutzungsbedingungen.",
-"En t’inscrivant, tu acceptes les conditions d’utilisation."
+"Kısa ön bilgi": [
+ "Quick notice",
+ "Kurz vorab",
+ "En bref"
 ],
-"Bilgilerini nasıl kullandığımız aydınlatma metninde yazıyor.": [
-"The privacy notice explains how we use your data.",
-"Wie wir deine Daten nutzen, steht in den Datenschutzhinweisen.",
-"L’information sur les données explique comment nous les utilisons."
+"Kullanıcı adını, doğum yılını ve şifrenin geri çevrilemeyen özetini tutarız. Hesabını açmak ve yaş sınırını uygulamak için gerekir. Bilgiler Almanya’daki bir sunucuda durur. Hesabını silince hemen silinir.": [
+ "We keep your username, your birth year and an irreversible hash of your password. We need them to open your account and apply the age limit. They are stored on a server in Germany. They are deleted as soon as you delete your account.",
+ "Wir speichern deinen Benutzernamen, dein Geburtsjahr und einen nicht umkehrbaren Hash deines Passworts. Das brauchen wir für dein Konto und die Altersgrenze. Die Daten liegen auf einem Server in Deutschland. Löschst du dein Konto, werden sie sofort gelöscht.",
+ "Nous gardons ton nom d’utilisateur, ton année de naissance et une empreinte irréversible de ton mot de passe. Ils servent à ouvrir ton compte et à appliquer la limite d’âge. Ils se trouvent sur un serveur en Allemagne. Ils sont effacés dès que tu supprimes ton compte."
+],
+"18 yaşından küçüksen üye olmadan önce velinle konuş.": [
+ "If you are under 18, talk to a parent or guardian before you sign up.",
+ "Wenn du unter 18 bist, sprich vor der Anmeldung mit deinen Eltern.",
+ "Si tu as moins de 18 ans, parles-en à tes parents avant de t’inscrire."
+],
+"Aydınlatma metnini okudum.": [
+ "I have read the privacy notice.",
+ "Ich habe die Datenschutzhinweise gelesen.",
+ "J’ai lu la notice de confidentialité."
+],
+"Kullanım koşullarını kabul ediyorum.": [
+ "I accept the terms of use.",
+ "Ich akzeptiere die Nutzungsbedingungen.",
+ "J’accepte les conditions d’utilisation."
 ],
 "Aydınlatma metni": [
 "Privacy notice",
