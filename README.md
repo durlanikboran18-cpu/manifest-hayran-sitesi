@@ -105,3 +105,13 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `akici.js`, `akici.css`: `efekt.js`'ten önce yüklenir. Donanımı zayıf olan ya da kaydırırken kare düşüren cihazda `<html>` `hafif` sınıfını alır; tuvaller daha az pikselle çizilir, uzaktaki kar ve yağmur gibi ikinci katmanlar kalkar. Güçlü cihazda görünüm değişmez. Denemek için adresin sonuna `?hafif` eklenir.
 - Sonsuz dönen CSS animasyonları ekran dışında kendiliğinden durur (`uyku` sınıfı kapsayıcıya konur). Yeni animasyonda bir şey yapmak gerekmez.
 - Yeni tuvalde piksel oranı için `AKICI.oran(güçlü, zayıf)`, sürekli çizilen WebGL için `AKICI.kalite()` kullanılmalı. Uzun süren çizim sayfa açılırken değil, `AKICI.bosta()` ile parça parça yapılmalı.
+
+## Mobil uygulama (27 Aralık 2026)
+
+- `uygulama/`: Android ve iPhone uygulaması (Capacitor 8). Site dosyaları kopyalanır, ayrı bir sitesi yoktur: `npm ci && npm run esitle`. Site değişince uygulamanın yeni sürümü çıkarılmalıdır.
+- `uygulama/hazirla.mjs`: siteyi `www/` içine alır, uygulamaya özgü parçaları ekler. Aradığı satır `index.html`'de değişmişse hata verip durur.
+- `uygulama/ek/`: yalnız uygulamada çalışanlar. Hatırlatmalar, paylaşma, titreşim, ışık çubuğunda parlaklık, Bildir ve Gizle düğmeleri, çevirileri. `deneme.js` yalnız derleme makinesindeki denemede eklenir.
+- `.github/workflows/uygulama.yml`: ikisini de derler, taklitçide gezip ekran görüntüsü alır. Android dosyası çalışmanın "Artifacts" bölümünde.
+- `video.html`, `video.js`: iPhone uygulamasındaki YouTube videolarının ara sayfası. Silinirse uygulamada video açılmaz.
+- İmza anahtarı ve mağaza şifreleri bu depoya yazılmaz.
+- `uygulama/magaza/`: mağaza metinleri, form cevapları ve simge.

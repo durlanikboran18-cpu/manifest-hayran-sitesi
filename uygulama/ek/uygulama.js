@@ -17,8 +17,10 @@ try{delete Navigator.prototype.serviceWorker}catch{}
 // ---- Yedek: telefon yer açmak için sayfa kaydını silerse kartlar, rekorlar ve seçimler geri gelir ----
 if(yerli){
  const eksik=!localStorage.getItem('uygulama-1');try{localStorage.setItem('uygulama-1',1)}catch{}
- if(eksik)sessiz(P.Preferences.get({key:'yedek'}).then(({value})=>{if(!value)return;for(const[k,v]of Object.entries(JSON.parse(value)))localStorage.setItem(k,v);location.reload()}));
- document.addEventListener('visibilitychange',()=>{if(document.hidden)sessiz(P.Preferences.set({key:'yedek',value:JSON.stringify({...localStorage})}))});
+ // Geri yükleme bitmeden ya da kayıt boşken yedeğin üstüne yazılmaz
+ let hazir=!eksik;
+ if(eksik)sessiz(P.Preferences.get({key:'yedek'}).then(({value})=>{if(!value){hazir=true;return}for(const[k,v]of Object.entries(JSON.parse(value)))localStorage.setItem(k,v);location.reload()}));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&hazir&&localStorage.getItem('uygulama-1'))sessiz(P.Preferences.set({key:'yedek',value:JSON.stringify({...localStorage})}))});
 }
 
 // ---- Paylaşma ----
