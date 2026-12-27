@@ -17,10 +17,13 @@ const dinleyen={},yenile=async t=>{const l=dinleyen[t];if(!l)return;try{const v=
 // Başkalarının yazdıkları, sekme açıkken dakikada bir yenilenir
 setInterval(()=>{if(!document.hidden)Object.keys(dinleyen).forEach(yenile)},60000);
 window.DEPO={
- // false yapılırsa blog, hesap ve girişli işaretleme gizlenir
  // Şimdilik gizli sayfalar. Bir sayfayı yeniden açmak için adını listeden sil: 'galeri', 'kimsoyluyor'
  gizli:['galeri','kimsoyluyor'],
+ // false yapılırsa blog, hesap ve girişli işaretleme gizlenir
  uyelikAcik:true,
+ // E-posta ile şifre yenileme. Açmadan önce veritabani/010-eposta.sql ve "eposta" Edge Function'ı kurulmalı
+ epostaAcik:false,
+ posta:async v=>{const r=await fetch(`${ADRES}/functions/v1/eposta`,{method:'POST',headers:{apikey:ANAHTAR,'Content-Type':'application/json'},body:JSON.stringify(v)});const m=await r.json().catch(()=>null);if(!m)throw Error('posta');return m},
  // false yapılırsa konser defteri gizlenir (tablosu: veritabani/007-konser-defteri.sql)
  defterAcik:true,
  uye:istek,

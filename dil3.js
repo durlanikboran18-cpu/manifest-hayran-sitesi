@@ -360,6 +360,146 @@ Object.assign(window.DIL,{
  "Die beiden Passwörter sind nicht gleich. Tippe auf das Auge und prüfe sie.",
  "Les deux mots de passe sont différents. Touche l’œil pour vérifier."
 ],
+"E-posta: yalnız sen eklersen. Şifreni unuttuğunda sana kod göndermek için gerekir, reklam ya da duyuru göndermeyiz. Hukuki sebep: üyelik sözleşmesi (KVKK m. 5/2-c). Kodla onaylanmayan adres silinir. Onaylı adresini Hesabım sayfasından istediğin an silebilirsin.": [
+ "Email: only if you add it. We need it to send you a code when you forget your password. We never send ads or announcements. Legal basis: membership contract (KVKK Art. 5/2-c). An address that is not confirmed with the code is deleted. You can delete your confirmed address on the My account page at any time.",
+ "E-Mail: nur wenn du sie angibst. Wir brauchen sie, um dir einen Code zu schicken, wenn du dein Passwort vergisst. Werbung oder Ankündigungen schicken wir nicht. Rechtsgrundlage: Mitgliedsvertrag (KVKK Art. 5/2-c). Eine nicht per Code bestätigte Adresse wird gelöscht. Deine bestätigte Adresse kannst du jederzeit in deinem Konto löschen.",
+ "E-mail : seulement si tu l’ajoutes. Il sert à t’envoyer un code si tu oublies ton mot de passe. Nous n’envoyons ni publicité ni annonce. Base légale : contrat d’adhésion (KVKK art. 5/2-c). Une adresse non confirmée par le code est supprimée. Tu peux supprimer ton adresse confirmée à tout moment dans ton compte."
+],
+"E-posta eklersen kod Google’ın Gmail hizmetiyle gönderilir. Bu yüzden adresin ve sana giden mesaj Google’ın sunucularında da durur.": [
+ "If you add an email, the code is sent through Google’s Gmail service. Your address and the message sent to you are therefore also stored on Google’s servers.",
+ "Wenn du eine E-Mail angibst, wird der Code über Googles Dienst Gmail verschickt. Deine Adresse und die Nachricht an dich liegen deshalb auch auf Googles Servern.",
+ "Si tu ajoutes un e-mail, le code est envoyé par le service Gmail de Google. Ton adresse et le message envoyé se trouvent donc aussi sur les serveurs de Google."
+],
+"Son güncelleme: 28 Aralık 2026": [
+ "Last updated: 28 December 2026",
+ "Zuletzt aktualisiert: 28. Dezember 2026",
+ "Dernière mise à jour : 28 décembre 2026"
+],
+"Bu adla onaylı bir e-posta varsa kod gönderdik. Birkaç dakika sürebilir, istenmeyen klasörüne de bak.": [
+ "If this username has a confirmed email, we sent a code. It can take a few minutes. Check your spam folder too.",
+ "Wenn zu diesem Namen eine bestätigte E-Mail gehört, haben wir einen Code geschickt. Das kann ein paar Minuten dauern. Sieh auch im Spam-Ordner nach.",
+ "Si ce nom a un e-mail confirmé, nous avons envoyé un code. Cela peut prendre quelques minutes. Regarde aussi dans les indésirables."
+],
+"Mailindeki kod": [
+ "Code from the email",
+ "Code aus der E-Mail",
+ "Code reçu par e-mail"
+],
+"Hesabına onaylı bir e-posta eklediysen sana kod göndeririz.": [
+ "If you added a confirmed email to your account, we will send you a code.",
+ "Wenn du eine bestätigte E-Mail in deinem Konto hast, schicken wir dir einen Code.",
+ "Si tu as ajouté un e-mail confirmé à ton compte, nous t’enverrons un code."
+],
+"E-posta (isteğe bağlı)": [
+ "Email (optional)",
+ "E-Mail (freiwillig)",
+ "E-mail (facultatif)"
+],
+"Şifreni unutursan buraya kod göndeririz. Başka bir şey için kullanmayız.": [
+ "If you forget your password, we send a code here. We use it for nothing else.",
+ "Wenn du dein Passwort vergisst, schicken wir einen Code hierhin. Für nichts anderes.",
+ "Si tu oublies ton mot de passe, nous y envoyons un code. Rien d’autre."
+],
+"Kod gönder": [
+ "Send code",
+ "Code senden",
+ "Envoyer le code"
+],
+"E-posta ile yenile": [
+ "Reset by email",
+ "Per E-Mail erneuern",
+ "Par e-mail"
+],
+"Kurtarma kodum var": [
+ "I have a recovery code",
+ "Ich habe einen Wiederherstellungscode",
+ "J’ai un code de récupération"
+],
+"E-posta ile kurtarma": [
+ "Recovery by email",
+ "Wiederherstellung per E-Mail",
+ "Récupération par e-mail"
+],
+"{0} adresine 6 haneli kod gönderdik. 15 dakika geçerli.": [
+ "We sent a 6-digit code to {0}. It is valid for 15 minutes.",
+ "Wir haben einen 6-stelligen Code an {0} geschickt. Er gilt 15 Minuten.",
+ "Nous avons envoyé un code à 6 chiffres à {0}. Il est valable 15 minutes."
+],
+"Onayla": [
+ "Confirm",
+ "Bestätigen",
+ "Confirmer"
+],
+"Vazgeç": [
+ "Cancel",
+ "Abbrechen",
+ "Annuler"
+],
+"Onaylı adresin: {0}": [
+ "Your confirmed address: {0}",
+ "Deine bestätigte Adresse: {0}",
+ "Ton adresse confirmée : {0}"
+],
+"Yeni e-posta": [
+ "New email",
+ "Neue E-Mail",
+ "Nouvel e-mail"
+],
+"E-posta": [
+ "Email",
+ "E-Mail",
+ "E-mail"
+],
+"E-postamı sil": [
+ "Delete my email",
+ "Meine E-Mail löschen",
+ "Supprimer mon e-mail"
+],
+"E-postan onaylandı.": [
+ "Your email is confirmed.",
+ "Deine E-Mail ist bestätigt.",
+ "Ton e-mail est confirmé."
+],
+"Yükleniyor.": [
+ "Loading.",
+ "Wird geladen.",
+ "Chargement."
+],
+"Kod yanlış ya da süresi dolmuş.": [
+ "The code is wrong or has expired.",
+ "Der Code ist falsch oder abgelaufen.",
+ "Le code est faux ou a expiré."
+],
+"E-posta adresini kontrol et.": [
+ "Check the email address.",
+ "Prüfe die E-Mail-Adresse.",
+ "Vérifie l’adresse e-mail."
+],
+"Şifren yanlış.": [
+ "Wrong password.",
+ "Falsches Passwort.",
+ "Mot de passe incorrect."
+],
+"Mail şu an gönderilemedi. Biraz sonra tekrar dene.": [
+ "The email could not be sent. Try again a little later.",
+ "Die E-Mail konnte nicht gesendet werden. Versuch es etwas später.",
+ "L’e-mail n’a pas pu être envoyé. Réessaie un peu plus tard."
+],
+"E-posta eklersen yalnız şifreni yenilemen için tutulur. Kod Google’ın Gmail hizmetiyle gönderilir.": [
+ "If you add an email, we keep it only so you can reset your password. The code is sent through Google’s Gmail service.",
+ "Eine E-Mail speichern wir nur, damit du dein Passwort erneuern kannst. Der Code kommt über Googles Dienst Gmail.",
+ "Si tu ajoutes un e-mail, il sert seulement à changer ton mot de passe. Le code passe par le service Gmail de Google."
+],
+"Yazıları herkes okuyabilir, yalnız üyeler yazabilir. Üyelik ücretsiz.": [
+ "Everyone can read, only members can write. Joining is free.",
+ "Lesen können alle, schreiben nur Mitglieder. Die Mitgliedschaft ist kostenlos.",
+ "Tout le monde peut lire, seuls les membres écrivent. L’inscription est gratuite."
+],
+"Telefon, gerçek ad, kimlik ya da ödeme bilgisi istemiyoruz. Reklam göstermiyor, seni izlemiyor, bilgilerini satmıyoruz.": [
+ "We don’t ask for your phone, real name, ID or payment details. We show no ads, do not track you and do not sell your data.",
+ "Telefon, echten Namen, Ausweis- oder Zahlungsdaten fragen wir nicht ab. Wir zeigen keine Werbung, verfolgen dich nicht und verkaufen deine Daten nicht.",
+ "Nous ne demandons ni téléphone, ni vrai nom, ni pièce d’identité, ni données de paiement. Pas de publicité, pas de suivi, pas de vente de tes données."
+],
 "Kısa ön bilgi": [
  "Quick notice",
  "Kurz vorab",

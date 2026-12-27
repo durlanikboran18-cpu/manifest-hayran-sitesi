@@ -120,3 +120,10 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 - `depo.js` içindeki `gizli` listesi: listedeki sayfa menüden, aramadan, ana sayfadan ve oyunlardan kalkar, adresi de ana sayfayı açar. Şu an `galeri` ve `kimsoyluyor` gizli. Yeniden açmak için adı listeden silmek yeter.
 - Galeriye fotoğraf eklemek yukarıdaki "Karanlık oda" bölümünde anlatılıyor. "Kim söylüyor?" bölümlerinin söyleyenleri `icerik.js` içindeki `parca` listesinde `b` alanındadır.
+
+## E-posta ile şifre yenileme (28 Aralık 2026)
+
+- İsteğe bağlı. Üye e-postasını kayıtta ya da Hesabım sayfasında ekler, gelen 6 haneli kodla onaylar. Şifresini unutunca aynı adrese kod gider. Kurtarma kodu da çalışmayı sürdürür.
+- `veritabani/010-eposta.sql`: tablo, kodlar ve gönderme sınırları. `veritabani/eposta-islevi/index.ts`: maili gönderen Supabase Edge Function (`eposta`, JWT denetimi kapalı; sınırları veritabanı uygular).
+- Gmail adresi ve uygulama şifresi yalnız Supabase'de Edge Functions, Secrets sayfasında durur: `EPOSTA_ADRES`, `EPOSTA_SIFRE`.
+- Açma sırası: SQL, Edge Function, gizli bilgiler, deneme maili, en son `depo.js` içinde `epostaAcik:true`.

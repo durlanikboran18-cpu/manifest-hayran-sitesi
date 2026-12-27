@@ -150,7 +150,7 @@ header nav{gap:8px;overflow:visible}
 .yazidugme{width:auto;height:44px;background:none;color:var(--vurgu);font:700 16px Figtree,sans-serif;text-decoration:underline;justify-self:start}
 .yazidugme:hover{background:none;color:#fff}
 .kodkutu{display:block;font:800 clamp(17px,4.6vw,24px)/1.4 Unbounded,sans-serif;background:#070508;border:2px dashed var(--butter);color:var(--butter);border-radius:16px;padding:18px;text-align:center;user-select:all;overflow-wrap:anywhere}
-.silme summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline}.silme form{display:grid;gap:14px;margin-top:8px}
+:is(.silme,.posta) summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline}:is(.silme,.posta) form{display:grid;gap:14px;margin-top:8px}
 .kimlik{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.kimlik legend{font-weight:600;margin-bottom:6px;padding:0}
 .kimlik label{display:block;position:relative}.kimlik input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;min-height:0}
 .kimlik span{display:grid;place-items:center;min-height:52px;border-radius:14px;border:2px solid #ffffff2e;font-weight:800;padding:4px 8px;text-align:center}.kimlik :checked+span{background:var(--butter);border-color:var(--butter);color:#2a0615}.kimlik :focus-visible+span{outline:3px solid var(--vurgu);outline-offset:3px}
