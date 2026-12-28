@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//manifest hayran sitesi//TR
+BEGIN:VEVENT
+UID:2027-01-23@manifest-hayran-sitesi
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:manifest\, İstanbul (M8 finali)
+LOCATION:Ora Arena\, İstanbul
+DESCRIPTION:Saat henüz bilinmiyor\, biletini kontrol et.
+URL:https://mlbbesports.com/tickets
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:manifest konseri yarın
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

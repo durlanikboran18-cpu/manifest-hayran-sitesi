@@ -47,6 +47,7 @@ const kizlar=[
  {id:'esin',ad:'Esin Bahat',rol:'Ana dansçı',c:'#f3d021',t:'#43061f',
   yazi:'Dansa ilkokulda halk oyunlarıyla başladı, lisede salsa ve bachata yaptı. Üniversitede dört yıl uluslararası dans sporu eğitimi aldı ve lisanslı sporcu olarak yarıştı. Gruptan önce profesyonel dansçı ve eğitmendi.',
   bilgi:{'Doğum':'9 Ağustos 2000, İstanbul','Eğitim':'Doğuş Üniversitesi, Psikoloji','Rengi':'Sarı','Stili':'Sade ama cesur','En çok dinlediği':'Alternatif R&amp;B ve pop','Sevdiği kitap':'Nietzsche Ağladığında'}}];
+// konuk: turnenin parçası olmayan, konuk sahne aldıkları etkinlik; biletinde bu ad yazar, turne haritasına ve durak sayısına girmez.
 // Yeni konser eklemek için listeye bir satır ekle. Tarihi geçen konserler kendiliğinden kalkar.
 const konser=[
  {gun:'2027-05-16',sehir:'Hamburg',ulke:'Almanya',salon:'Barclays Arena',saat:'Kapı 18.00, konser 20.00',satici:'Barclays Arena',link:'https://www.barclays-arena.de/events/manifest',c:'#d6006c',t:'#fff'},
@@ -54,17 +55,24 @@ const konser=[
  {gun:'2027-05-20',sehir:'Frankfurt',ulke:'Almanya',salon:'Festhalle',saat:'',satici:'Eventim',link:'https://www.eventim.de/event/manifest-festhalle-frankfurt-22482409/',c:'#43061f',t:'#fff'},
  {gun:'2027-05-23',sehir:'Berlin',ulke:'Almanya',salon:'Uber Arena',saat:'Kapı 18.00, konser 20.00',satici:'AXS',link:'https://www.axs.com/events/1734531',c:'#ff8dbb',t:'#43061f'},
  {gun:'2027-05-25',sehir:'Amsterdam',ulke:'Hollanda',salon:'Ziggo Dome',saat:'Kapı 18.30, konser 20.00',fiyat:'66 €’dan başlıyor',satici:'Eventim',link:'https://www.eventim.nl/en/event/manifest-ziggo-dome-22474761/',c:'#d6006c',t:'#fff'},
- {gun:'2027-05-26',sehir:'Brüksel',ulke:'Belçika',salon:'ING Arena',saat:'Konser 20.00',satici:'ING Arena',link:'https://ing.arena.brussels/en/show/manifest/',c:'#fff0a3',t:'#43061f'}];
+ {gun:'2027-05-26',sehir:'Brüksel',ulke:'Belçika',salon:'ING Arena',saat:'Konser 20.00',satici:'ING Arena',link:'https://ing.arena.brussels/en/show/manifest/',c:'#fff0a3',t:'#43061f'},
+ {gun:'2027-01-23',sehir:'İstanbul',ulke:'Türkiye',salon:'Ora Arena',saat:'',konuk:'M8 Dünya Şampiyonası finali',fiyat:'1.000 TL’den başlıyor. Bilet için en az 8. seviye MLBB hesabı gerekiyor.',satici:'MLBB Esports',link:'https://mlbbesports.com/tickets',c:'#43061f',t:'#fff'}];
 // Geçmiş konserler: [ilk gün, son gün (tek günse boş), şehir, ülke, salon, not]. Yukarıdaki listede tarihi geçenler buraya kendiliğinden eklenir.
 const gecmis=[
  ['2026-12-24','','Münih','Almanya','Zenith',''],
  ['2026-12-12','','Düsseldorf','Almanya','Mitsubishi Electric Halle',''],
+ ['2026-11-28','2026-11-29','Girne','Kıbrıs','Concorde Aria',''],
  ['2026-10-16','','Londra','İngiltere','OVO Arena Wembley','İlk İngiltere konseri.'],
  ['2026-08-28','2026-08-30','İzmir','Türkiye','Kültürpark','Manifestival. Belediyeye göre yaklaşık 30.000 kişi.'],
+ ['2026-08-14','','Kuşadası','Türkiye','Jade Beach Club',''],
  ['2026-08-08','','Bodrum','Türkiye','Gümbet Dolgu Alanı',''],
  ['2026-07-31','','Priştine','Kosova','Sunny Hill Festival Park','Sunny Hill Festivali.'],
  ['2026-07-10','2026-07-12','İstanbul','Türkiye','Festival Park Yenikapı','Manifestival XL.'],
  ['2026-06-13','','Rotterdam','Hollanda','Ahoy, RTM Stage',''],
+ ['2026-06-06','2026-06-07','Ankara','Türkiye','Atatürk Orman Çiftliği','Manifestival.'],
+ ['2026-06-05','','Bursa','Türkiye','AS Merkez',''],
+ ['2026-06-03','','Eskişehir','Türkiye','Vecihi Hürkuş Havacılık ve Teknoloji Parkı',''],
+ ['2026-05-29','2026-05-30','Antalya','Türkiye','Dido Beach',''],
  ['2026-05-20','','Samsun','Türkiye','NYXA Beach',''],
  ['2026-05-15','2026-05-18','İstanbul','Türkiye','Ülker Arena','Dört gecede toplam 50.000’den fazla kişi.'],
  ['2026-05-09','','Gaziantep','Türkiye','Odeon Performans Sanatları Merkezi',''],
@@ -73,12 +81,13 @@ const gecmis=[
  ['2026-05-03','','İzmir','Türkiye','İzmir Arena',''],
  ['2026-04-25','','Lefkoşa','Kıbrıs','NEU Event Park',''],
  ['2025-09-06','','İstanbul','Türkiye','KüçükÇiftlik Park','Yaklaşık 12.000 kişi.'],
+ ['2025-08-30','2025-08-31','İstanbul','Türkiye','Life Park','Manifestival 2.'],
  ['2025-08-28','','Ankara','Türkiye','Etimesgut','Zafer Konserleri.'],
  ['2025-08-03','','Edirne','Türkiye','Trakya Fest',''],
  ['2025-08-01','','İstanbul','Türkiye','Festival Park Yenikapı','İstanbul Festivali’nin açılış gecesi.'],
  ['2025-07-19','','İstanbul','Türkiye','Harbiye Cemil Topuzlu Açıkhava Tiyatrosu','Burs fonu bu konserde duyuruldu.'],
  ['2025-06-28','2025-06-29','İstanbul','Türkiye','Life Park','İlk Manifestival. Yaklaşık 25.000 bilet.'],
- ['2025-02-16','','İstanbul','Türkiye','Jolly Joker Arena','İlk konser.']];
+ ['2025-02-16','2025-02-17','İstanbul','Türkiye','Jolly Joker Arena','İlk konser.']];
 // Turne rehberi, konser tarihine göre: adres, ulaşım, çanta, bilinmesi iyi olanlar, salonun sayfaları
 const rehber={
  '2027-05-16':{adres:'Hellgrundweg 50, 22525 Hamburg',yol:'S3 veya S5 ile Stellingen durağına git, oradan arenaya servis otobüsü kalkıyor. Konser biletin o gün toplu taşımada da geçerli.',canta:'En uzun kenarı 29,7 cm’yi (A4) geçen çanta ve sırt çantası giremez. Büyükler için E2 girişinin önünde 4 €’luk emanet var, yeri sınırlı.',ek:'Bavul, kask ve bebek arabası hiç alınmıyor.',site:[['Ulaşım','https://www.barclays-arena.de/besuch-planen/anreise'],['Giriş kuralları','https://www.barclays-arena.de/besuch-planen/einlass-sicherheit']]},
@@ -274,7 +283,7 @@ const quiz=[
   ['24 Aralık 2026’daki Münih konseri hangi salondaydı?','Zenith',['Olympiahalle','Festhalle','Tonhalle'],'Düsseldorf konserinden 12 gün sonraydı.'],
   ['12 Aralık 2026’da hangi şehirde sahneye çıktılar?','Düsseldorf',['Münih','Köln','Hamburg'],'Salon Mitsubishi Electric Halle’ydi.'],
   ['Haziran 2026’da Hollanda’nın hangi şehrinde konser verdiler?','Rotterdam',['Amsterdam','Utrecht','Eindhoven'],'Konser 13 Haziran 2026’da Ahoy’daydı.'],
-  ['2026 yazında Manifestival İstanbul’dan başka hangi şehirde yapıldı?','İzmir',['Ankara','Bodrum','Adana'],'İzmir’deki festival ağustosun sonunda üç gün sürdü.'],
+  ['2026 yazında Manifestival İstanbul’dan başka hangi şehirde yapıldı?','İzmir',['Antalya','Bodrum','Adana'],'İzmir’deki festival ağustosun sonunda üç gün sürdü.'],
   ['İzmir’deki Manifestival nerede yapıldı?','Kültürpark',['İzmir Arena','Life Park','Festival Park Yenikapı'],'Tarih 28-30 Ağustos 2026’ydı.'],
   ['İlk Manifestival nerede yapıldı?','Life Park',['Kültürpark','Ülker Arena','KüçükÇiftlik Park'],'28 ve 29 Haziran 2025’te, İstanbul’da.'],
   ['Burs fonu hangi sahnedeki konserde duyuruldu?','Harbiye Cemil Topuzlu Açıkhava Tiyatrosu',['Life Park','Ülker Arena','Jolly Joker Arena'],'Konser 19 Temmuz 2025’teydi.'],
@@ -303,7 +312,7 @@ const haberler=[
  ['2026-08-03','Grubun Londra’ya taşınacağı açıklandı','Tolga Akış, üyelerin eylülde Londra’ya taşınacağını duyurdu.','NTV','https://www.ntv.com.tr/yasam/galeri-manifest-grubu-turkiyeden-ayriliyor-surpriz-karari-menajerleri-acikladi-1735794'],
  ['2026-08-02','Sunny Hill’de Katy Perry’den önce sahnedeydiler','Grup, Priştine’deki festivalde Katy Perry’den hemen önce çaldı.','Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494']];
 const tum=[...galeri,...ICERIK.album].flatMap(g=>g.foto||[]);
-const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['LANXESS arena','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Festhalle','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html'],['Uber Arena','https://www.uber-arena.de/en/faqs'],['Ziggo Dome','https://www.ziggodome.nl/belangrijk/'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
+const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['fancam.tr','https://fancam.tr/sanatci/manifest'],['GZT26','https://www.gzt26.com/manifestten-eskisehirde-unutulmaz-konser-cosku-dolu-bir-gece-yasandi'],['Kent Gazetesi','https://www.kentgazetesi.com/bursada-manifest-ruzgari-binlerce-genc-as-merkezde-bulustu/'],['Gecce','https://www.gecce.com.tr/haber/manifest-kibrista-iki-gece-ust-uste-sahne-aldi-surprizlerimiz-var-334157.html'],['MLBB Esports','https://mlbbesports.com/tickets'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['LANXESS arena','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Festhalle','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html'],['Uber Arena','https://www.uber-arena.de/en/faqs'],['Ziggo Dome','https://www.ziggodome.nl/belangrijk/'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
 
 const pic=k=>`<img class="pic" src="photos/${k.id}.webp" width="740" height="1190" loading="lazy" decoding="async" alt="${t('{0} kartı',k.ad)}">`;
 const tumGecmis=[...konser.filter(k=>gunu(k)<bugun).map(k=>[k.gun,'',k.sehir,k.ulke,k.salon,'']),...gecmis].sort((a,b)=>b[0].localeCompare(a[0]));

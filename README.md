@@ -14,7 +14,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `acilis/` içindeki sürümler: `-av1` (Chrome, Firefox, yeni iPhone), `-hevc` (AV1 açamayan iPhone ve Mac), eki olmayan garaj ve `-hafif` dosyaları H.264 (herkes). `-hafif` olanlar 720p; yavaş bağlantı ve küçük ekran için. Seçim `acilis.js` içindeki `secenek`'te. Yeni video koyarken bütün sürümleri birlikte değiştir.
 - Üye kartları direksiyon sahnesinde döner. `photos/neon/`: parlaması resme işlenmiş kart yüzleri; telefonda canlı filtre çalıştırmamak için.
 - `yonetim.html`: duvar mesajlarını onaylama ve önerileri okuma. Şifresi Supabase'deki `manifest_ayar` tablosunda durur, bu depoya yazılmaz.
-- `takvim/`: konserlerin takvim dosyaları. `site.js` içindeki `konser` listesi değişirse bunlar da değişmeli.
+- `takvim/`: konserlerin takvim dosyaları. `site.js` içindeki `konser` listesi değişirse bunlar da değişmeli. Listede `konuk` alanı olan satır turne konseri değildir: turne haritasına, kasete ve durak sayısına girmez, "Ben de geliyorum" ve şehir rehberi göstermez.
 - `veritabani/002-onay-ve-oylamalar.sql`: onay, katılım, setlist ve düello için ikinci veritabanı adımı.
 
 ## Neon tünel sürümü (25 Aralık 2026)
