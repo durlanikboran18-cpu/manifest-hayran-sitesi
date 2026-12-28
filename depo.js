@@ -23,7 +23,11 @@ window.DEPO={
  uyelikAcik:true,
  // false yapılırsa konser defteri gizlenir (tablosu: veritabani/007-konser-defteri.sql)
  defterAcik:true,
+ // false yapılırsa konser videoları gizlenir (veritabani/011-konser-videolari.sql ve veritabani/video-islevi)
+ videoAcik:false,
  uye:istek,
+ // Video işlevi: yükleme ve izleme bağlantılarını verir
+ video:async(is,v)=>{const r=await fetch(`${ADRES}/functions/v1/video`,{method:'POST',headers:{apikey:ANAHTAR,'Content-Type':'application/json'},body:JSON.stringify({is,...v})});if(!r.ok)throw Error(r.status);return r.json()},
  cagir,
  kimlik:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(gizli)).then(hex),
  benim:async t=>{const id=await DEPO.kimlik();return(await oku(t)).find(d=>d.id===id)?.veri},

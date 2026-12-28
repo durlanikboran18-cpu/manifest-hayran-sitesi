@@ -33,6 +33,7 @@ li{background:var(--yuzey);border-radius:22px;padding:18px 20px;overflow-wrap:an
 li p{white-space:pre-line;font-size:18px}li small{display:block;font-size:15px;font-weight:600;margin:6px 0 12px}
 li div,.ust{display:flex;flex-wrap:wrap;gap:8px}
 #durum{font-weight:600;min-height:1.6em;margin-top:14px}
+li video{display:block;width:100%;max-height:70vh;border-radius:14px;background:#000;margin-bottom:12px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -42,6 +43,8 @@ li div,.ust{display:flex;flex-wrap:wrap;gap:8px}
 <form id="giris"><label for="sifre">Yönetim şifresi<input id="sifre" type="password" autocomplete="current-password" required></label><button class="ana">Gir</button></form>
 <div id="ic" hidden>
 <div class="ust"><button id="yenile" type="button">Yenile</button><button id="cik" type="button">Çıkış yap</button><a href="./" style="align-self:center;margin-left:8px;color:inherit;font-weight:600">Siteye dön</a></div>
+<h2 id="b-video">Onay bekleyen konser videoları</h2><p id="video-alan" style="margin-bottom:12px"></p><ul id="video-bekleyen"></ul>
+<h2>Yayındaki konser videoları</h2><ul id="video-yayin"></ul>
 <h2 id="b-yazi">Onay bekleyen blog yazıları</h2><ul id="yazi-bekleyen"></ul>
 <h2>Yayındaki blog yazıları</h2><ul id="yazi-yayin"></ul>
 <h2 id="b-bekleyen">Onay bekleyen mesajlar</h2><ul id="bekleyen"></ul>

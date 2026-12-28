@@ -110,3 +110,11 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 - `depo.js` içindeki `gizli` listesi: listedeki sayfa menüden, aramadan, ana sayfadan ve oyunlardan kalkar, adresi de ana sayfayı açar. Şu an `galeri` ve `kimsoyluyor` gizli. Yeniden açmak için adı listeden silmek yeter.
 - Galeriye fotoğraf eklemek yukarıdaki "Karanlık oda" bölümünde anlatılıyor. "Kim söylüyor?" bölümlerinin söyleyenleri `icerik.js` içindeki `parca` listesinde `b` alanındadır.
+
+## Konser videoları (28 Aralık 2026, durduruldu, yayında değil)
+
+- Bu dal (`konser-videolari`) yarım kaldı: kod yazıldı ama hiç çalıştırılıp denenmedi. Veritabanı dosyası ve işlev canlıya kurulmadı. `depo.js` içinde `videoAcik:false`.
+- `videolar.js`, `videolar.css`: `#videolar` ve `#video-<konser günü>` sayfaları. `video-temiz.js`: konum ve cihaz bilgisini siler, görüntüye dokunmaz. Yönetimdeki onay `yonetim.js` içinde.
+- `veritabani/011-konser-videolari.sql`: tablo, sınırlar (dosya 1 GB, üye 3 GB, toplam 9,5 GB; yarım yüklemeler de sayılır) ve silinen dosyaların çöp listesi.
+- `veritabani/video-islevi/index.ts`: Supabase işlevi. S3 uyumlu özel depoya süreli bağlantı üretir. Gizli ayarları dosyanın başında yazar.
+- Devam ederken: önce yerelde dene (ffmpeg ile görüntü verisinin aynı kaldığı, konumun silindiği, yükleme, onay, silme), sonra depoyu aç (CORS'ta PUT ve GET izni), `index.html` ve `yonetim.html` güvenlik kurallarına deponun adresini ekle (connect-src, img-src, media-src), aydınlatma metnindeki depo adını seçilen depoya göre düzelt.

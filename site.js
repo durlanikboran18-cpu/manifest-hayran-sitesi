@@ -126,7 +126,7 @@ const remiks=[
 // Soru eklemek için ilgili kategorinin sorular listesine satır ekle: [soru, doğru cevap, [üç yanlış], açıklama]
 // Her oyunda 10 soru gelir, önce çözülmemiş olanlar. Soru ve cevaplar düz metindir.
 const gizli=DEPO.gizli||[];
-const sayfalar=['harita','kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist','haftanin',...DEPO.defterAcik?['anilar']:[]].filter(s=>!gizli.includes(s));
+const sayfalar=['harita','kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist','haftanin',...DEPO.defterAcik?['anilar']:[],...DEPO.uyelikAcik&&DEPO.videoAcik?['videolar']:[]].filter(s=>!gizli.includes(s));
 // Galeri gizliyken hikâyedeki ve Big5 sayfasındaki albüm düğmeleri de kalkar
 if(gizli.includes('galeri')){document.querySelectorAll('a[href^="#album-"]').forEach(a=>a.remove());for(const d of ICERIK.durak)if(d.git?.startsWith('#album-'))delete d.git}
 gizli.forEach(s=>document.querySelectorAll(`a[href="#${s}"]`).forEach(a=>(a.closest('li')||a).remove()));
@@ -446,7 +446,7 @@ const veriCiz=()=>{
  $('dogum').innerHTML=`<img src="photos/${ilk[0].k.id}.webp" width="740" height="1190" loading="lazy" decoding="async" alt=""><div><h3>${t(ilk[0].kalan?'Sıradaki doğum günü':'Bugün doğum günü')}: <a href="#${ilk[0].k.id}">${ilk[0].k.ad}</a></h3><p class="big">${ilk[0].kalan?adet(ilk[0].kalan,'gün'):t('İyi ki doğdun!')}</p><p>${t('{0}, {1} yaşına giriyor.',gm(ilk[0].d),ilk[0].yas)}</p><ul>${dg.slice(1).map(d=>`<li><b>${d.k.ad.split(' ')[0]}</b> ${gm(d.d)}</li>`).join('')}</ul></div>`;
  turne.ciz();
  $('rehberlist').innerHTML=sirada.filter(k=>rehber[k.gun]).map(k=>{const h=rehber[k.gun];return`<article data-ad="r${k.gun}"><div class="bas" style="--c:${k.c};--t:${k.t}"><h2>${t(k.sehir)}</h2><p><b>${yaz(k,{day:'numeric',month:'long',weekday:'long'})}</b></p><p>${k.salon}</p><p>${k.saat?t(k.saat):''}</p></div><dl>${[['Ulaşım',h.yol],['Çanta',h.canta],['Bil diye',h.ek],['Adres',h.adres]].map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}<div class="son">${h.site.map(([a,l])=>`<a href="${l}" target="_blank" rel="noopener">${t('{0}: salonun sayfası',t(a))}</a>`).join('')}</div></dl></article>`}).join('')||`<p>${t('Şu an duyurulmuş yeni bir konser yok.')}</p>`;
- $('gecmis').innerHTML=[...new Set(tumGecmis.map(g=>g[0].slice(0,4)))].map(y=>`<h3>${y}</h3><ul>${tumGecmis.filter(g=>g[0].startsWith(y)).map(g=>`<li data-ad="${g[0]}"><time datetime="${g[0]}">${aralik(g)}</time><b>${t(g[2])}</b><span>${t(g[4])}, ${t(g[3])}${g[5]?`. ${t(g[5])}`:''}</span></li>`).join('')}</ul>`).join('');
+ $('gecmis').innerHTML=[...new Set(tumGecmis.map(g=>g[0].slice(0,4)))].map(y=>`<h3>${y}</h3><ul>${tumGecmis.filter(g=>g[0].startsWith(y)).map(g=>`<li data-ad="${g[0]}"><time datetime="${g[0]}">${aralik(g)}</time><b>${t(g[2])}</b><span>${t(g[4])}, ${t(g[3])}${g[5]?`. ${t(g[5])}`:''}</span>${sayfalar.includes('videolar')?`<a class="vd-ekle" href="#video-${g[0]}" data-vd="${g[0]}"></a>`:''}</li>`).join('')}</ul>`).join('');
  $('kalan').hidden=!sirada[0];
  if(sirada[0])$('kalan').innerHTML=`${t('Sıradaki konser: {0}',t(sirada[0].sehir))}<b>${kac?adet(kac,'gün'):t('Bugün')}</b>${kac?t('kaldı'):''}`;
  $('src').innerHTML=kaynak.map(k=>`<a href="${k[1]}">${k[0]}</a>`).join('');
@@ -834,7 +834,7 @@ const araDizin=()=>[
  ...tumGecmis.map(g=>({tur:'Geçmiş konser',ad:t(g[2]),alt:`${aralik(g)} ${g[0].slice(0,4)}, ${t(g[4])}`,l:'biletler',h:g[0],ek:`${g[2]} ${g[3]} ${t(g[3])} ${g[5]} ${t(g[5])}`})),
  ...(gizli.includes('galeri')?[]:ICERIK.album).map(a=>({tur:'Albüm',ad:t(a.ad),alt:t(a.yer),l:'album-'+a.id,ek:`${a.ad} ${a.yer} ${a.v.map(v=>t(v[1])).join(' ')} foto video`})),
  ...haberler.map(n=>({tur:'Haber',ad:t(n[1]),alt:yaz({gun:n[0]},{day:'numeric',month:'long',year:'numeric'}),l:'haberler',h:n[1],ek:`${n[1]} ${n[2]} ${t(n[2])}`})),
- ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Kart koleksiyonu','koleksiyon'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın şarkısı','haftanin'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Hayran haritası','harita'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Işık çubuğu','isik.html'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[...DEPO.defterAcik?[['Konser defteri','anilar']]:[],['Blog','blog'],['Hesabım','hesap']]:[]].filter(x=>!gizli.includes(x[1])).map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
+ ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Kart koleksiyonu','koleksiyon'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın şarkısı','haftanin'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Hayran haritası','harita'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Işık çubuğu','isik.html'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[...DEPO.defterAcik?[['Konser defteri','anilar']]:[],...DEPO.videoAcik?[['Konser videoları','videolar']]:[],['Blog','blog'],['Hesabım','hesap']]:[]].filter(x=>!gizli.includes(x[1])).map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
 let araSon=[];
 const araCiz=()=>{
  const k=sade($('ara-k').value).split(/\s+/).filter(Boolean);
@@ -866,7 +866,7 @@ let sarki=null;
 const SGRUP=[['Tekliler',tekli],['Manifestival',album],['Remiksler',remiks]];
 let yerler={},simdiki='ana',anadan=0,donuyor=false;
 const ac=ilk=>{
- const ham=location.hash.slice(1),alb=ham.startsWith('album-')?ham.slice(6):'',id=alb?'galeri':ham,n=kizlar.findIndex(k=>k.id===id),k=kizlar[n],u=$('uye');
+ const ham=location.hash.slice(1),alb=ham.startsWith('album-')?ham.slice(6):'',id=alb?'galeri':ham.startsWith('video-')?'videolar':ham,n=kizlar.findIndex(k=>k.id===id),k=kizlar[n],u=$('uye');
  const say=sayfalar.includes(id)&&$(id);
  const yeni=say?location.hash:k?'uye':'ana',kal=!ilk&&(donuyor||history.state?.gorulen)?yerler[yeni]:undefined;
  if(!ilk&&simdiki!==yeni)yerler[simdiki]=scrollY;
@@ -878,6 +878,7 @@ const ac=ilk=>{
  if(onceki==='test'&&id!=='test'){tst=[];testCiz()}
  if(onceki==='sureli'&&id!=='sureli')surBitir();
  if(id==='galeri'&&alb!==albumId){albumId=alb;galeriCiz()}
+ if(id==='videolar')videolar?.ac(ham.slice(6));
  if(id==='gunun')gunCiz();
  if(id==='sureli'&&!sur)surCiz();
  if(id==='rozetler')rozetCiz();
@@ -888,7 +889,7 @@ const ac=ilk=>{
  $('ana').hidden=!!(k||say);u.hidden=!k;if(!k)DUNYA.birak();if(yeni==='ana')atari.ciz();
  for(const s of sayfalar)$(s).hidden=s!==id;
  if(id==='haftanin'||id==='sarkilar'){haftanin.ciz();haftanin.yenile()}
- document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin'].includes(id)?'oyunlar':['rehber','anilar'].includes(id)?'biletler':id==='harita'?'hayranlar':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin'].includes(id)?'oyunlar':['rehber','anilar','videolar'].includes(id)?'biletler':id==='harita'?'hayranlar':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(say){scrollTo({top:kal||0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef&&id==='sarkilar'&&sarki.bul(hedef)){hedef='';say.querySelector('h1').focus({preventScroll:true})}else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
  if(!k){if(kal!==undefined)scrollTo({top:kal,behavior:'instant'});else if(id==='ana')scrollTo({top:0,behavior:'instant'});else if(id&&$(id))$(id).scrollIntoView({behavior:'instant'});return}
  uyeCiz(k,n);EFEKT.ciz();
@@ -901,7 +902,7 @@ const dilUygula=()=>{
  sabit.forEach(f=>f());veriCiz();koleksiyon.ciz();ciz();testCiz();gunCiz();surCiz();rozetCiz();araCiz();haf.k.forEach((_,i)=>hafKart(i));
  for(const[el,p]of canli)el.isConnected?yz(el,...p):canli.delete(el);
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
- katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();kaset.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();atari.ciz();uyelik?.ciz();anilar&&anilar.ciz();
+ katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();kaset.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();atari.ciz();uyelik?.ciz();anilar&&anilar.ciz();videolar&&videolar.ciz();
  const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);
  EFEKT.ciz();
 };
@@ -914,7 +915,10 @@ const tunel=TUNEL($('hikaye'),ICERIK.durak,t);
 const kaset=KASET({$,t,konser,sarkilar:SGRUP.flatMap(([,l])=>l),sarkiAc:ad=>{hedef=ad;location.hash='sarkilar'}});
 // Üyelik veritabanı kurulana kadar blog ve hesap görünmez, konser işaretleri eski yoldan sürer
 const uyelik=DEPO.uyelikAcik?UYELIK({$,t,yerel,dil:()=>dil,adet,rozetBak,sakla}):null;
-const anilar=uyelik&&DEPO.defterAcik&&ANILAR({$,t,yerel,dil:()=>dil,adet,aralik,konserler:[...konser.filter(k=>+gunu(k)===+bugun).map(k=>[k.gun,'',k.sehir,k.ulke,k.salon,'']),...tumGecmis],neon:ICERIK.neon,uyelik,paylas,sakla,rozetBak});
+const yapilan=[...konser.filter(k=>+gunu(k)===+bugun).map(k=>[k.gun,'',k.sehir,k.ulke,k.salon,'']),...tumGecmis];
+const anilar=uyelik&&DEPO.defterAcik&&ANILAR({$,t,yerel,dil:()=>dil,adet,aralik,konserler:yapilan,neon:ICERIK.neon,uyelik,paylas,sakla,rozetBak});
+const videolar=uyelik&&DEPO.videoAcik&&VIDEOLAR({$,t,yerel,dil:()=>dil,adet,aralik,konserler:yapilan,neon:ICERIK.neon,uyelik});
+if(!videolar)document.querySelectorAll('[data-video]').forEach(e=>e.remove());
 if(!anilar)document.querySelectorAll('[data-defter]').forEach(e=>e.remove());
 if(!uyelik)document.querySelectorAll('[data-uyelik]').forEach(e=>e.remove());
 // Günlük kart koleksiyonu
@@ -929,7 +933,7 @@ EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>{tunel.renk?.(r);turne.renk()}});
 dilUygula();rozetBak(true);
 history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)donuyor=a.matches('.back,[data-don]')},true);
-const sayfaAdi=()=>{const h=location.hash.slice(1);return kizlar.some(k=>k.id===h)?h:h.startsWith('album-')?'galeri':sayfalar.includes(h)&&$(h)?h:'ana'};
+const sayfaAdi=()=>{const h=location.hash.slice(1);return kizlar.some(k=>k.id===h)?h:h.startsWith('album-')?'galeri':h.startsWith('video-')?'videolar':sayfalar.includes(h)&&$(h)?h:'ana'};
 addEventListener('hashchange',()=>EFEKT.gec(()=>ac(),sayfaAdi()));ac(true);EFEKT.basla(sayfaAdi());
 
 // Menü
