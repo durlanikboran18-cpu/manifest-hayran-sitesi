@@ -51,5 +51,6 @@ const kalite=(enCok,enAz,uygula)=>{
 
 // Boş zamanda sırayla yapılacak işler: her seferinde biri, kaydırma takılmasın
 const bosta=f=>(window.requestIdleCallback||(g=>setTimeout(g,40)))(f,{timeout:1500});
-window.AKICI={get hafif(){return hafif},kalite,bosta,oran:(ust,az)=>Math.min(hafif?az:ust,devicePixelRatio||1)};
+// gecis: sayfa perdesi açılırken doğru olur; WebGL tünelleri o üçte bir saniye son karelerinde bekler
+window.AKICI={gecis:false,get hafif(){return hafif},kalite,bosta,oran:(ust,az)=>Math.min(hafif?az:ust,devicePixelRatio||1)};
 }
