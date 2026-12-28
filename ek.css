@@ -92,7 +92,6 @@ header nav{gap:8px;overflow:visible}
 /* Kim söylüyor? */
 .sz-serit{display:flex;gap:3px;height:12px;width:100%}.sz-serit i{flex:1;border-radius:3px;background:#3b2f43}
 .sz-serit i.s{outline:3px solid #fff;outline-offset:2px}
-.sz-serit i.v{background:var(--c)}.sz-serit i.h{background:repeating-linear-gradient(135deg,#5a4a64 0 3px,#2b2031 3px 6px)}
 .soru>.sz-serit{height:26px;margin:22px 0}
 #sozalan button:not(.dugme){width:auto;height:auto;display:block;text-align:start;font:600 17px/1.4 Figtree,sans-serif;color:#fff}
 #sozalan .sz-karisik{width:100%;padding:clamp(22px,3vw,36px);border-radius:6px 34px 6px 34px;background:linear-gradient(100deg,#93d321,#3f97ff 24%,#9d66ff 44%,#ff8dec 62%,#ff4053 80%,#f3d021);color:#12060d}
@@ -112,8 +111,6 @@ header nav{gap:8px;overflow:visible}
 #sozalan .sz-kizlar .dogru{border-color:var(--c);opacity:1;cursor:default}.sz-kizlar .dogru span{background:var(--c);color:#12060d}
 #sozalan .sz-kizlar .yanlis{border:4px dashed #fff;transform:none}#sozalan .sz-kizlar .solgun img{opacity:.35}
 .sz-renk{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700}.sz-renk li:before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin-right:7px;vertical-align:-1px}
-.sz-harita{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
-.sz-harita li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center}
 
 /* Big5 günlüğü */
 .gunluk{list-style:none;margin:0;padding:0;position:relative}
@@ -172,7 +169,7 @@ header nav{gap:8px;overflow:visible}
  .tn-nokta button{width:19px}.tn-gec{display:none}
  .tunel{height:calc(var(--durak)*66svh)}
  .kardes{gap:10px}.kardes a{gap:10px;min-height:76px;padding:8px!important}.kardes img{width:44px;height:58px;border-radius:10px}.kardes svg{display:none}
- .sz-kizlar{grid-template-columns:repeat(3,minmax(0,1fr))}.sz-harita{grid-template-columns:minmax(0,1fr)}
+ .sz-kizlar{grid-template-columns:repeat(3,minmax(0,1fr))}
  .gunluk:before{left:9px}.gunluk li,.gunluk li:nth-child(even){width:auto;margin:0 0 14px 34px;padding:18px 20px}.gunluk li:after,.gunluk li:nth-child(even):after{left:-37px;right:auto;top:24px;width:18px;height:18px}
  .uclu,.blogikili,.videolar{grid-template-columns:minmax(0,1fr)}#blogyaz{position:static;order:-1}
 }

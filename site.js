@@ -866,7 +866,6 @@ const uyeCiz=(k,n)=>{
  u.innerHTML=`<div class="nd-film">${DUNYA.sahne}<div class="nd-akis"><section class="nd-giris in"><a class="back" href="#kizlar">${t('Tüm kızlara dön')}</a><div class="nd-yan">${DUNYA.ad(k)}<p class="role">${t(k.rol)}</p></div><div class="sol"><span class="holo">${pic(k)}</span><button type="button" class="dugme" data-boya="${k.id}"></button></div><p class="text">${t(k.yazi)}</p></section>
  <ol class="nd-hikaye">${ICERIK.bio[k.id].map(([b,y])=>`<li class="nd-bolum"><div><h2>${t(b)}</h2><p>${t(y)}</p></div></li>`).join('')}</ol></div></div>
  <div class="in"><div class="bioek nd-son"><h2>${t('Kısaca')}</h2><dl class="nd-jenerik">${Object.entries(k.bilgi).map(b=>`<div><dt>${t(b[0])}</dt><dd>${t(b[1])}</dd></div>`).join('')}</dl></div>
- <div class="bioek"><h2>${t('Şarkılarda onun sesi')}</h2><p>${t('Her çizgi bir şarkı. Renkli parçalarda {0} öne çıkıyor, taralı parçaları hep birlikte söylüyorlar.',k.ad.split(' ')[0])}</p>${soz.harita(n)}${gizli.includes('kimsoyluyor')?'':`<a class="dugme ikinci" style="margin-top:24px" href="#kimsoyluyor">${t('Kim söylüyor? oyununu oyna')}</a>`}</div>
  <nav class="kardes" aria-label="${t('Diğer üyeler')}">${yan(o,'Önceki üye','m14 5-7 7 7 7')}${yan(s,'Sonraki üye','m10 5 7 7-7 7')}</nav></div>`;
  DUNYA.kur(u.querySelector('.nd-film'),n);
 };
@@ -930,7 +929,7 @@ if(!uyelik)document.querySelectorAll('[data-uyelik]').forEach(e=>e.remove());
 const koleksiyon=KOLEKSIYON({$,t,kizlar,sakla,yerel,dil:()=>dil,bugunTR,rozetBak:()=>rozetBak(),paylas});
 // Oyunlar atari salonu: makinelerin ışıklı satırındaki rekorlar
 const atari=ATARI({$,t,skorlar:()=>{
- const q=Math.max(0,...quiz.map(q=>+enIyi(q.id)||0)),kv=KOLEKSIYON.oku(),g=js('gunun'),sz=Object.keys(js('soz-rekor')).length,kr=+sakla('kart-rekor')||0,sr=+sakla('sureli-rekor')||0,rz=js('rozetler'),rn=rozet.filter(r=>rz[r.id]).length;
+ const q=Math.max(0,...quiz.map(q=>+enIyi(q.id)||0)),kv=KOLEKSIYON.oku(),g=js('gunun'),sz=Object.keys(js('soz-rekor2')).length,kr=+sakla('kart-rekor')||0,sr=+sakla('sureli-rekor')||0,rz=js('rozetler'),rn=rozet.filter(r=>rz[r.id]).length;
  return{quiz:q&&t('Rekor: {0}',q+'/10'),koleksiyon:kv.gun===bugunTR()&&t('Albümün: {0} / {1}',Object.keys(kv.k).length,24),kimsoyluyor:sz&&t('Bitirdiğin şarkı: {0} / {1}',sz,ICERIK.parca.length),
   kartlar:kr&&t('En iyi: {0} hamle',kr),sureli:sr&&t('Rekor: {0}',sr),gunun:g.gun===bugunTR()&&t('Serim: {0}',adet(+g.seri||1,'gün')),rozetler:rn&&t('Sende: {0} / {1}',rn,rozet.length)};
 }});

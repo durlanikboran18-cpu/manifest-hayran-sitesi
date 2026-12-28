@@ -3,21 +3,22 @@
 window.SOZ=({$,t,adet,kizlar,sakla,kar,paylas,bitince})=>{
 const P=window.ICERIK.parca,HARF='SHLMZE',BOL={G:'Giriş',B:'Bölüm',O:'Ön nakarat',N:'Nakarat',A:'Arka nakarat',K:'Köprü',C:'Çıkış'};
 const RENK=window.ICERIK.neon;
+// Nakaratlar sorulmaz: aynı nakaratı şarkının başka yerinde başka üye söyleyebiliyor.
 // "G:HL" -> {ad, kim:[1,2], hep, sor}. Aynı türden birden çok bölüm varsa numara alır
-const coz=p=>{const l=p.b.split(' ').map(x=>x.split(':')),z=p.z.split(' '),say={};return l.map(([k,s],i)=>{say[k]=(say[k]||0)+1;const kim=[...HARF].flatMap((h,i)=>s.includes(h)?[i]:[]),hep=s.includes('*');return{k,no:l.filter(x=>x[0]===k).length>1?say[k]:0,kim:hep&&!kim.length?[0,1,2,3,4,5]:kim,hep,z:z[i]==='-'?null:z[i].split('-'),sor:kim.length>0&&s!=='*'&&s[0]!=='?'&&z[i]!=='-'}})};
+const coz=p=>{const l=p.b.split(' ').map(x=>x.split(':')),z=p.z.split(' '),say={};return l.map(([k,s],i)=>{say[k]=(say[k]||0)+1;const kim=[...HARF].flatMap((h,i)=>s.includes(h)?[i]:[]),hep=s.includes('*');return{k,no:l.filter(x=>x[0]===k).length>1?say[k]:0,kim:hep&&!kim.length?[0,1,2,3,4,5]:kim,hep,z:z[i]==='-'?null:z[i].split('-'),sor:k!=='N'&&kim.length>0&&s!=='*'&&s[0]!=='?'&&z[i]!=='-'}})};
 const bolAd=b=>b.no?t('{0}. {1}',b.no,t(BOL[b.k]).toLocaleLowerCase(document.documentElement.lang)):t(BOL[b.k]);
 const sarkilar=P.map(p=>({...p,l:coz(p)}));
-const rekor=()=>{try{return JSON.parse(sakla('soz-rekor'))||{}}catch{return{}}};
+const rekor=()=>{try{return JSON.parse(sakla('soz-rekor2'))||{}}catch{return{}}};
 const boya=k=>k.length?`linear-gradient(90deg,${k.map((i,n)=>`${RENK[i]} ${n*100/k.length}% ${(n+1)*100/k.length}%`).join(',')})`:'none';
 let o=null;
 const basla=i=>{const adim=i<0?kar(sarkilar.flatMap((p,s)=>p.l.flatMap((b,n)=>b.sor?[[s,n]]:[]))).slice(0,10):sarkilar[i].l.flatMap((b,n)=>b.sor?[[i,n]]:[]);o={i,adim,n:0,sec:new Set,sonuc:[]};ciz(true)};
-const serit=(p,l,simdi)=>`<div class="sz-serit" aria-hidden="true">${p.l.map((b,n)=>{const j=l.findIndex(a=>a[1]===n),acik=b.sor?j>=0&&j<o.sonuc.length:true;return`<i class="${n===simdi?'s':''}" style="${acik&&b.kim.length&&(b.sor||b.hep)?'background:'+boya(b.kim):''}"></i>`}).join('')}</div>`;
+const serit=(p,l,simdi)=>`<div class="sz-serit" aria-hidden="true">${p.l.map((b,n)=>{const j=l.findIndex(a=>a[1]===n),acik=b.sor?j>=0&&j<o.sonuc.length:true;return`<i class="${n===simdi?'s':''}" style="${acik&&b.kim.length&&(b.sor||b.hep&&b.k!=='N')?'background:'+boya(b.kim):''}"></i>`}).join('')}</div>`;
 const ciz=(odak,k=$('sozalan'))=>{
  if(!o){const r=rekor();
   k.innerHTML=`<button type="button" class="sz-karisik" data-i="-1"><b>${t('Rastgele 10 bölüm')}</b><span>${t('Bas, bütün şarkılardan rastgele bir bölüm çalsın. Kim söylüyor, bil.')}</span></button><h2 class="sz-b">${t('Ya da bir şarkı seç')}</h2><div class="sz-liste">${sarkilar.map((p,i)=>{const n=p.l.filter(b=>b.sor).length;return`<button type="button" data-i="${i}"><b>${p.ad}</b><span class="sz-serit" aria-hidden="true">${p.l.map(b=>`<i></i>`).join('')}</span><span>${r[p.ad]!==undefined?t('En iyi: {0} / {1}',r[p.ad],n):adet(n,'bölüm')}</span></button>`}).join('')}</div><p class="not">${t('Ses, grubun YouTube’daki resmî kayıtlarından çalınır. Kimin söylediği hayranların etiketlerinden derlendi ve renk kodlu videolarla karşılaştırıldı. Yanlış gördüğünü öneri sayfasından yaz.')}</p>`;
  }else if(o.n>=o.adim.length){
   const d=o.sonuc.filter(Boolean).length,n=o.adim.length,ad=o.i<0?t('Karışık'):sarkilar[o.i].ad;
-  if(o.i>=0){const r=rekor();if(!(r[ad]>=d)){r[ad]=d;sakla('soz-rekor',JSON.stringify(r))}}
+  if(o.i>=0){const r=rekor();if(!(r[ad]>=d)){r[ad]=d;sakla('soz-rekor2',JSON.stringify(r))}}
   sakla('soz-bitti',1);bitince();
   k.innerHTML=`<div class="soru"><h2 tabindex="-1">${t('{0}: sonucun',ad)}</h2><div class="puan">${d}/${n}</div>${o.i>=0?serit(sarkilar[o.i],o.adim,-1)+renkler():''}<p style="margin-top:18px">${t(d===n?'Her sesi tanıdın, kulağın çok iyi.':d>=n/2?'Güzel. Şarkıyı bir kez daha dinle, hepsini bilirsin.':'Renk kodlu videoyu izleyip tekrar dene.')}</p><div class="sonuc" style="justify-content:flex-start"><button type="button" class="dugme" data-i="${o.i}">${t('Yeniden oyna')}</button><button type="button" class="dugme ikinci" data-don>${t('Şarkılara dön')}</button><button type="button" class="dugme ikinci" data-kart>${t('Paylaşım kartı yap')}</button>${dinle(sarkilar[o.i])}</div></div>`;
  }else{
@@ -50,7 +51,5 @@ $('sozalan').onclick=e=>{
   const yc=y.querySelector('.sz-cal'),ls=[...yc.parentElement.children],yer=ls.indexOf(yc);[...q.children].forEach(e=>e!==cal&&e.remove());cal.before(...ls.slice(0,yer));cal.after(...ls.slice(yer+1));k.querySelector('[data-ileri]').focus({preventScroll:true})}
  else if('ileri'in v){o.n++;o.sec=new Set;ciz(true)}
 };
-// Üye sayfasında: üyenin sesinin şarkılardaki yeri
-const harita=n=>`<ul class="sz-harita" style="--c:${RENK[n]}">${sarkilar.filter(p=>p.l.some(b=>b.kim.includes(n)&&!b.hep)).map(p=>`<li><b>${p.ad}</b><span class="sz-serit" role="img" aria-label="${p.l.filter(b=>b.kim.includes(n)&&!b.hep).map(bolAd).join(', ')}">${p.l.map(b=>`<i class="${b.kim.includes(n)&&!b.hep?'v':b.hep?'h':''}"></i>`).join('')}</span></li>`).join('')}</ul>`;
-return{ciz,harita};
+return{ciz};
 };

@@ -24,7 +24,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `sarki-tunel.js`, `sarki-kapak.js`, `sarki-tunel.css`: şarkılar sayfası. Kapaklar tünelde gelir, seçilenin plağı çıkıp döner; aynı şarkılar liste olarak da açılır. Şarkılar ve bağlantılar `site.js` içindeki `tekli`, `album` ve `remiks` listelerinden okunur, kapakların çizimi ve renkleri `sarki-kapak.js` içinde. Gerçek kapaklar siteye kopyalanmaz, `kapak` alanındaki resmî YouTube kaydından gösterilir. `sarki-tunel.js` başındaki `GERCEK` false yapılırsa hepsi çizimlere döner.
 - `haftanin.js`, `haftanin.css`, `veritabani/005-haftanin-sarkisi.sql`: haftanın şarkısı oylaması (`#haftanin`) ve çevirileri. Hafta pazartesi 00.00'da (Türkiye) değişir. Kazanan, `sarki-tunel.js` içinde girişteki ilk yere konur; kazanan yoksa orada oylamaya çağıran kapak durur. Düellodan ayrıdır.
 - `koleksiyon.js`, `koleksiyon-kart.js`, `koleksiyon.css`: günlük kart koleksiyonu (#koleksiyon) ve ana sayfadaki şeridi. Kayıt yalnız tarayıcıda (`kartlarim`). 24 kartın çizimi kod içinde, fotoğraf yok; çıkma oranları `koleksiyon.js` içinde `YENI` ve `PARLAK`.
-- `soz.js`: "Kim söylüyor?" oyunu ve üye sayfasındaki ses haritası.
+- `soz.js`: "Kim söylüyor?" oyunu. Nakaratlar (N) sorulmaz.
 - `uyelik.js`: giriş, blog ve girişli konser işaretleme. `depo.js` içindeki `uyelikAcik` true olana kadar görünmez. Önce `veritabani/003-uyelik-blog.sql` çalıştırılmalı.
 - Sayfada satır içi betik yok; `index.html` başındaki içerik güvenlik kuralı yalnız sitenin kendi betiklerine izin verir.
 - `demo-bilet.html`, `demo-bilet.js`, `demo-bilet-veri.js`, `jsqr.js`: bilet okutmalı mesajlaşmanın demosu. Menüde yer almaz, ağ isteği yapmaz. `jsqr.js` dışarıdan alındı (Apache-2.0).
