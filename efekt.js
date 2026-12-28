@@ -14,7 +14,8 @@ const sakin=()=>azalt.matches||kapali;
 const renk=()=>uye?NEON[UYE.indexOf(uye)]:PEMBE;
 const ekle=(ad,ana=document.body)=>{const e=document.createElement('div');e.className=ad;e.setAttribute('aria-hidden','true');ana.append(e);return e};
 
-// ---- Vites geçişi: iki koyu perde kapanır, sayfa arkada değişir, perdeler ayrılır. Toplam 0,45 saniye. ----
+// ---- Vites geçişi: iki koyu perde kapanır, sayfa arkada değişir, perdeler ayrılır. ----
+// Yeni sayfanın ağır ilk çizimi (harita, tünel, neon dünya) perde kapalıyken biter; perde ancak kareler düzelince açılır.
 const KAPAN=120,ACIL=330;
 let perde=null,perdeIm='',kapaniyor=false,simdi=null,bekleyen=null;
 const perdeKur=()=>{
@@ -36,25 +37,36 @@ const perdeKur=()=>{
 };
 const bosta=f=>(window.requestIdleCallback||(g=>setTimeout(g,300)))(f);
 const YER=['translateY(-68%)','translateY(68%)'];
-let acilan=[];
+let acilan=[],hazirlik=null;
+// En az dört kare (görünürlük gözcüleri ve ilk çizimler o sırada çalışır), sonra arka arkaya iki düzgün kare. en çok 0,4 saniye
+const duzelince=f=>{
+ const h={n:0,iyi:0,bitti:false},bit=()=>{if(h.bitti)return;h.bitti=true;clearTimeout(son);hazirlik=null;f()},son=setTimeout(bit,700);let once=performance.now(),bas=once;
+ h.bastan=()=>{h.n=h.iyi=0;bas=performance.now()};
+ const k=()=>{if(h.bitti)return;const z=performance.now(),d=z-once;once=z;h.n++;h.iyi=d<40?h.iyi+1:0;if(h.n>=4&&h.iyi>=2||z-bas>400)bit();else requestAnimationFrame(k)};
+ hazirlik=h;requestAnimationFrame(k)};
 const gec=(yap,ad)=>{
  const ayni=ad===simdi,ucuyor=document.querySelector('.ucan');simdi=ad;
  if(kapaniyor){bekleyen=yap;return}
+ // Perde kapalı beklerken başka sayfaya basıldıysa sayfa hemen değişir, bekleme baştan sayılır
+ if(hazirlik){hazirlik.bastan();yap();return}
  if(ayni||ucuyor||sakin()||document.hidden||!kok.animate){yap();if(!ayni)sayfa();return}
  perdeKur();bekleyen=yap;kapaniyor=true;const[a,b,c]=perde.t;
  // Önceki açılış bitmeden yeni sayfaya basıldıysa perdeler oldukları yerden kapanır
- const bas=[a,b].map((e,i)=>perde.k.hidden?YER[i]:getComputedStyle(e).transform);acilan.forEach(x=>x.cancel());perde.k.hidden=false;
+ const bas=[a,b].map((e,i)=>perde.k.hidden?YER[i]:getComputedStyle(e).transform);acilan.forEach(x=>x.cancel());AKICI.gecis=false;perde.k.hidden=false;
  const kap=[a,b].map((e,i)=>e.animate([{transform:bas[i]},{transform:'none'}],{duration:KAPAN,easing:'cubic-bezier(.5,0,.9,.6)',fill:'both'}));
  kap.push(c.animate([{transform:'scale(.25)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:KAPAN,easing:'ease-in',fill:'both'}));
  setTimeout(()=>{
   kapaniyor=false;
   try{bekleyen()}finally{
-   const o={duration:ACIL,easing:'cubic-bezier(.3,.7,.2,1)',fill:'both'};
+   // Beklerken ışık çizgileri akmayı sürdürür, ekran donmuş görünmez
+   const ak=c.animate([{transform:'scale(1)'},{transform:'scale(1.7)'}],{duration:700,easing:'linear',fill:'both'});
+   duzelince(()=>{AKICI.gecis=true;
+   const cb=getComputedStyle(c).transform,o={duration:ACIL,easing:'cubic-bezier(.3,.7,.2,1)',fill:'both'};
    acilan=[a,b].map((e,i)=>e.animate([{transform:'none'},{transform:YER[i]}],o));
-   acilan.push(c.animate([{transform:'scale(1)',opacity:1},{transform:'scale(3.4)',opacity:0}],{...o,easing:'cubic-bezier(.2,.5,.4,1)'}));
-   kap.forEach(x=>x.cancel());const bu=acilan;
-   bu[0].onfinish=()=>{if(bu!==acilan||kapaniyor)return;perde.k.hidden=true;bu.forEach(x=>x.cancel())};
-   sayfa();
+   acilan.push(c.animate([{transform:cb,opacity:1},{transform:'scale(3.4)',opacity:0}],{...o,easing:'cubic-bezier(.2,.5,.4,1)'}));
+   kap.forEach(x=>x.cancel());ak.cancel();const bu=acilan;
+   bu[0].onfinish=()=>{if(bu!==acilan||kapaniyor)return;AKICI.gecis=false;perde.k.hidden=true;bu.forEach(x=>x.cancel())};
+   sayfa()});
   }},KAPAN);
 };
 
