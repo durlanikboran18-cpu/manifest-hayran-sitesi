@@ -108,6 +108,7 @@ const hedef=()=>{const r=kok.getBoundingClientRect();return Math.min(1,Math.max(
 const goster=i=>{if(i===akt)return;akt=i;[...liste.children].forEach((e,j)=>{e.className=j===i?'on':j<i?'gecti':'';e.querySelector('a')?.setAttribute('tabindex',j===i?0:-1)});[...nokta.children].forEach((e,j)=>j===i?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'));tarih.textContent=t(duraklar[i].tarih)};
 const ciz=an=>{
  kare=0;if(!gorunur||kayip)return;
+ if(AKICI.gecis){son=0;kare=requestAnimationFrame(ciz);return}
  if(son)kalite.kare(an-son);const dt=son?Math.min(60,an-son):16;son=an;
  const f=hedef();s+=(f-s)*(1-Math.exp(-dt/150));if(Math.abs(f-s)<.0004)s=f;
  hiz+=(Math.min(1,Math.abs(s-once)/dt*420)-hiz)*(1-Math.exp(-dt/180));once=s;

@@ -219,7 +219,8 @@ const ciz=an=>{
  gl.useProgram(resim);gl.bindVertexArray(vaoR);
  for(const c of ciftler){nesne(c,0);const d=c.z-z,q=boy/2/d;alan.unshift({i:c.i,x:en/2+(c.x-kx)*FY*q,y:boy/2-((c.y-ky)*FY+yer*d)*q,r:c.a*FY*q,ac:c.ac})}
 };
-const tik=an=>{kare=0;if(!gorunur||kayip||!sahne.offsetHeight)return;const dt=son?Math.min(60,Math.max(1,an-son)):16;
+const tik=an=>{kare=0;if(!gorunur||kayip||!sahne.offsetHeight)return;if(AKICI.gecis){son=0;kare=requestAnimationFrame(tik);return}
+ const dt=son?Math.min(60,Math.max(1,an-son)):16;
  if(son)kalite.kare(an-son);
  son=an;adimla(dt,an);hazirla();ciz(an);kare=requestAnimationFrame(tik)};
 const uyan=()=>{if(!kare&&gorunur&&!document.hidden&&!kayip){son=0;kare=requestAnimationFrame(tik)}};
