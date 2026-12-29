@@ -27,12 +27,13 @@ const onay=(id,yazi,hedef,ad)=>`<div class="onaykutu"><label for="${id}"><input 
 const ciz=()=>{
  const k=$('hesapalan');
  if(kod){k.innerHTML=`<div class="form dar"><h2>${t('Kurtarma kodunu sakla')}</h2><p>${t('Şifreni unutursan hesabına yalnız bu kodla dönebilirsin. Ekran görüntüsünü al ya da bir yere yaz. Bir daha gösterilmez.')}</p><output class="kodkutu">${kod.match(/.{1,5}/g).join('-')}</output><button type="button" class="dugme" data-kod>${t('Sakladım, devam et')}</button></div>`;k.scrollIntoView({block:'center',behavior:'instant'});return}
- if(ben){k.innerHTML=`<div class="form dar"><h2></h2><p>${t(ben.yetiskin?'Hesabın 18 yaş üstü olarak kayıtlı.':'Hesabın 18 yaş altı olarak kayıtlı. Yazı yazabilir ve konser işaretleyebilirsin.')}</p><div class="islem"><a href="#blog">${t('Bloga git')}</a><a href="#biletler">${t('Konserlere git')}</a>${DEPO.defterAcik?`<a href="#anilar">${t('Konser defterim')}</a>`:''}<button type="button" data-cik>${t('Çıkış yap')}</button></div><details class="silme"><summary>${t('Hesabımı sil')}</summary><form id="silform"><p>${t(DEPO.defterAcik?'Hesabın, yazıların, konser işaretlerin ve konser defterin hemen ve kalıcı olarak silinir.':'Hesabın, yazıların ve konser işaretlerin hemen ve kalıcı olarak silinir.')}</p>${sifreAlan('h-sil','Şifren','current-password')}<button class="dugme">${t('Kalıcı olarak sil')}</button></form></details><p class="durum" role="status" id="h-durum"></p></div>`;
+ if(ben){k.innerHTML=`<div class="form dar"><h2></h2><p>${t(ben.yetiskin?'Hesabın 18 yaş üstü olarak kayıtlı.':'Hesabın 18 yaş altı olarak kayıtlı. Yazı yazabilir ve konser işaretleyebilirsin.')}</p><div class="islem"><a href="#blog">${t('Bloga git')}</a><a href="#biletler">${t('Konserlere git')}</a>${DEPO.defterAcik?`<a href="#anilar">${t('Konser defterim')}</a>`:''}<button type="button" data-cik>${t('Çıkış yap')}</button></div><details class="silme"><summary>${t('Hesabımı sil')}</summary><form id="silform"><p>${t(DEPO.defterAcik?'Hesabın, yazıların, konser işaretlerin ve konser defterin hemen ve kalıcı olarak silinir.':'Hesabın, yazıların ve konser işaretlerin hemen ve kalıcı olarak silinir.')}${window.LIGAD?' '+t('Lig puanların ve şampiyon kartların da silinir.'):''}</p>${sifreAlan('h-sil','Şifren','current-password')}<button class="dugme">${t('Kalıcı olarak sil')}</button></form></details><p class="durum" role="status" id="h-durum"></p></div>`;
   k.querySelector('h2').textContent=t('Merhaba {0}',ben.ad);
+  {const c=window.LIGAD?.sinif(ben.ad);if(c){const s=e_('p','','lg-plaka');s.innerHTML=window.LIGAD.adYaz(ben.ad,c);k.querySelector('h2').after(s)}}
   $('silform').onsubmit=e=>gonder(e,async()=>{await cagir('uye_sil',{p_jeton:jeton,p_sifre:$('h-sil').value});unut();ciz()});return}
  const y=new Date().getFullYear();
  k.innerHTML=`<div class="dar"><div class="sekme" role="group" aria-label="${t('Üyelik')}"><button type="button" data-kip="giris" aria-pressed="${kip==='giris'}">${t('Giriş yap')}</button><button type="button" data-kip="yeni" aria-pressed="${kip==='yeni'}">${t('Üye ol')}</button></div>
- <form class="form" id="hesapform">${alan('h-ad','Kullanıcı adı','maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"',kip==='yeni'?'Gerçek adını kullanma. Blogda bu ad görünür.':'')}
+ <form class="form" id="hesapform">${alan('h-ad','Kullanıcı adı','maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"',kip==='yeni'?'Blogda ve katılırsan ligde bu ad görünür. Gerçek adını kullanma.':'')}
  ${kip==='kurtar'?alan('h-kod','Kurtarma kodu','maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false"'):''}
  ${sifreAlan('h-sifre',kip==='kurtar'?'Yeni şifre':'Şifre',(kip==='giris'?'current':'new')+'-password',kip==='giris'?'':'En az 10 karakter. Başka sitede kullanmadığın bir şifre seç.')}
  ${kip==='giris'?'':sifreAlan('h-sifre2','Şifre tekrar','new-password')}
@@ -50,7 +51,7 @@ $('hesapalan').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if('kip'in b.dataset){kip=b.dataset.kip;ciz()}
  else if('kod'in b.dataset){kod='';ciz();if(donus){const d=donus;donus='';location.hash=d}}
  else if('cik'in b.dataset){const j=jeton;unut();ciz();window.DEPO.uye('cikis',{p_jeton:j}).catch(()=>{})}};
-const girisIste=d=>{donus=d;kip='giris';location.hash='hesap';ciz();$('h-durum').textContent=t('Devam etmek için giriş yap ya da üye ol.')};
+const girisIste=(d,k='giris')=>{donus=d;kip=k;location.hash='hesap';ciz();$('h-durum').textContent=t('Devam etmek için giriş yap ya da üye ol.')};
 
 // Blog. Yazıların hepsi textContent ile basılır, kullanıcı metni hiçbir yerde HTML olmaz
 const e_=(ad,s,sinif)=>{const x=document.createElement(ad);if(s)x.textContent=s;if(sinif)x.className=sinif;return x};
@@ -69,7 +70,7 @@ const listeCiz=()=>{
  if(!yazilar.length){l.replaceChildren(e_('p',t('Henüz yazı yok. İlk yazıyı sen yazabilirsin.')));return}
  l.replaceChildren(...yazilar.map(y=>{
   const a=e_('article','',acik===y.id?'acik':''),b=e_('h3'),u=e_('p','','kunye'),m=e_('p',acik===y.id||y.metin.length<=220?y.metin:y.metin.slice(0,200).trimEnd()+'…','govde'),d=e_('div','','islem');
-  b.textContent=y.baslik;u.textContent=[t(y.konu),y.ad||t('Anonim'),gun(y.zaman)].join(' · ');
+  b.textContent=y.baslik;{const c=y.ad&&window.LIGAD?.sinif(y.ad);if(c){const s=e_('span');s.innerHTML=window.LIGAD.adYaz(y.ad,c);u.append(t(y.konu)+' · ',s,' · '+gun(y.zaman))}else u.textContent=[t(y.konu),y.ad||t('Anonim'),gun(y.zaman)].join(' · ')}
   if(!y.onay)a.append(e_('span',t('Onay bekliyor'),'bekler'));
   a.append(b,u,m);
   if(y.metin.length>220){const o=e_('button',t(acik===y.id?'Kapat':'Devamını oku'));o.type='button';o.onclick=()=>{acik=acik===y.id?null:y.id;listeCiz()};d.append(o)}
@@ -87,5 +88,7 @@ $('bilet').addEventListener('click',async e=>{const b=e.target.closest('[data-ge
  const g=b.dataset.gel,v=!gelen.benim.includes(g);b.disabled=true;$('gdurum').textContent='';try{await cagir('gel',{p_jeton:jeton,p_konser:g,p_var:v});await gelYukle()}catch(x){hata($('gdurum'),x);gelCiz()}});
 
 (async()=>{if(jeton)try{ben=await window.DEPO.uye('ben',{p_jeton:jeton});if(!ben){jeton='';sakla('uye-jeton','')}}catch{}ustYaz();haberVer();ciz();blogYukle();gelYukle()})();
+// Şampiyonun adı çerçeveye girer ya da çıkar. Doldurulan form bozulmasın diye hesap sayfası yalnız girişliyken yenilenir
+document.addEventListener('ligdegisti',()=>{if(ben&&!kod&&!document.activeElement?.closest?.('#hesapalan'))ciz();if(yazilar)listeCiz()});
 return{ciz:()=>{ustYaz();ciz();blogCiz();gelCiz()},uye:()=>ben,cagir:(ad,v)=>cagir(ad,{p_jeton:jeton,...v}),girisIste,neden};
 };

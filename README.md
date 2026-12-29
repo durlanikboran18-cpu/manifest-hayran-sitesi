@@ -147,3 +147,13 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - Sorular `site.js` içindeki `quiz` listesinden gelir, veritabanına yalnız numaraları gider. Listeye soru eklemek yeterlidir; araya eklemek yerine kategorinin sonuna eklenmeli, yoksa eski sayfası açık olan oyuncu başka soru görür.
 - Siteye 14 yaşındakiler de girebildiği için oyuncular arasında yazışma yoktur. Rastgele rakibe yazılan ad gösterilmez, `canli.js` içindeki `AD` listesinden hazır ad verilir. Bu iki kural korunmalı.
 - Süreler iki yerde aynı olmalı: soru 15 saniye, sorular arası 3,5 saniye (`canli.js` içinde `SURE` ve `ARA`, veritabanında `manifest_ic_mac_ilerle`).
+
+## Haftalık lig ve Şampiyon paketi (29 Aralık 2026)
+
+- `lig.js`, `lig.css`: `#lig` sayfası, ana sayfadaki şampiyon sahnesi (`#lig-sahne`), Oyunlar'daki satır, şampiyon kartları ve çevirileri. `depo.js` içindeki `gizli` listesine `lig` yazılırsa hepsi kalkar.
+- `veritabani/014-lig.sql`: puan, sıralama, haftanın kapanışı ve ödüller. Hafta pazartesi 00.00'da (Türkiye) değişir; biten hafta, sayfayı ilk açan kişinin isteğiyle kapanır, zamanlanmış iş yoktur.
+- Yalnız lige katılan üyenin puanı tutulur. Oyunların günlük tur hakkı ve puanı iki yerde aynı olmalı: `lig.js` içindeki `OYUN` ve `014` içindeki `manifest_ic_lig_hak` ile `manifest_lig_bitir`.
+- Canlı 1'e 1 puanı maç kaydından okunur. Quiz, 60 saniye, kart eşleştirme ve günün sorusu tarayıcıda oynanır, cevapları da sayfadadır; bu yüzden tam doğrulanamaz. Süre denetimi ve günlük üst sınır hilenin kazancını sınırlar, kalanı `yonetim.html` içindeki "Haftalık lig" bölümünden çıkarılır.
+- Şampiyon paketi, kazanılan haftadan sonraki hafta boyunca açıktır. Bitişi tarayıcıda (`lig-paket`) durur; `tema.js` içindeki `PAKET()` okur. Altın tema `tema.js` ve `tema.css`, günde iki kart `koleksiyon.js`, altın araba `canli.js`, ışık desenleri `isik.js` içinde. Ödüller öbür ziyaretçilerin site görünümünü değiştirmez.
+- Üst üste iki hafta elmas çerçeve, üç hafta "Efsane" (kalıcı çerçeve) verir.
+- `photos/tema/altin-*.webp`: `konser-*` manzaralarının altın tona çevrilmiş hali.

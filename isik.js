@@ -14,15 +14,20 @@ const RENK=[
 // Şarkıların temposu (dakikadaki vuruş), 26 Aralık 2026'da resmî 30 saniyelik önizlemelerden ölçüldü. Konserde tempo değişebilir: hayran vuruşa dokununca kendi değeri saklanır.
 const SARKI={'Tralala':125,'Toz Pembe':130,'Hileli':114,'Daha İyi':98,'Başrol Sensin':105,'Amatör':103,'Rüya':160,'Snap':146,'KTS':110,'Arıyo':110,'Manifest':110,'Zehir':130,'Hayır':97,'Zamansızdık':100,'Yaşanacaksa':100,'Durma':135,'pVg':144,'Rampapapam':105};
 const BOS=110;
+// Şampiyon paketi: haftalık ligin birincisine hafta bitene kadar altın renk ve desenler açılır. Bitişi lig.js bu tarayıcıya yazar, burada ağ isteği yapılmaz
+let paket=null;try{const p=JSON.parse(localStorage.getItem('lig-paket'));if(p&&p.bitis>Date.now())paket=p}catch{}
+if(paket)RENK.push({id:'altin',ad:'Şampiyon',c:'#ffc72e'});
+const DESEN=[['duz','Desensiz'],['dalga','Altın dalga'],['halka','Halkalar'],['tac','Taç yağmuru']];
 // Işığa duyarlı epilepsi için sınır: WCAG saniyede en çok üç parlamaya izin verir, biz ikide duruyoruz.
 const ARALIK=500,KARANLIK=.55;
 
 // ---- Ayarlar ----
 const okuNesne=k=>{try{return JSON.parse(sakla(k))||{}}catch{return{}}};
-const ayar={renk:'alti',ritim:matchMedia('(prefers-reduced-motion:reduce)').matches?'sabit':'sarki',sarki:'',ad:true,...okuNesne('isik')},tempo=okuNesne('isik-tempo');
+const ayar={renk:'alti',ritim:matchMedia('(prefers-reduced-motion:reduce)').matches?'sabit':'sarki',sarki:'',ad:true,desen:'duz',...okuNesne('isik')},tempo=okuNesne('isik-tempo');
 {const h=location.hash.slice(1);if(RENK.some(r=>r.id===h))ayar.renk=h}
 if(!RENK.some(r=>r.id===ayar.renk))ayar.renk='alti';
 if(!['sabit','sarki','ses'].includes(ayar.ritim))ayar.ritim='sabit';
+if(!paket||!DESEN.some(d=>d[0]===ayar.desen))ayar.desen='duz';
 if(!(ayar.sarki in SARKI))ayar.sarki='';
 const kaydet=()=>sakla('isik',JSON.stringify(ayar));
 const bpm=()=>{const v=+tempo[ayar.sarki];return v>=50&&v<=200?v:SARKI[ayar.sarki]||BOS};
@@ -89,12 +94,12 @@ const uyanik=async()=>{try{const k=await navigator.wakeLock.request('screen');if
 const durum=s=>{$('durum').textContent=s;ac()};
 const ac=()=>{kumanda.classList.remove('gizli');clearTimeout(gizle);gizle=setTimeout(()=>{if(!kumanda.contains(document.activeElement)||!document.activeElement.matches(':focus-visible'))kumanda.classList.add('gizli')},4500)};
 const yaziCiz=()=>{
- const r=RENK.find(r=>r.id===ayar.renk),h=ayar.ad?[...r.ad.toLocaleUpperCase('tr')]:[];
+ const r=RENK.find(r=>r.id===ayar.renk),h=ayar.ad?[...(r.id==='altin'?t('Şampiyon'):r.ad).toLocaleUpperCase(dil==='tr'?'tr':'en')]:[];
  if(r.id==='alti')h.splice(0,h.length,...(ayar.ad?[...'manifest']:[]));
  $('yazi').style.setProperty('--h',Math.max(5,h.length));$('yazi').replaceChildren(...h.map(x=>Object.assign(document.createElement('span'),{textContent:x})));
 };
 const yak=()=>{
- yanik=true;vurus=[];sahne.hidden=false;document.body.classList.add('yaniyor');document.querySelectorAll('.ust,main,.alt').forEach(e=>e.inert=true);
+ yanik=true;vurus=[];desenKur();sahne.hidden=false;document.body.classList.add('yaniyor');document.querySelectorAll('.ust,main,.alt').forEach(e=>e.inert=true);
  yaziCiz();$('vur').hidden=ayar.ritim!=='sarki';
  durum(t('Renk için yana kaydır, düğmeler için dokun.'));
  history.pushState({isik:1},'');
@@ -103,6 +108,9 @@ const yak=()=>{
  uyanik();
  if(ayar.ritim==='ses'){sesVurus=-1e9;sesAc().catch(()=>{if(!yanik)return;ayar.ritim='sabit';ayarCiz();durum(t('Mikrofona izin verilmedi, ışık sabit yanıyor.'))})}
 };
+// Desenler yavaş kayar, parlaklığı saniyede ikiden çok değiştirmez
+const desenKur=()=>{const k=$('desen'),d=ayar.desen,n={dalga:1,halka:3,tac:14}[d]||0;k.className=d;k.innerHTML=(d==='tac'?'<svg viewBox="0 0 32 24"><path d="M3 21h26L31 5l-9 7-6-11-6 11L1 5z"/></svg>':'<i></i>').repeat(n);
+ if(d==='tac')[...k.children].forEach((e,i)=>{e.style.left=i*37%92+'%';e.style.width=6+i%4*2+'vmax';e.style.animationDuration=7+i%5+'s';e.style.animationDelay=-i*1.3+'s'})};
 const sondur=()=>{
  if(!yanik)return;yanik=false;mik?.kapat();kilit?.release().catch(()=>{});kilit=null;
  sahne.hidden=true;document.body.classList.remove('yaniyor');document.querySelectorAll('.ust,main,.alt').forEach(e=>e.inert=false);
@@ -113,7 +121,7 @@ const sondur=()=>{
 addEventListener('popstate',sondur);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)sondur()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&yanik)uyanik();if(document.hidden&&mik)sondur()});
-const kay=y=>{const i=RENK.findIndex(r=>r.id===ayar.renk);ayar.renk=RENK[(i+y+RENK.length)%RENK.length].id;kaydet();ayarCiz();yaziCiz();durum(RENK.find(r=>r.id===ayar.renk).ad)};
+const kay=y=>{const i=RENK.findIndex(r=>r.id===ayar.renk);ayar.renk=RENK[(i+y+RENK.length)%RENK.length].id;kaydet();ayarCiz();yaziCiz();durum(t(RENK.find(r=>r.id===ayar.renk).ad))};
 $('geri').onclick=()=>kay(-1);$('ileri').onclick=()=>kay(1);$('kapat').onclick=sondur;
 $('vur').onpointerdown=dokun;$('vur').onclick=e=>{if(!e.detail)dokun()};
 let bas=null;
@@ -128,15 +136,18 @@ const ayarCiz=()=>{
  $('renkler').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===ayar.renk));
  $('ritim').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===ayar.ritim));
  document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==ayar.ritim);
+ $('desenler').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===ayar.desen));
  $('sarki').value=ayar.sarki;$('ad').checked=ayar.ad;
 };
 // Sabit metinler
 kok.lang=dil;document.title=t(document.title);
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,v=n.nodeValue.trim();if(v&&!n.parentElement.closest('script'))n.nodeValue=t(v)}
 document.querySelectorAll('[aria-label]').forEach(e=>e.setAttribute('aria-label',t(e.getAttribute('aria-label'))))}
-$('renkler').append(...RENK.map(r=>{const b=document.createElement('button'),i=document.createElement('i');b.type='button';b.dataset.r=r.id;if(r.c){b.style.setProperty('--b',r.c);b.style.setProperty('--b1',r.c)}else b.className='alti';b.append(i,r.id==='alti'?t('Altısı birden'):r.ad);return b}));
+$('renkler').append(...RENK.map(r=>{const b=document.createElement('button'),i=document.createElement('i');b.type='button';b.dataset.r=r.id;if(r.c){b.style.setProperty('--b',r.c);b.style.setProperty('--b1',r.c)}else b.className='alti';b.append(i,r.id==='alti'?t('Altısı birden'):r.id==='altin'?t('Şampiyon altını'):r.ad);return b}));
 $('sarki').append(new Option(t('Şarkı seçmeden, kendim dokunacağım'),''),...Object.keys(SARKI).map(s=>new Option(s,s)));
 $('renkler').onclick=e=>{const b=e.target.closest('button');if(b){ayar.renk=b.dataset.r;kaydet();ayarCiz()}};
+if(paket){$('desenkutu').hidden=false;$('desenler').append(...DESEN.map(([id,ad])=>{const b=document.createElement('button');b.type='button';b.dataset.d=id;b.textContent=t(ad);return b}))}
+$('desenler').onclick=e=>{const b=e.target.closest('button');if(b){ayar.desen=b.dataset.d;kaydet();ayarCiz()}};
 $('ritim').onclick=e=>{const b=e.target.closest('button');if(b){ayar.ritim=b.dataset.m;kaydet();ayarCiz()}};
 $('sarki').onchange=e=>{ayar.sarki=e.target.value;sifir=0;kaydet()};
 $('ad').onchange=e=>{ayar.ad=e.target.checked;kaydet()};

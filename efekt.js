@@ -214,8 +214,8 @@ const kur=s=>{
   s.renkDegisti(renk());ciz();bosta(perdeKur);
  };
  // Arka plan: menüden seçilir, renkler tema.js ve tema.css içinde
- const ARKA=[['','Siyah'],['gunbatimi','Gün batımı'],['konser','Konser'],['gunduz','Gündüz']];
- const arka=()=>`<div class="ef-sec ar-sec" role="group" aria-label="${t('Arka plan')}"><b>${t('Arka plan')}</b><span>${ARKA.map(([id,ad])=>`<button type="button" data-arka="${id}" aria-pressed="${TEMA.ad===id}"><i></i>${t(ad)}</button>`).join('')}</span></div>`;
+ const ARKA=[['','Siyah'],['gunbatimi','Gün batımı'],['konser','Konser'],['gunduz','Gündüz'],...(window.DEPO?.gizli||[]).includes('lig')?[]:[['altin','Altın']]];
+ const arka=()=>`<div class="ef-sec ar-sec" role="group" aria-label="${t('Arka plan')}"><b>${t('Arka plan')}</b><span>${ARKA.map(([id,ad])=>`<button type="button" data-arka="${id}" aria-pressed="${TEMA.ad===id}" ${id==='altin'&&!PAKET()?`class="kilitli" title="${t('Altın, yalnız haftanın şampiyonuna açık')}" aria-label="${t('Altın, yalnız haftanın şampiyonuna açık')}"`:''}><i></i>${t(ad)}</button>`).join('')}</span></div>`;
  ciz=()=>{
   document.querySelectorAll('[data-renksec]').forEach(e=>{
    const o=e.contains(document.activeElement)?document.activeElement.dataset:{},odak=o.renk===undefined?o.arka===undefined?'':`[data-arka="${o.arka}"]`:`[data-renk="${o.renk}"]`;
@@ -228,6 +228,7 @@ const kur=s=>{
  document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-renk],[data-arka],[data-boya],[data-efekt],[data-egim]');if(!b)return;const d=b.dataset;
   if('renk'in d)sec(d.renk,nokta(b));
+  else if('arka'in d&&b.matches('.kilitli')){$('menu').close();location.hash='lig'}
   else if('arka'in d){TEMA.sec(d.arka);ciz();bosta(perdeKur)}
   else if('boya'in d)sec(uye===d.boya?'':d.boya,nokta(b));
   else if('egim'in d){try{izinli=await DeviceOrientationEvent.requestPermission()==='granted'}catch{izinli=false}document.querySelectorAll('[data-egim]').forEach(x=>x.remove());if(!izinli)izinDugme=()=>{};dinle()}

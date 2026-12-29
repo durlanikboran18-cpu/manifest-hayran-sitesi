@@ -11,8 +11,8 @@ const cagir=async(ad,v)=>{const r=await fetch(`${ADRES}/rest/v1/rpc/manifest_${a
 const tarih=x=>new Date(x).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
 const kart=(yazi,alt,isler)=>{
  const li=document.createElement('li'),p=document.createElement('p'),s=document.createElement('small'),d=document.createElement('div');p.textContent=yazi;s.textContent=alt;
- for(const[ad,is,v,ana,yol='yonet']of isler){const b=document.createElement('button');b.type='button';b.textContent=ad;if(ana)b.className='ana';let emin=is!=='sil'&&is!=='kapat';
-  b.onclick=async()=>{if(!emin){emin=true;b.textContent=is==='kapat'?'Hesabı kapatmak için tekrar tıkla':'Silmek için tekrar tıkla';return}
+ for(const[ad,is,v,ana,yol='yonet']of isler){const b=document.createElement('button');b.type='button';b.textContent=ad;if(ana)b.className='ana';let emin=!['sil','kapat','cikar','engelle'].includes(is);
+  b.onclick=async()=>{if(!emin){emin=true;b.textContent={kapat:'Hesabı kapatmak için tekrar tıkla',cikar:'Çıkarmak için tekrar tıkla',engelle:'Kalıcı çıkarmak için tekrar tıkla'}[is]||'Silmek için tekrar tıkla';return}
    [...d.children].forEach(x=>{x.disabled=true});
    try{if(typeof yol==='function'){await yol(v);return await yukle('Gönderim tamamlandı.')}const oldu=await cagir(yol,yol==='yonet_bildirim_sil'?v:{p_is:is,...v});await yukle(oldu?'':'Bu kayıt sen bakarken değişmiş, son hali aşağıda.')}catch(e){$('durum').textContent=e.message;[...d.children].forEach(x=>{x.disabled=false})}};
   d.append(b)}
@@ -29,6 +29,10 @@ const klipCiz=async v=>{
  koy('klipler',v.map(k=>{
   const li=kart(k.ad,`${tarih(k.bas)}, ${k.video?`youtu.be/${k.video}`:'klip bağlantısı henüz yok'}${Date.parse(k.bas)<Date.now()?`, ${k.izledi} kişi izledi`:''}`,[['Sil','sil',{p_id:k.id},0,'yonet_klip']]),b=document.createElement('button');
   b.type='button';b.textContent='Değiştir';b.onclick=()=>klipForm(k);li.querySelector('div').prepend(b);return li}),'Klip gecesi yok.')};
+// ---- Haftalık lig: bu hafta ve biten hafta ----
+const ligCiz=async()=>{const l=await cagir('yonet_lig',{p_is:'liste'}),bu=Math.max(...l.map(x=>x.hafta));
+ koy('lig',l.map(x=>{const v={p_hafta:x.hafta,p_uye:x.uye},ne=l.some(y=>y.hafta!==x.hafta)?x.hafta===bu?'bu hafta':'geçen hafta':'';
+  return kart(x.ceza?`${x.ad} (ligden çıkarıldı)`:`${x.sira}. ${x.ad}, ${x.puan} puan`,`${ne?ne+', ':''}${x.tur} tur oynadı, ${x.tam} turda tam puan${x.hizli?`, en hızlı quizi ${x.hizli} saniye`:''}`,x.ceza?[['Lige geri al','geri',v,1,'yonet_lig']]:[['Bu haftadan çıkar','cikar',v,0,'yonet_lig'],['Ligden kalıcı çıkar','engelle',v,0,'yonet_lig']])}),'Ligde henüz puan alan yok.')};
 $('kg-vazgec').onclick=()=>klipForm();
 $('klip').onsubmit=async e=>{
  e.preventDefault();const l=$('kg-link').value.trim(),video=l?/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})(?![\w-])/.exec(l)?.[1]:'';
@@ -43,6 +47,7 @@ const yukle=async mesaj=>{
  $('b-bekleyen').textContent=bek.length?`Onay bekleyen mesajlar (${bek.length})`:'Onay bekleyen mesajlar';
  koy('bekleyen',bek.map(k=>kart(k.veri.mesaj,`${k.veri.ad}, ${tarih(k.zaman)}`,[['Onayla','onayla',v(k),1],['Sil','sil',v(k)]])),'Bekleyen mesaj yok.');
  await klipCiz().catch(()=>koy('klipler',[],'Klip geceleri henüz kurulmadı ya da okunamadı.'));
+ await ligCiz().catch(()=>koy('lig',[],'Lig henüz kurulmadı ya da okunamadı.'));
  const y=(await cagir('yonet_yazilar',{})),yk=(ad,is,x,ana)=>[ad,is,{p_id:x.id},ana,'yonet_yazi'],yz=x=>`${x.baslik}\n\n${x.metin}`,alt=x=>`${x.ad}${x.anonim?' (sitede anonim)':''}, ${x.konu}, ${tarih(x.zaman)}`,yb=y.filter(x=>!x.onay);
  $('b-yazi').textContent=yb.length?`Onay bekleyen blog yazıları (${yb.length})`:'Onay bekleyen blog yazıları';
  koy('yazi-bekleyen',yb.map(x=>kart(yz(x),alt(x),[yk('Yayımla','onayla',x,1),yk('Sil','sil',x),yk('Hesabı kapat','kapat',x)])),'Bekleyen yazı yok.');
@@ -73,7 +78,7 @@ $('bl-dene').onclick=()=>{if(!$('bildirim').reportValidity())return;bIs(async()=
 $('bildirim').onsubmit=e=>{e.preventDefault();const v=bVeri(),im=JSON.stringify(v);if(bMesgul)return;
  if(bEmin!==im){if(!bSay?.[v.p_tur])return de('Bu haber türünü seçen kimse yok, gönderilecek cihaz bulunamadı.');bEmin=im;$('bl-yolla').textContent=`${bSay[v.p_tur]} kişiye gidecek, göndermek için tekrar bas`;return de('Gönderilen bildirim geri alınamaz.')}
  onizle();bIs(async()=>{const n=await bGonder(v);$('bildirim').reset();onizle();return`Bildirim gönderildi, ${n} cihaza ulaştı.`},1)};
-const cik=()=>{sifre='';$('bildirim').reset();bSay=null;$('bl-liste').replaceChildren();de('');$('ic').hidden=true;$('giris').hidden=false;for(const i of['yazi-bekleyen','yazi-yayin','bekleyen','duvar','oneriler','puanlar','klipler'])$(i).replaceChildren()};
+const cik=()=>{sifre='';$('bildirim').reset();bSay=null;$('bl-liste').replaceChildren();de('');$('ic').hidden=true;$('giris').hidden=false;for(const i of['yazi-bekleyen','yazi-yayin','bekleyen','duvar','oneriler','puanlar','klipler','lig'])$(i).replaceChildren()};
 $('giris').onsubmit=async e=>{e.preventDefault();sifre=$('sifre').value.trim();$('durum').textContent='Bakılıyor.';try{await yukle();$('sifre').value=''}catch(x){sifre='';$('durum').textContent=x.message}};
 $('yenile').onclick=()=>yukle('Liste güncel.').catch(e=>{$('durum').textContent=e.message});
 $('cik').onclick=()=>{cik();$('durum').textContent='Çıkış yapıldı.'};

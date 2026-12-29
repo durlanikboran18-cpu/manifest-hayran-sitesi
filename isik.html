@@ -34,6 +34,7 @@
 <div class="panel" data-p="sarki"><select id="sarki" aria-label="Şarkı"></select><p class="ince">Işık yanarken ekrana dokun, sonra şarkının vuruşuna göre düğmeye birkaç kez bas. Tempo oturur ve bu telefonda saklanır.</p></div>
 <div class="panel" data-p="ses"><p class="ince">Mikrofon müziğin vuruşunu dinler. Ses kaydedilmez, telefonundan çıkmaz.</p></div>
 </fieldset>
+<fieldset id="desenkutu" hidden><legend>Şampiyon deseni</legend><div class="ritim desenler" id="desenler"></div><p class="ince">Haftalık ligin birincisi olduğun için bu hafta sende.</p></fieldset>
 <label class="anahtar"><span>Ekranda adı yazsın</span><input type="checkbox" id="ad" role="switch"></label>
 <p class="ince uyari">Işık en çok saniyede iki kez, yumuşak geçişle parlar. Işığa duyarlıysan ya da epilepsin varsa “Sabit” seçeneğini kullan.</p>
 </div>
@@ -44,7 +45,7 @@
 </main>
 <div class="alt"><button type="button" class="yak" id="yak">Işığı yak</button></div>
 
-<div id="sahne" hidden><div class="oz"></div><div id="yazi" aria-hidden="true"></div><div class="karart"></div>
+<div id="sahne" hidden><div class="oz"></div><div id="desen" aria-hidden="true"></div><div id="yazi" aria-hidden="true"></div><div class="karart"></div>
 <div class="kumanda"><button type="button" id="vur">Vuruşa göre dokun</button><p id="durum" role="status"></p><button type="button" id="geri" aria-label="Önceki renk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="kapat">Işığı kapat</button><button type="button" id="ileri" aria-label="Sonraki renk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <script src="isik-dil.js"></script>
 <script src="isik.js"></script>

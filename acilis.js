@@ -63,5 +63,6 @@ window.ACILIS={oyna,garaj};
 // Ana ekrandan uygulama gibi açılınca yalnız ilk sefer oynar, her açılışta bekletmez.
 const kayit=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true?localStorage:sessionStorage;
 let gordu=true;try{const k=kayit();gordu=k.getItem('acilis');k.setItem('acilis',1)}catch{}
-if(!gordu&&(!location.hash||location.hash==='#ana')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)oyna();
+// Haftanın şampiyonunu yarış açılışı değil kendi girişi karşılar (lig.js)
+if(!gordu&&!window.PAKET?.()&&(!location.hash||location.hash==='#ana')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)oyna();
 })();

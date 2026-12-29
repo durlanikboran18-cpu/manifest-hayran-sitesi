@@ -26,6 +26,14 @@
  --panel:#251b72;--derin:#17114f;--cizgi:#ffffff2b;
  --pink:#17114f;--soft:#39309a;--yuzey:#251b72;--koyu:#3b2f96;--bas1:#a04dff88;--bas2:#3f7bff44}
 
+/* Altın: yalnız haftanın şampiyonunda. Siyah ve altın konser */
+.ef-sec.ar-sec [data-arka=altin] i{background:linear-gradient(105deg,#0000 34%,#ffe9a899 42%,#0000 50%),linear-gradient(#0d0904,#7a520f 60%,#ffcf4a)}
+.ef-sec.ar-sec [data-arka=altin].kilitli i{opacity:.55}
+:root[data-tema=altin]{--ust:#0d0904;--gok:#1c1306 url(photos/tema/altin-zemin.webp) 50% 0/100% 100%;--manzara:url(photos/tema/altin-yatay.webp);--manzara-dik:url(photos/tema/altin-dik.webp);--yer:#0d0904;
+ --panel:#2a1d09;--derin:#120c05;--cizgi:#ffcf4a40;
+ --pink:#120c05;--soft:#3d2b0d;--yuzey:#2a1d09;--koyu:#4a350f;--bas1:#c98a1e77;--bas2:#7a520f44}
+:root[data-tema=altin]:not([data-uye]){--neon:#ffcf4a;--hot:#ffcf4a;--hot-y:#2a1700;--parlak:#fff0c9;--cubuk1:#6b4a10;--cubuk2:#a87818}
+
 /* Gökyüzü ekrana sabit tek katman; kaydırırken yeniden boyanmaz */
 [data-tema] body{background:var(--ust)}
 [data-tema] body:before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:var(--gok);will-change:transform;pointer-events:none}

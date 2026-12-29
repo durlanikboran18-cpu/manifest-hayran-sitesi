@@ -76,7 +76,7 @@ Object.assign(window.DIL,{
 "Parlak Jeton":["Shiny Coin","Glanzmünze","Jeton Brillant"],"Buz Pateni":["Ice Skate","Schlittschuh","Patin à Glace"],"Son Viraj":["Last Corner","Letzte Kurve","Dernier Virage"],"Bas Gitar":["Bass Guitar","Bassgitarre","Guitare Basse"],
 "Canlı 1’e 1 quiz: arkadaşınla oynarken yazdığın ad, cevapların ve puanın. Rakibini bulmak ve yarışı yürütmek için gerekir. Adını yalnız davet bağlantısını açan kişi görür, rastgele rakibe hazır bir ad gösterilir. Bir günden eski yarışlar, yeni bir yarış kurulduğunda silinir. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).":["Live 1v1 quiz: the name you type when playing a friend, your answers and your score. They are needed to find your rival and run the race. Only the person who opens the invite link sees your name; a random rival sees a ready-made name. Races older than a day are deleted when a new race is created. Legal basis: legitimate interest (KVKK art. 5/2-f).","Live-Quiz 1 gegen 1: der Name, den du beim Spiel mit Freunden eingibst, deine Antworten und Punkte. Sie werden gebraucht, um einen Gegner zu finden und das Rennen zu führen. Deinen Namen sieht nur, wer den Einladungslink öffnet; zufällige Gegner sehen einen vorgegebenen Namen. Rennen, die älter als ein Tag sind, werden gelöscht, sobald ein neues erstellt wird. Rechtsgrundlage: berechtigtes Interesse (KVKK Art. 5/2-f).","Quiz en direct 1 contre 1 : le nom que tu écris pour jouer avec un ami, tes réponses et ton score. Ils servent à trouver ton rival et à faire tourner la course. Seule la personne qui ouvre le lien d’invitation voit ton nom ; un rival au hasard voit un nom tout prêt. Les courses de plus d’un jour sont supprimées quand une nouvelle est créée. Base légale : intérêt légitime (KVKK art. 5/2-f)."]
 });
-window.CANLI=({$,t,quiz,sikAd,kar,sakla,js,bitince})=>{
+window.CANLI=({$,t,quiz,sikAd,kar,sakla,js,bitince,lig})=>{
 const alan=$('cq-alan'),AD=['Neon Plak','Mor Kaset','Gece Vitesi','Pembe Far','Turbo Ritim','Disko Topu','Yıldız Tozu','Kadife Ses','Parlak Jeton','Buz Pateni','Son Viraj','Bas Gitar','Robot'];
 const TEPKI=[['👏','Alkış'],['😂','Kahkaha'],['😱','Şaşkın'],['🔥','Ateş'],['😎','Havalı'],['❤️','Kalp']],SURE=15000,ARA=3500,TAM=1500;
 const adet=quiz.map(q=>q.sorular.length),kac=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -92,7 +92,9 @@ const anahtar=()=>d.el+'-'+d.soru;
 const faz=()=>d.durum!=='oyun'?d.durum:d.bit!==null?'kapali':an()<t0?'geri':'soru';
 
 const ARABA='<svg viewBox="0 0 64 26" aria-hidden="true"><path d="M3 18c0-5 3-7 9-8l9-1c5-5 9-7 16-7 8 0 12 3 16 8 6 1 9 3 9 8v2H3z" fill="currentColor"/><path d="M25 9c3-3 7-4 11-4v5H24zM39 5c4 0 7 2 9 5h-9z" fill="#0b0610" opacity=".75"/><circle cx="16" cy="20" r="5.500" fill="#0b0610" stroke="#fff" stroke-width="2"/><circle cx="49" cy="20" r="5.500" fill="#0b0610" stroke="#fff" stroke-width="2"/></svg>';
-const serit=(kim,ad,gal)=>`<div class="cq-serit ${kim}"><b class="cq-ad">${ad}</b><b class="cq-puan">0</b><span class="cq-yol"><i class="cq-araba">${ARABA}</i></span><span class="cq-balon" aria-hidden="true"></span></div>`;
+// Haftanın şampiyonunun arabası iki ekranda da altındır (lig.js)
+const altin=k=>k==='ben'?!!d?.ben?.altin||!!window.PAKET?.():!!d?.rakip?.altin;
+const serit=(kim,ad)=>`<div class="cq-serit ${kim}${altin(kim)?' altin':''}"><b class="cq-ad">${ad}</b><b class="cq-puan">0</b><span class="cq-yol"><i class="cq-araba">${ARABA}</i></span><span class="cq-balon" aria-hidden="true"></span></div>`;
 const pist=()=>`<div class="cq-pist">${serit('ben',t('Sen'))}${serit('rakip',rakipAd())}</div>`;
 const tepkiler=()=>d.rakip.robot?'':`<div class="cq-tepki" role="group" aria-label="${t('Tepki gönder')}">${TEPKI.map(([e,a],i)=>`<button type="button" data-tepki="${i}" aria-label="${t(a)}">${e}</button>`).join('')}</div>`;
 const adAlani=()=>`<label for="cq-ad">${t('Adın (yalnız arkadaşın görür)')}<input id="cq-ad" maxlength="20" autocomplete="off" value="${kac((sakla('takma-ad')||'').slice(0,20))}"></label>`;
@@ -107,15 +109,15 @@ bekliyor(){const u=site+'#canli-'+d.kod;
  return d.tur==='arkadas'?`<div class="cq-kutu"><div class="cq-isinma"><i>${ARABA}</i></div><h2 tabindex="-1">${t('Arkadaşını çağır')}</h2><p>${t('Bağlantıyı gönder ve bu sayfaya dön. İkiniz de buradayken yarış kendiliğinden başlar.')}</p><input class="cq-link" readonly value="${kac(u)}" aria-label="${t('Davet bağlantısı')}"><div class="cq-dugme">${navigator.share?`<button type="button" class="dugme" data-is="gonder">${t('Bağlantıyı gönder')}</button>`:''}<button type="button" class="dugme ${navigator.share?'ikinci':''}" data-is="kopyala">${t('Bağlantıyı kopyala')}</button><button type="button" class="dugme ikinci" data-is="vazgec">${t('Vazgeç')}</button></div><p class="durum" id="cq-durum" role="status">${t('Arkadaşın bekleniyor')}</p></div>`
  :`<div class="cq-kutu"><div class="cq-isinma ara"><i>${ARABA}</i><i>${ARABA}</i></div><h2 tabindex="-1">${t('Rakip aranıyor')}</h2><p id="cq-durum" role="status">${t('Bu sayfada kal, biri gelince yarış hemen başlar.')}</p><div class="cq-dugme"><button type="button" class="dugme" data-is="robot" id="cq-robot" hidden>${t('Robotla oyna')}</button><button type="button" class="dugme ikinci" data-is="vazgec">${t('Vazgeç')}</button></div></div>`},
 hazir(){return`<div class="cq-kutu"><div class="cq-isinma"><i>${ARABA}</i></div><h2 tabindex="-1">${t('Rakibinin gelmesi bekleniyor')}</h2><p id="cq-durum" role="status">${d.tur==='arkadas'?t('Arkadaşın bağlantıyı gönderip sayfaya dönünce yarış başlar. Dönmezse ona haber ver.'):''}</p><div class="cq-dugme"><button type="button" class="dugme ikinci" data-is="ayril">${t('Yarıştan çık')}</button></div></div>`},
-geri(){return`<div class="cq-carpis"><b class="ben">${t('Sen')}</b><b class="rakip">${rakipAd()}</b><div><h2 tabindex="-1">${t('Hazır ol')}</h2><strong id="cq-say" aria-hidden="true"></strong></div></div>`},
+geri(){return`<div class="cq-carpis"><b class="ben${altin('ben')?' altin':''}">${t('Sen')}</b><b class="rakip${altin('rakip')?' altin':''}">${rakipAd()}</b><div><h2 tabindex="-1">${t('Hazır ol')}</h2><strong id="cq-say" aria-hidden="true"></strong></div></div>`},
 soru(){const s=soruBul(d.sorular[d.soru]),k=karisik[anahtar()]??=kar([0,1,2,3]);
  return`${pist()}<div class="soru cq-soru"><div class="ust"><button type="button" class="cq-cik" data-is="cik">${t('Yarıştan çık')}</button><span>${t('Soru {0} / {1}',d.soru+1,10)}</span></div><div class="cq-emin" id="cq-emin" hidden><p>${t('Çıkarsan yarışı kaybedersin. Emin misin?')}</p><button type="button" class="dugme kucuk" data-is="ayril">${t('Çık')}</button><button type="button" class="dugme ikinci kucuk" data-is="kal">${t('Devam et, yarışıyorum')}</button></div><div class="cq-sure" aria-hidden="true"><i></i><b></b></div><h2 tabindex="-1">${t(s[0])}</h2><div class="sec">${k.map(i=>`<button type="button" data-sik="${i}">${sik(s,i)}<small></small></button>`).join('')}</div><p class="cq-soz" id="cq-durum" role="status"></p></div>${tepkiler()}`},
 bitti(){const r=rakipAd(),y=d.ayrilan,b=y==='ben'&&!d.sonuc?'Yarış sen çıkınca bitti':d.sonuc==='ben'?'Kazandın!':d.sonuc==='rakip'?'Bu sefer olmadı':d.sonuc==='esit'?'Berabere!':'';
- return`<div class="cq-son ${d.sonuc||''}"><h2 tabindex="-1">${b?t(b):t('{0} yarıştan çıktı',r)}</h2>${b&&y==='rakip'?`<p>${t('{0} yarıştan çıktı',r)}</p>`:''}${pist()}${d.ben.gal+d.rakip.gal>0&&d.el>1?`<p class="cq-seri">${t('Aranızdaki skor')} <b>${d.ben.gal} : ${d.rakip.gal}</b></p>`:''}<p class="durum" id="cq-durum" role="status"></p><div class="cq-dugme"><button type="button" class="dugme" data-is="rovans" id="cq-rov">${t('Rövanş iste')}</button>${d.tur==='rastgele'?`<button type="button" class="dugme ikinci" data-is="yeni">${t('Yeni rakip bul')}</button>`:''}<button type="button" class="dugme ikinci" data-is="bas">${t('Başa dön')}</button></div>${tepkiler()}</div>
+ return`<div class="cq-son ${d.sonuc||''}"><h2 tabindex="-1">${b?t(b):t('{0} yarıştan çıktı',r)}</h2>${b&&y==='rakip'?`<p>${t('{0} yarıştan çıktı',r)}</p>`:''}${pist()}${d.ben.gal+d.rakip.gal>0&&d.el>1?`<p class="cq-seri">${t('Aranızdaki skor')} <b>${d.ben.gal} : ${d.rakip.gal}</b></p>`:''}${lig()?.satir('canli')||''}<p class="durum" id="cq-durum" role="status"></p><div class="cq-dugme"><button type="button" class="dugme" data-is="rovans" id="cq-rov">${t('Rövanş iste')}</button>${d.tur==='rastgele'?`<button type="button" class="dugme ikinci" data-is="yeni">${t('Yeni rakip bul')}</button>`:''}<button type="button" class="dugme ikinci" data-is="bas">${t('Başa dön')}</button></div>${tepkiler()}</div>
  <details class="cq-bak"><summary>${t('Sorular ve cevaplar')}</summary><ol>${d.sorular.slice(0,d.soru+1).map((n,i)=>{const s=soruBul(n),im=(c,p)=>c===0?`<span class="d">+${p}</span>`:`<span>${c===null||c===undefined?'–':'✕'}</span>`;return`<li><b>${t(s[0])}</b><p>${t('Doğrusu: {0}',sik(s,0))}</p><small>${t('Sen')} ${im(d.ben.cevap[i],d.ben.puan[i])} ${r} ${im(d.rakip.cevap[i],d.rakip.puan[i])}</small></li>`}).join('')}</ol></details>`}};
 
 const puanYaz=()=>{
- for(const[k,o]of[['ben',d.ben],['rakip',d.rakip]]){const e=alan.querySelector('.cq-serit.'+k);if(!e)return;const p=topla(o.puan);e.querySelector('.cq-puan').textContent=p;e.style.setProperty('--p',Math.min(1,p/TAM))}};
+ for(const[k,o]of[['ben',d.ben],['rakip',d.rakip]]){const e=alan.querySelector('.cq-serit.'+k);if(!e)return;const p=topla(o.puan);e.querySelector('.cq-puan').textContent=p;e.style.setProperty('--p',Math.min(1,p/TAM));e.classList.toggle('altin',altin(k))}};
 const yaz=s=>{const e=$('cq-durum');if(e&&e.textContent!==s)e.textContent=s};
 // Ekran yalnız aşama değişince baştan kurulur; aradaki değişiklikler var olan düğmelere işlenir
 const ciz=()=>{
@@ -157,7 +159,9 @@ const saat=()=>{
   if(f==='soru'){const k=Math.max(0,1-(an()-t0)/SURE),e=alan.querySelector('.cq-sure');if(e){e.style.setProperty('--k',k);e.classList.toggle('az',k<.34);e.lastChild.textContent=Math.ceil(k*15)}}
  }else if(d.durum==='bekliyor')ciz();
 };
+let ligSon='',arabaKod='';
 const kaydet=()=>{
+ if(d.durum==='bitti'&&ligSon!==d.kod+':'+d.el){ligSon=d.kod+':'+d.el;if(topla(d.ben.puan))lig()?.mac(d.kod,d.el)}
  if(d.durum!=='bitti'||d.rakip.robot||!d.sonuc)return;const k=d.kod+':'+d.el,s=js('canli-skor');if(s.son===k)return;
  const a={ben:'g',rakip:'k',esit:'e'}[d.sonuc];s[a]=(+s[a]||0)+1;s.son=k;sakla('canli-skor',JSON.stringify(s));bitince?.()};
 // Yanıtı işler. bas: isteğin gönderildiği an; gecikme gidiş dönüşün yarısı sayılır
@@ -171,6 +175,7 @@ const isle=(y,n,bas)=>{
  if(yeni){secim={};karisik={};tepkiSon=-1}if(yeni||d.el!==y.el||d.soru!==y.soru)sorCik=false;
  d=y;davet=null;hata='';t0=orta-y.ms;kapandi=y.bit===null?0:orta-y.bit;depo('canli-kod',d.kod);
  if(d.durum==='bitti'){d.bit??=0;kaydet()}
+ if(arabaKod!==d.kod&&d.durum!=='bitti'){arabaKod=d.kod;lig()?.araba(d.kod)}
  ciz();
  if(d.durum==='bitti'&&once==='oyun'&&d.sonuc==='ben')EFEKT.kutla(null,{buyuk:true});
 };

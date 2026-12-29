@@ -18,8 +18,8 @@ const dinleyen={},yenile=async t=>{const l=dinleyen[t];if(!l)return;try{const v=
 setInterval(()=>{if(!document.hidden)Object.keys(dinleyen).forEach(yenile)},60000);
 window.DEPO={
  // false yapılırsa blog, hesap ve girişli işaretleme gizlenir
- // Şimdilik gizli sayfalar. Bir sayfayı yeniden açmak için adını listeden sil: 'galeri', 'kimsoyluyor'
- gizli:['galeri','kimsoyluyor'],
+ // Şimdilik gizli sayfalar. Bir sayfayı yeniden açmak için adını listeden sil: 'galeri', 'kimsoyluyor'. Haftalık ligi kapatmak için 'lig' eklenir
+ gizli:['galeri','kimsoyluyor','lig'],
  // Bildirimleri imzalayan anahtarın herkese açık yarısı (gizli yarısı yalnız veritabanında). Boşsa "Haber ver" sayfası görünmez
  bildirimAnahtari:'BLN3AH9z2KQ0LGLppZQa0kDEoYxPCowivSevmRgHRz5BaV3R85T90GP3-Z9QJoZMPECC8O_oFeHqHU3H2wu5LzQ',
  uyelikAcik:true,
@@ -27,6 +27,7 @@ window.DEPO={
  defterAcik:true,
  uye:istek,
  cagir,
+ anahtar:()=>gizli,
  kimlik:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(gizli)).then(hex),
  benim:async t=>{const id=await DEPO.kimlik();return(await oku(t)).find(d=>d.id===id)?.veri},
  yaz:async(t,v)=>{await cagir('yaz',{p_tur:t,p_veri:v});await yenile(t)},

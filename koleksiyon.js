@@ -76,7 +76,7 @@ const Z=KARTCIZ,HEPSI=Z.uye.flatMap(u=>Z.tur.map(r=>u+'-'+r)),TAKAS=3;
 const YENI=.75,PARLAK=.4;
 const oku=()=>{let v;try{v=JSON.parse(localStorage.getItem('kartlarim'))}catch{}
  const k={};for(const id of HEPSI){const x=v?.k?.[id];if(Array.isArray(x)&&x[0]>0)k[id]=[Math.floor(+x[0]),/^\d{4}-\d\d-\d\d$/.test(x[1])?x[1]:'']}
- return{gun:typeof v?.gun==='string'?v.gun:'',son:k[v?.son]?v.son:'',yeni:v?.yeni===1?1:0,yedek:Math.max(0,Math.floor(+v?.yedek)||0),k}};
+ return{gun:typeof v?.gun==='string'?v.gun:'',son:k[v?.son]?v.son:'',yeni:v?.yeni===1?1:0,yedek:Math.max(0,Math.floor(+v?.yedek)||0),iki:typeof v?.iki==='string'?v.iki:'',k}};
 const tam=(k,u)=>Z.tur.every(r=>k[u+'-'+r]);
 const sec=(l,rnd)=>{const a=l.map(id=>id.endsWith('neon')?PARLAK:1);let x=rnd()*a.reduce((p,c)=>p+c,0);return l.find((_,i)=>(x-=a[i])<0)||l.at(-1)};
 // Bir gün için kart çeker ve kaydın yeni halini verir
@@ -87,7 +87,7 @@ const cek=(v,gun,rnd=Math.random)=>{
 
 window.KOLEKSIYON=({$,t,kizlar,sakla,yerel,dil,bugunTR,rozetBak,paylas})=>{
  const alan=$('kl-alan'),album=$('kl-album'),serit=$('kl-serit'),kutu=$('kl-buyuk'),az=matchMedia('(prefers-reduced-motion:reduce)');
- let aciliyor=false,takasta=false,hata=false,gosterilen='';
+ let ikinci=false,aciliyor=false,takasta=false,hata=false,gosterilen='';
  const yazKayit=v=>{const m=JSON.stringify(v);return sakla('kartlarim',m)===m};
  const kiz=id=>kizlar.find(k=>k.id===id.split('-')[0]);
  const ad=id=>{const[u,r]=id.split('-'),k=kiz(id);return r==='pist'?t('{0} numara',kizlar.indexOf(k)+1):r==='rol'?t(k.rol):r==='iz'?t(NOT[u][1]):'Neon '+Z.renk[u].h};
@@ -104,12 +104,14 @@ window.KOLEKSIYON=({$,t,kizlar,sakla,yerel,dil,bugunTR,rozetBak,paylas})=>{
   const v=oku(),b=v.gun===bugunTR()&&v.son;
   serit.innerHTML=`<div class="in"><a href="#koleksiyon"><span class="kl-mini" aria-hidden="true">${b?yuz(v.son):`<span class="kl-yuz">${Z.arka()}</span>`}</span><span class="kl-soz"><b>${b?t('Bugünün kartı')+': '+isim(v.son):t('Bugünkü kartın hazır')}</b><span>${b?`${t('Albümün')}: ${kac(v)}/24. ${kalan()}`:t('Her gün bir kart aç, altı üyenin setini tamamla.')}</span></span><i>${t(b?'Koleksiyonuna bak':'Kartını aç')}</i></a></div>`;
  };
+ // Haftanın şampiyonu günde iki kart açar (lig.js, Şampiyon paketi)
+ const hak=v=>!!window.PAKET?.()&&v.gun===bugunTR()&&!!v.son&&v.iki!==bugunTR();
  const alanCiz=()=>{
-  const v=oku(),b=v.gun===bugunTR()&&v.son;
+  const v=oku();if(ikinci&&!hak(v))ikinci=false;const b=!ikinci&&v.gun===bugunTR()&&v.son;
   if(aciliyor)return;
   alan.style.setProperty('--c',b?Z.renk[v.son.split('-')[0]].a:'#ff4f9e');
   alan.innerHTML=`<div class="kl-sahne"><div class="kl-lamba" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>${b?`<button type="button" class="kl-kart acik" data-bak="${v.son}" aria-label="${isim(v.son)}"><span class="kl-don">${yuz(v.son,'on')}</span></button>`:`<button type="button" class="kl-kart" data-ac aria-label="${t('Kartı aç')}"><span class="kl-don"><span class="kl-yuz kl-arka">${Z.arka()}</span></span></button>`}</div>
-  <div class="kl-bilgi" role="status">${b?`<p class="kl-et">${t(v.yeni?'Yeni kart!':'Bugünün kartı')}</p><h2 tabindex="-1">${isim(v.son)}</h2><p>${not(v.son)}</p>${v.yeni?'':`<p>${t(kac(v)===24?'Albümün zaten tam. Bugün bu kart yeniden çıktı.':'Bu kart sende vardı, yedeklere eklendi.')}</p>`}<button type="button" class="dugme" data-paylas="${v.son}">${t('Kartı paylaş')}</button><p class="kl-kalan">${kalan()}</p>`:`<h2>${t('Bugünkü kartın hazır')}</h2><p>${t('Kartı çevirmek için dokun.')}</p><button type="button" class="dugme" data-ac>${t('Kartı aç')}</button>`}${hata?`<p class="kl-hata">${t('Kart kaydedilemedi. Tarayıcın bu sitenin kayıt tutmasına izin vermiyor.')}</p>`:''}</div>`;
+  <div class="kl-bilgi" role="status">${b?`<p class="kl-et">${t(v.yeni?'Yeni kart!':'Bugünün kartı')}</p><h2 tabindex="-1">${isim(v.son)}</h2><p>${not(v.son)}</p>${v.yeni?'':`<p>${t(kac(v)===24?'Albümün zaten tam. Bugün bu kart yeniden çıktı.':'Bu kart sende vardı, yedeklere eklendi.')}</p>`}${hak(v)?`<button type="button" class="dugme lg-iki" data-iki>${t('Şampiyon hakkın: bir kart daha aç')}</button> `:''}<button type="button" class="dugme" data-paylas="${v.son}">${t('Kartı paylaş')}</button><p class="kl-kalan">${kalan()}</p>`:`<h2>${t('Bugünkü kartın hazır')}</h2><p>${t('Kartı çevirmek için dokun.')}</p><button type="button" class="dugme" data-ac>${t('Kartı aç')}</button>`}${hata?`<p class="kl-hata">${t('Kart kaydedilemedi. Tarayıcın bu sitenin kayıt tutmasına izin vermiyor.')}</p>`:''}</div>`;
  };
  const albumCiz=()=>{
   const v=oku(),n=kac(v),olur=v.yedek>=TAKAS&&n<24;if(!olur)takasta=false;
@@ -125,7 +127,7 @@ window.KOLEKSIYON=({$,t,kizlar,sakla,yerel,dil,bugunTR,rozetBak,paylas})=>{
   if(aciliyor)return;
   // Kayıt basıldığı anda yapılır: sayfa animasyon sırasında kapansa da kart kaybolmaz. Başka sekmede açıldıysa o kart gösterilir.
   let v=oku();const g=bugunTR();
-  if(v.gun!==g||!v.son){v=cek(v,g);hata=!yazKayit(v);if(hata){alanCiz();return}}
+  if(v.gun!==g||!v.son||ikinci&&hak(v)){v=cek(v,g);if(ikinci)v.iki=g;ikinci=false;hata=!yazKayit(v);if(hata){alanCiz();return}}
   const id=v.son,k=alan.querySelector('.kl-kart');
   if(!az.matches&&k&&!k.classList.contains('acik')){
    // Telefonda düğme kartın altında kalır; kart ekrana gelsin ki dönüşü görülsün
@@ -160,7 +162,7 @@ window.KOLEKSIYON=({$,t,kizlar,sakla,yerel,dil,bugunTR,rozetBak,paylas})=>{
  };
  $('koleksiyon').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
-  if('ac'in d)ac();else if(d.bak)bak(d.bak);else if(d.al)al(d.al);else if(d.paylas)paylasKart(d.paylas);
+  if('ac'in d)ac();else if('iki'in d){ikinci=true;alanCiz();alan.querySelector('.dugme')?.focus({preventScroll:true})}else if(d.bak)bak(d.bak);else if(d.al)al(d.al);else if(d.paylas)paylasKart(d.paylas);
   else if('takas'in d){takasta=!takasta;albumCiz();album.querySelector('[data-takas]')?.focus({preventScroll:true})}
  });
  $('kl-kapat').onclick=()=>kutu.close();

@@ -1,5 +1,13 @@
 // Işık çubuğunun çevirileri: "Türkçe":["İngilizce","Almanca","Fransızca"]. Hem isik.html hem index.html kullanır.
 window.DIL=Object.assign(window.DIL||{},{
+"Şampiyon deseni":["Champion pattern","Champion-Muster","Motif du champion"],
+"Haftalık ligin birincisi olduğun için bu hafta sende.":["Yours this week for winning the weekly league.","Diese Woche deins, weil du die Wochenliga gewonnen hast.","À toi cette semaine pour ta victoire en ligue."],
+"Desensiz":["No pattern","Ohne Muster","Sans motif"],
+"Altın dalga":["Gold wave","Goldwelle","Vague dorée"],
+"Halkalar":["Rings","Ringe","Anneaux"],
+"Taç yağmuru":["Crown rain","Kronenregen","Pluie de couronnes"],
+"Şampiyon altını":["Champion gold","Champion-Gold","Or du champion"],
+"Şampiyon":["Champion","Champion","Champion"],
 "Işık çubuğu, manifest hayran sitesi":["Light stick, manifest fan site","Lightstick, manifest-Fanseite","Lightstick, site de fans de manifest"],
 "Konserler":["Concerts","Konzerte","Concerts"],
 "Işık çubuğu":["Light stick","Lightstick","Lightstick"],
