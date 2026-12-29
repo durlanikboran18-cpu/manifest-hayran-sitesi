@@ -48,6 +48,7 @@ Object.assign(window.DIL,{
 "Video başlamadıysa üstüne dokun.":["If the video didn’t start, tap it.","Wenn das Video nicht startet, tippe darauf.","Si la vidéo n’a pas démarré, touche-la."],
 "Oynatıcıya ulaşılamadı. İnternetini kontrol edip şarkıyı yeniden aç.":["Couldn’t reach the player. Check your connection and open the song again.","Der Player ist nicht erreichbar. Prüf deine Verbindung und öffne den Song erneut.","Lecteur injoignable. Vérifie ta connexion et rouvre la chanson."],
 "Bu video şu an burada açılmıyor.":["This video can’t be played here right now.","Dieses Video lässt sich hier gerade nicht abspielen.","Cette vidéo ne peut pas être lue ici pour le moment."],
+"Reklam bitince dans başlar.":["The dance starts after the ad.","Der Tanz startet nach der Werbung.","La danse commence après la pub."],
 "YouTube’da aç":["Open on YouTube","Auf YouTube öffnen","Ouvrir sur YouTube"],
 "Dans stüdyosunda öğrendiğin bölümler ve hız tercihin de tarayıcında durur. Bize gönderilmez.":["The parts you’ve learned in the dance studio and your speed setting also stay in your browser. They are not sent to us.","Auch die im Tanzstudio gelernten Teile und dein Tempo bleiben in deinem Browser. Sie werden nicht an uns gesendet.","Les parties apprises dans le studio de danse et ta vitesse restent aussi dans ton navigateur. Elles ne nous sont pas envoyées."]
 });
@@ -88,12 +89,14 @@ const aralik=()=>{const son=Math.min(o.sure||o.s.sn,1e4)-.7,[a,b]=o.kip==='tam'?
 
 // ---- Oynatıcı ----
 const yolla=(event,func,args)=>{if(f?.contentWindow)try{f.contentWindow.postMessage(JSON.stringify({event,func,args,id:'dans',channel:'widget'}),new URL(f.src).origin)}catch{}};
-const komut=(func,...args)=>yolla('command',func,args);
+// Oynatıcı ilk ileti olarak "listening" bekler; ondan önce komut giderse hiç yanıt vermez
+const komut=(func,...args)=>{if(o?.bagli)yolla('command',func,args)};
 const simdi=()=>o.t+(o.caliyor?(performance.now()-o.an)/1000*o.gercek:0);
 const sayDur=()=>{clearTimeout(sayim);sayim=0;const e=alan.querySelector('.ds-say');if(e){e.hidden=true;e.textContent=''}};
 const cal=()=>{o.bekle=0;komut('playVideo');komut('setPlaybackRate',o.hiz)};
 const bastan=()=>{
- sayDur();const[a]=aralik();o.t=a;o.an=performance.now();o.ara=o.an;
+ sayDur();if(!o.basladi){cal();return}
+ const[a]=aralik();o.t=a;o.an=performance.now();o.ara=o.an;
  komut('seekTo',a,true);
  if(!kayit.say){cal();return}
  // Geri sayım: video durur, altındaki alanda büyük rakamlar görünür
@@ -113,12 +116,15 @@ addEventListener('message',e=>{
  if(!o.bagli){o.bagli=true;komut('addEventListener','onError');hataYaz('')}
  if(v.event==='onError'){hataYaz('Bu video şu an burada açılmıyor.');return}
  const b=v.info;if(!b||typeof b!=='object')return;
+ // Reklam sürerken oynatıcı "başlamadı" der ama süre ilerler; o süre dansın süresi değildir
+ if(Number.isInteger(b.playerState)&&b.playerState!==-1&&o.reklam){o.reklam=false;durumYaz()}
+ if((b.playerState??o.drm)===-1){if(b.currentTime>.3&&!o.reklam){o.reklam=true;durumYaz()}delete b.currentTime;delete b.duration}
  if(b.duration>5)o.sure=b.duration;
  if(b.playbackRate>0)o.gercek=b.playbackRate;
  // Başa sarınca eski konum bir süre daha gelebilir
  if(Number.isFinite(b.currentTime)&&(performance.now()-o.ara>900||Math.abs(b.currentTime-aralik()[0])<1)){o.t=b.currentTime;o.an=performance.now()}
  if(Number.isInteger(b.playerState)){
-  const c=b.playerState===1,eski=o.caliyor;
+  const c=b.playerState===1,eski=o.caliyor;o.drm=b.playerState;
   if(c&&!eski){
    if(o.gercek!==o.hiz)komut('setPlaybackRate',o.hiz);
    // Video yüklenirken başka bölüm seçildiyse ya da geri sayım açıksa ilk oynatışta başa alınır
@@ -145,7 +151,7 @@ const hataYaz=s=>{if(o)o.hata=s;const e=alan.querySelector('.ds-hata');if(e)e.in
 const hizYaz=()=>alan.querySelectorAll('[data-hiz]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.hiz===o.hiz));
 const durumYaz=()=>{
  const e=alan.querySelector('.ds-durum');if(!e)return;
- e.textContent=!o.basladi?t('Video başlamadıysa üstüne dokun.'):o.kip==='tam'?t('Dansın tamamı, {0}. tur',o.tur):t(o.kip==='buraya'?'Baştan bölüm {0} sonuna, {1}. tur':'Bölüm {0}, {1}. tur',o.i+1,o.tur);
+ e.textContent=o.reklam?t('Reklam bitince dans başlar.'):!o.basladi?t('Video başlamadıysa üstüne dokun.'):o.kip==='tam'?t('Dansın tamamı, {0}. tur',o.tur):t(o.kip==='buraya'?'Baştan bölüm {0} sonuna, {1}. tur':'Bölüm {0}, {1}. tur',o.i+1,o.tur);
  const b=alan.querySelector('[data-cal]'),c=o.caliyor||o.bekle;b.setAttribute('aria-label',t(c?'Duraklat':'Oynat'));b.classList.toggle('calar',!!c);
  alan.querySelector('.ds-oda').classList.toggle('calar',!!o.caliyor)};
 

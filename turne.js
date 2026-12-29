@@ -214,7 +214,7 @@ if(varMi){
  addEventListener('scroll',uyan,{passive:true});
  new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width),h=Math.round(e.contentRect.height);if(!w||!h||w===G&&h===Y)return;const en=w!==G;G=w;Y=h;o=AKICI.oran(2,1.25);tuval.width=G*o;tuval.height=Y*o;if(en)zemin=null;uyan()}).observe(tuval);
  new IntersectionObserver(([e])=>{gorunur=e.isIntersecting;if(gorunur){sonK=performance.now();uyan()}}).observe(tuval);
- document.fonts?.ready.then(uyan);
+ document.fonts?.ready.then(uyan);document.addEventListener('temadegisti',()=>{zemin=null;uyan()});
  const bul=e=>{const q=Math.max(0,Math.min(N,v)),i=Math.min(N-1,Math.floor(q)),p=parcalar[i],[cx,cy,k]=kamera(v,nokta(p,yumusak(q-i)*p.boy));let en=null,u=38;for(const d of duraklar){const m=Math.hypot((d.x-cx)*k+G/2-e.offsetX,(d.y-cy)*k+(Y-ALT())/2-e.offsetY);if(m<u){u=m;en=d}}return en&&liste.querySelector(`[data-ad="${en.k.gun}"]`)};
  tuval.onclick=e=>bul(e)?.scrollIntoView({block:'center',behavior:sakin()?'instant':'smooth'});
  tuval.onpointermove=e=>{if(e.pointerType==='mouse')tuval.style.cursor=bul(e)?'pointer':''};

@@ -22,7 +22,7 @@
 .at-salon li:after{content:"";position:absolute;z-index:-1;inset:auto -24px 8px;height:100px;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 58%,#0000),#0000);transition:opacity .25s;opacity:.75}
 .at-salon li:has(.at-mak:is(:hover,:focus-visible)):after{opacity:1}
 
-.at-mak{position:relative;display:grid;grid-template-columns:100%;grid-template-rows:auto auto auto auto 1fr;width:100%;padding:0;border:0;border-radius:0;background:none;color:#fff;font:inherit;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.at-mak{position:relative;display:grid;place-items:stretch;grid-template-columns:100%;grid-template-rows:auto auto auto auto 1fr;width:100%;padding:0;border:0;border-radius:0;background:none;color:#fff;font:inherit;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .at-mak:focus-visible{outline:4px solid var(--butter);outline-offset:6px}
 /* Koridora bakan yan yüz: soldaki makinelerde sağda, sağdakilerde solda */
 .at-mak:before{content:"";position:absolute;top:0;bottom:0;left:100%;width:14px;background:linear-gradient(color-mix(in srgb,var(--c) 62%,#000),color-mix(in srgb,var(--c) 22%,#08050a) 60%);clip-path:polygon(0 0,100% 16px,100% calc(100% - 16px),0 100%)}

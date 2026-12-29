@@ -17,7 +17,8 @@ addEventListener('fetch',e=>{
  const sayfa=r.mode==='navigate',anahtar=sayfa&&/\/(index\.html)?$/.test(u.pathname)?KOK:u.origin+u.pathname;
  e.respondWith((async()=>{
   try{
-   const y=await fetch(r);
+   // GitHub dosyaları 10 dakika saklatır; sormadan kullanılırsa güncellemeden hemen sonra eski ve yeni dosyalar karışıp sayfayı bozar
+   const y=await fetch(r,/\.(js|css|html)$|\/$/.test(u.pathname)?{cache:'no-cache'}:undefined);
    if(y.status===200&&y.type==='basic'){const k=y.clone();e.waitUntil(caches.open(AD).then(c=>c.put(anahtar,k)).catch(()=>{}))}
    return y;
   }catch(h){const y=await(await caches.open(AD)).match(anahtar);if(y)return y;throw h}
