@@ -22,3 +22,15 @@ addEventListener('fetch',e=>{
    return y;
   }catch(h){const y=await(await caches.open(AD)).match(anahtar);if(y)return y;throw h}
  })())});
+
+// ---- Bildirimler (bildirim.js): metin yönetim sayfasında yazılır, burada gösterilir ----
+addEventListener('push',e=>{
+ let v={};try{v=e.data.json()}catch{}
+ e.waitUntil(registration.showNotification(v.b||'manifest',{body:v.m||'',lang:v.d||'tr',tag:v.t,icon:'simge/neon-192.png',badge:'simge/bildirim-96.png',data:/^#[a-z]+$/.test(v.u)?v.u:'#haberler'}))});
+addEventListener('notificationclick',e=>{
+ e.notification.close();const u=KOK+(e.notification.data||'');
+ e.waitUntil((async()=>{
+  // Açık sekme varsa o öne gelir, yoksa yenisi açılır
+  const l=await clients.matchAll({type:'window',includeUncontrolled:true}),c=l.find(c=>/^(index\.html)?([?#]|$)/.test(c.url.slice(KOK.length))&&c.url.startsWith(KOK));
+  if(c)try{await c.focus();await c.navigate(u);return}catch{}
+  await clients.openWindow(u)})())});

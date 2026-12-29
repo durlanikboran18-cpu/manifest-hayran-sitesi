@@ -131,3 +131,11 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - Yeni şarkı `dans.js` içindeki `SARKI` listesine eklenir (`ad` site.js'teki adla aynı olmalı, `v` video numarası, `sn` süre, `bpm` tempo). Bölümler tempoya göre tam sekizliklerden hesaplanır, elle ölçülmedi; ziyaretçi başını ve sonunu saniye saniye kaydırabilir. Süre ya da tempo değişirse eski işaretler başka bölüme kayar.
 - Oynatıcının üstüne bir şey konmaz, görüntüsü aynalanmaz: YouTube kuralı.
 - `video.js`, iPhone uygulamasında bu sayfanın komutlarını oynatıcıya aktarır.
+
+## Haber bildirimleri (29 Aralık 2026)
+
+- `bildirim.js`, `bildirim.css`: `#bildirim` ("Haber ver") sayfası, çevirileri de içinde. Ziyaretçi haber türünü (şarkı, konser, bilet) seçip telefonunda bildirimi açar. Bildirimi gösteren ve dokununca sayfayı açan kod `site-sw.js` sonunda. iPhone'da yalnız ana ekrana eklenen sitede çalışır, sayfa bunu anlatır.
+- Yazma ve gönderme `yonetim.html` içinde: "Önce bu cihaza dene" yalnız o cihaza, "Herkese gönder" iki basıştan sonra o türü seçen herkese gider. Aynı metin bir günde iki kez gönderilemez. Yeni kaydolanlara eski bildirim gitmez.
+- `veritabani/013-bildirim.sql`: tablolar ve işlevler. `veritabani/bildirim-islevi.ts`: Supabase'deki `bildirim` sunucu işlevinin kaynağı (JWT denetimi kapalı; onun yerine `manifest_yonet_bildirim_hazirla`'nın verdiği 15 dakikalık anahtarı ister). Değişirse Supabase'e yeniden yüklenmeli. Ücretli hizmet kullanılmaz.
+- İmza anahtarının herkese açık yarısı `depo.js` içindeki `bildirimAnahtari`'nda, gizli yarısı yalnız `manifest_bildirim_ayar` tablosunda. Anahtar değişirse bütün aboneler kaybolur. `bildirimAnahtari` boşsa sayfa ve düğmeleri görünmez.
+- Yeni haber türü eklenecekse: `bildirim.js` (`TUR`), `yonetim.html`/`yonetim.js`, `013` içindeki tür listeleri (yeni numaralı dosyayla) ve sunucu işlevindeki `HEDEF` birlikte değişmeli.
