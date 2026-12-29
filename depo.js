@@ -20,8 +20,7 @@ window.DEPO={
  // false yapılırsa blog, hesap ve girişli işaretleme gizlenir
  // Şimdilik gizli sayfalar. Bir sayfayı yeniden açmak için adını listeden sil: 'galeri', 'kimsoyluyor'
  // 'klip' veritabani/012-klip-gecesi.sql çalıştırılınca silinir; ?klipdene ile şimdiden denenebilir
- // 'canli' veritabani/011-canli-quiz.sql çalıştırılınca silinir
- gizli:['galeri','kimsoyluyor','canli',...new URLSearchParams(location.search).has('klipdene')?[]:['klip']],
+ gizli:['galeri','kimsoyluyor',...new URLSearchParams(location.search).has('klipdene')?[]:['klip']],
  // Bildirimleri imzalayan anahtarın herkese açık yarısı (gizli yarısı yalnız veritabanında). Boşsa "Haber ver" sayfası görünmez
  bildirimAnahtari:'BLN3AH9z2KQ0LGLppZQa0kDEoYxPCowivSevmRgHRz5BaV3R85T90GP3-Z9QJoZMPECC8O_oFeHqHU3H2wu5LzQ',
  uyelikAcik:true,

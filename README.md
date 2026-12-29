@@ -143,7 +143,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 ## Canlı 1'e 1 quiz (29 Aralık 2026)
 
 - `canli.js`, `canli.css`: `#canli` sayfası, çevirileri de içinde. Davet bağlantısı `#canli-KOD`. Üç kip: arkadaşınla (bağlantıyla), rastgele biriyle, rakip çıkmazsa robotla.
-- `veritabani/011-canli-quiz.sql`: eşleştirme, süre ve puan. Sayfa yarış sürerken saniyede bir `manifest_mac_bak` çağırır; ücretli bir hizmet ya da sürekli bağlantı kullanmaz. Bu dosya çalıştırılmadan `canli` adı `depo.js` içindeki `gizli` listesinden silinmemeli.
+- `veritabani/011-canli-quiz.sql`: eşleştirme, süre ve puan. Sayfa yarış sürerken saniyede bir `manifest_mac_bak` çağırır; ücretli bir hizmet ya da sürekli bağlantı kullanmaz.
 - Sorular `site.js` içindeki `quiz` listesinden gelir, veritabanına yalnız numaraları gider. Listeye soru eklemek yeterlidir; araya eklemek yerine kategorinin sonuna eklenmeli, yoksa eski sayfası açık olan oyuncu başka soru görür.
 - Siteye 14 yaşındakiler de girebildiği için oyuncular arasında yazışma yoktur. Rastgele rakibe yazılan ad gösterilmez, `canli.js` içindeki `AD` listesinden hazır ad verilir. Bu iki kural korunmalı.
 - Süreler iki yerde aynı olmalı: soru 15 saniye, sorular arası 3,5 saniye (`canli.js` içinde `SURE` ve `ARA`, veritabanında `manifest_ic_mac_ilerle`).
