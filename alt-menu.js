@@ -13,8 +13,8 @@ const uygulama=matchMedia('(display-mode:standalone)').matches||navigator.standa
 document.documentElement.classList.toggle('uygulama',uygulama);
 
 // ---- Hangi bölümdeyiz? Listede olmayan sayfalar Menü düğmesine aittir ----
-const GRUP={ana:0,uye:0,sarkilar:1,biletler:2,rehber:2,anilar:2};
-for(const s of ['oyunlar','kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin'])GRUP[s]=3;
+const GRUP={ana:0,uye:0,sarkilar:1,klip:1,biletler:2,rehber:2,anilar:2};
+for(const s of ['oyunlar','kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin','dans'])GRUP[s]=3;
 const sayfa=(h=location.hash)=>{
  const id=h.slice(1);if(id.startsWith('album-'))return'galeri';
  if($(id)?.matches('main'))return id;

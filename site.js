@@ -47,6 +47,7 @@ const kizlar=[
  {id:'esin',ad:'Esin Bahat',rol:'Ana dansçı',c:'#f3d021',t:'#43061f',
   yazi:'Dansa ilkokulda halk oyunlarıyla başladı, lisede salsa ve bachata yaptı. Üniversitede dört yıl uluslararası dans sporu eğitimi aldı ve lisanslı sporcu olarak yarıştı. Gruptan önce profesyonel dansçı ve eğitmendi.',
   bilgi:{'Doğum':'9 Ağustos 2000, İstanbul','Eğitim':'Doğuş Üniversitesi, Psikoloji','Rengi':'Sarı','Stili':'Sade ama cesur','En çok dinlediği':'Alternatif R&amp;B ve pop','Sevdiği kitap':'Nietzsche Ağladığında'}}];
+// konuk: turnenin parçası olmayan, konuk sahne aldıkları etkinlik; biletinde bu ad yazar, turne haritasına ve durak sayısına girmez.
 // Yeni konser eklemek için listeye bir satır ekle. Tarihi geçen konserler kendiliğinden kalkar.
 const konser=[
  {gun:'2027-05-16',sehir:'Hamburg',ulke:'Almanya',salon:'Barclays Arena',saat:'Kapı 18.00, konser 20.00',satici:'Barclays Arena',link:'https://www.barclays-arena.de/events/manifest',c:'#d6006c',t:'#fff'},
@@ -54,17 +55,24 @@ const konser=[
  {gun:'2027-05-20',sehir:'Frankfurt',ulke:'Almanya',salon:'Festhalle',saat:'',satici:'Eventim',link:'https://www.eventim.de/event/manifest-festhalle-frankfurt-22482409/',c:'#43061f',t:'#fff'},
  {gun:'2027-05-23',sehir:'Berlin',ulke:'Almanya',salon:'Uber Arena',saat:'Kapı 18.00, konser 20.00',satici:'AXS',link:'https://www.axs.com/events/1734531',c:'#ff8dbb',t:'#43061f'},
  {gun:'2027-05-25',sehir:'Amsterdam',ulke:'Hollanda',salon:'Ziggo Dome',saat:'Kapı 18.30, konser 20.00',fiyat:'66 €’dan başlıyor',satici:'Eventim',link:'https://www.eventim.nl/en/event/manifest-ziggo-dome-22474761/',c:'#d6006c',t:'#fff'},
- {gun:'2027-05-26',sehir:'Brüksel',ulke:'Belçika',salon:'ING Arena',saat:'Konser 20.00',satici:'ING Arena',link:'https://ing.arena.brussels/en/show/manifest/',c:'#fff0a3',t:'#43061f'}];
+ {gun:'2027-05-26',sehir:'Brüksel',ulke:'Belçika',salon:'ING Arena',saat:'Konser 20.00',satici:'ING Arena',link:'https://ing.arena.brussels/en/show/manifest/',c:'#fff0a3',t:'#43061f'},
+ {gun:'2027-01-23',sehir:'İstanbul',ulke:'Türkiye',salon:'Ora Arena',saat:'',konuk:'M8 Dünya Şampiyonası finali',fiyat:'1.000 TL’den başlıyor. Bilet için en az 8. seviye MLBB hesabı gerekiyor.',satici:'MLBB Esports',link:'https://mlbbesports.com/tickets',c:'#43061f',t:'#fff'}];
 // Geçmiş konserler: [ilk gün, son gün (tek günse boş), şehir, ülke, salon, not]. Yukarıdaki listede tarihi geçenler buraya kendiliğinden eklenir.
 const gecmis=[
  ['2026-12-24','','Münih','Almanya','Zenith',''],
  ['2026-12-12','','Düsseldorf','Almanya','Mitsubishi Electric Halle',''],
+ ['2026-11-28','2026-11-29','Girne','Kıbrıs','Concorde Aria',''],
  ['2026-10-16','','Londra','İngiltere','OVO Arena Wembley','İlk İngiltere konseri.'],
  ['2026-08-28','2026-08-30','İzmir','Türkiye','Kültürpark','Manifestival. Belediyeye göre yaklaşık 30.000 kişi.'],
+ ['2026-08-14','','Kuşadası','Türkiye','Jade Beach Club',''],
  ['2026-08-08','','Bodrum','Türkiye','Gümbet Dolgu Alanı',''],
  ['2026-07-31','','Priştine','Kosova','Sunny Hill Festival Park','Sunny Hill Festivali.'],
  ['2026-07-10','2026-07-12','İstanbul','Türkiye','Festival Park Yenikapı','Manifestival XL.'],
  ['2026-06-13','','Rotterdam','Hollanda','Ahoy, RTM Stage',''],
+ ['2026-06-06','2026-06-07','Ankara','Türkiye','Atatürk Orman Çiftliği','Manifestival.'],
+ ['2026-06-05','','Bursa','Türkiye','AS Merkez',''],
+ ['2026-06-03','','Eskişehir','Türkiye','Vecihi Hürkuş Havacılık ve Teknoloji Parkı',''],
+ ['2026-05-29','2026-05-30','Antalya','Türkiye','Dido Beach',''],
  ['2026-05-20','','Samsun','Türkiye','NYXA Beach',''],
  ['2026-05-15','2026-05-18','İstanbul','Türkiye','Ülker Arena','Dört gecede toplam 50.000’den fazla kişi.'],
  ['2026-05-09','','Gaziantep','Türkiye','Odeon Performans Sanatları Merkezi',''],
@@ -73,12 +81,13 @@ const gecmis=[
  ['2026-05-03','','İzmir','Türkiye','İzmir Arena',''],
  ['2026-04-25','','Lefkoşa','Kıbrıs','NEU Event Park',''],
  ['2025-09-06','','İstanbul','Türkiye','KüçükÇiftlik Park','Yaklaşık 12.000 kişi.'],
+ ['2025-08-30','2025-08-31','İstanbul','Türkiye','Life Park','Manifestival 2.'],
  ['2025-08-28','','Ankara','Türkiye','Etimesgut','Zafer Konserleri.'],
  ['2025-08-03','','Edirne','Türkiye','Trakya Fest',''],
  ['2025-08-01','','İstanbul','Türkiye','Festival Park Yenikapı','İstanbul Festivali’nin açılış gecesi.'],
  ['2025-07-19','','İstanbul','Türkiye','Harbiye Cemil Topuzlu Açıkhava Tiyatrosu','Burs fonu bu konserde duyuruldu.'],
  ['2025-06-28','2025-06-29','İstanbul','Türkiye','Life Park','İlk Manifestival. Yaklaşık 25.000 bilet.'],
- ['2025-02-16','','İstanbul','Türkiye','Jolly Joker Arena','İlk konser.']];
+ ['2025-02-16','2025-02-17','İstanbul','Türkiye','Jolly Joker Arena','İlk konser.']];
 // Turne rehberi, konser tarihine göre: adres, ulaşım, çanta, bilinmesi iyi olanlar, salonun sayfaları
 const rehber={
  '2027-05-16':{adres:'Hellgrundweg 50, 22525 Hamburg',yol:'S3 veya S5 ile Stellingen durağına git, oradan arenaya servis otobüsü kalkıyor. Konser biletin o gün toplu taşımada da geçerli.',canta:'En uzun kenarı 29,7 cm’yi (A4) geçen çanta ve sırt çantası giremez. Büyükler için E2 girişinin önünde 4 €’luk emanet var, yeri sınırlı.',ek:'Bavul, kask ve bebek arabası hiç alınmıyor.',site:[['Ulaşım','https://www.barclays-arena.de/besuch-planen/anreise'],['Giriş kuralları','https://www.barclays-arena.de/besuch-planen/einlass-sicherheit']]},
@@ -125,8 +134,9 @@ const remiks=[
  {ad:'Outro (Extended Version)',not:'5 Eylül 2025, Manifestival (deluxe)',yt:'https://www.youtube.com/watch?v=Gzgik5eAPrY',sp:'https://open.spotify.com/track/658uSzuSa48lcD6fiWFwjT',kapak:'YWBN3vBrenA'}];
 // Soru eklemek için ilgili kategorinin sorular listesine satır ekle: [soru, doğru cevap, [üç yanlış], açıklama]
 // Her oyunda 10 soru gelir, önce çözülmemiş olanlar. Soru ve cevaplar düz metindir.
-const gizli=DEPO.gizli||[];
-const sayfalar=['harita','kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist','haftanin',...DEPO.defterAcik?['anilar']:[]].filter(s=>!gizli.includes(s));
+const gizli=[...DEPO.gizli||[],...DEPO.bildirimAnahtari?[]:['bildirim']];
+if(gizli.includes('bildirim'))document.querySelectorAll('[data-bildirim]').forEach(e=>e.remove());
+const sayfalar=['harita','kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','hayranlar','galeri','haberler','bildirim','oneri','ara','rehber','duello','setlist','haftanin','klip','dans',...DEPO.defterAcik?['anilar']:[]].filter(s=>!gizli.includes(s));
 // Galeri gizliyken hikâyedeki ve Big5 sayfasındaki albüm düğmeleri de kalkar
 if(gizli.includes('galeri')){document.querySelectorAll('a[href^="#album-"]').forEach(a=>a.remove());for(const d of ICERIK.durak)if(d.git?.startsWith('#album-'))delete d.git}
 gizli.forEach(s=>document.querySelectorAll(`a[href="#${s}"]`).forEach(a=>(a.closest('li')||a).remove()));
@@ -274,7 +284,7 @@ const quiz=[
   ['24 Aralık 2026’daki Münih konseri hangi salondaydı?','Zenith',['Olympiahalle','Festhalle','Tonhalle'],'Düsseldorf konserinden 12 gün sonraydı.'],
   ['12 Aralık 2026’da hangi şehirde sahneye çıktılar?','Düsseldorf',['Münih','Köln','Hamburg'],'Salon Mitsubishi Electric Halle’ydi.'],
   ['Haziran 2026’da Hollanda’nın hangi şehrinde konser verdiler?','Rotterdam',['Amsterdam','Utrecht','Eindhoven'],'Konser 13 Haziran 2026’da Ahoy’daydı.'],
-  ['2026 yazında Manifestival İstanbul’dan başka hangi şehirde yapıldı?','İzmir',['Ankara','Bodrum','Adana'],'İzmir’deki festival ağustosun sonunda üç gün sürdü.'],
+  ['2026 yazında Manifestival İstanbul’dan başka hangi şehirde yapıldı?','İzmir',['Antalya','Bodrum','Adana'],'İzmir’deki festival ağustosun sonunda üç gün sürdü.'],
   ['İzmir’deki Manifestival nerede yapıldı?','Kültürpark',['İzmir Arena','Life Park','Festival Park Yenikapı'],'Tarih 28-30 Ağustos 2026’ydı.'],
   ['İlk Manifestival nerede yapıldı?','Life Park',['Kültürpark','Ülker Arena','KüçükÇiftlik Park'],'28 ve 29 Haziran 2025’te, İstanbul’da.'],
   ['Burs fonu hangi sahnedeki konserde duyuruldu?','Harbiye Cemil Topuzlu Açıkhava Tiyatrosu',['Life Park','Ülker Arena','Jolly Joker Arena'],'Konser 19 Temmuz 2025’teydi.'],
@@ -303,7 +313,7 @@ const haberler=[
  ['2026-08-03','Grubun Londra’ya taşınacağı açıklandı','Tolga Akış, üyelerin eylülde Londra’ya taşınacağını duyurdu.','NTV','https://www.ntv.com.tr/yasam/galeri-manifest-grubu-turkiyeden-ayriliyor-surpriz-karari-menajerleri-acikladi-1735794'],
  ['2026-08-02','Sunny Hill’de Katy Perry’den önce sahnedeydiler','Grup, Priştine’deki festivalde Katy Perry’den hemen önce çaldı.','Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494']];
 const tum=[...galeri,...ICERIK.album].flatMap(g=>g.foto||[]);
-const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['LANXESS arena','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Festhalle','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html'],['Uber Arena','https://www.uber-arena.de/en/faqs'],['Ziggo Dome','https://www.ziggodome.nl/belangrijk/'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
+const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['fancam.tr','https://fancam.tr/sanatci/manifest'],['GZT26','https://www.gzt26.com/manifestten-eskisehirde-unutulmaz-konser-cosku-dolu-bir-gece-yasandi'],['Kent Gazetesi','https://www.kentgazetesi.com/bursada-manifest-ruzgari-binlerce-genc-as-merkezde-bulustu/'],['Gecce','https://www.gecce.com.tr/haber/manifest-kibrista-iki-gece-ust-uste-sahne-aldi-surprizlerimiz-var-334157.html'],['MLBB Esports','https://mlbbesports.com/tickets'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['LANXESS arena','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Festhalle','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html'],['Uber Arena','https://www.uber-arena.de/en/faqs'],['Ziggo Dome','https://www.ziggodome.nl/belangrijk/'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
 
 const pic=k=>`<img class="pic" src="photos/${k.id}.webp" width="740" height="1190" loading="lazy" decoding="async" alt="${t('{0} kartı',k.ad)}">`;
 const tumGecmis=[...konser.filter(k=>gunu(k)<bugun).map(k=>[k.gun,'',k.sehir,k.ulke,k.salon,'']),...gecmis].sort((a,b)=>b[0].localeCompare(a[0]));
@@ -377,7 +387,7 @@ const profil=(k,e)=>{
  const r=e.querySelector('.yuz').getBoundingClientRect();
  const u=document.createElement('div'),y=document.createElement('div');
  u.className='ucan';y.className='yikama';u.style.cssText=`--c:${k.c};--kw:${r.width}px`;u.innerHTML=yuzler(k);
- y.style.background=`radial-gradient(circle at ${r.x+r.width/2}px ${r.y+r.height/2}px,${k.c},#070508 70%)`;
+ y.style.background=`radial-gradient(circle at ${r.x+r.width/2}px ${r.y+r.height/2}px,${k.c},${TEMA.zemin} 70%)`;
  document.body.append(y,u);location.hash=k.id;
  // Adres değişince sayfa çizilir; hedef resim o zaman ölçülür
  addEventListener('hashchange',()=>requestAnimationFrame(()=>{
@@ -723,6 +733,7 @@ const rozet=[
  {id:'setlist',ad:'Setlist kâhini',nasil:'Setlist tahmininde 10 şarkının hepsini seç.',s:'<path d="M30 35h40M30 50h40M30 65h22" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>',c:'#43061f',t:'#fff0a3',v:()=>!!sakla('setlist-tam')},
  {id:'duello',ad:'Taraf tuttun',nasil:'Haftanın düellosunda oy ver.',s:'VS',c:'#fff0a3',t:'#43061f',v:()=>!!sakla('duello-oy')},
  {id:'kulak',ad:'Altın kulak',nasil:'“Kim söylüyor?” oyununda bir şarkıyı bitir.',s:'<path d="M42 28h16v24a8 8 0 0 1-16 0z"/><path d="M34 46a16 16 0 0 0 32 0M50 62v11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',c:'#ff8dbb',t:'#43061f',v:()=>!!sakla('soz-bitti')},
+ {id:'dans',ad:'Koreografi tamam',nasil:'Dans stüdyosunda bir şarkının bütün bölümlerini öğren.',s:'<circle cx="54" cy="27" r="6"/><path d="M30 34l15 7 15-1 10-12M48 42l-2 14-11 15M46 56l13 4 2 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',c:'#d6006c',t:'#fff',v:()=>DANS.biten()>0},
  {id:'kartset',ad:'İlk set',nasil:'Kart koleksiyonunda bir üyenin dört kartını da topla.',s:'4/4',c:'#d6006c',t:'#fff',v:()=>KOLEKSIYON.ilkSet()},
  {id:'kartalbum',ad:'Albüm dolu',nasil:'Kart koleksiyonundaki 24 kartın hepsini topla.',s:'24',c:'#43061f',t:'#fff0a3',v:()=>KOLEKSIYON.dolu()},
  {id:'defter',ad:'İlk sayfa',nasil:'Konser defterine gittiğin bir konseri ekle.',s:'<path d="M31 27h32a6 6 0 0 1 6 6v40H37a6 6 0 0 1-6-6z"/><path d="M42 41h17M42 52h11" fill="none" stroke="#fff0a3" stroke-width="5" stroke-linecap="round"/>',c:'#d6006c',t:'#fff',v:()=>!!sakla('defter')}];
@@ -834,7 +845,7 @@ const araDizin=()=>[
  ...tumGecmis.map(g=>({tur:'Geçmiş konser',ad:t(g[2]),alt:`${aralik(g)} ${g[0].slice(0,4)}, ${t(g[4])}`,l:'biletler',h:g[0],ek:`${g[2]} ${g[3]} ${t(g[3])} ${g[5]} ${t(g[5])}`})),
  ...(gizli.includes('galeri')?[]:ICERIK.album).map(a=>({tur:'Albüm',ad:t(a.ad),alt:t(a.yer),l:'album-'+a.id,ek:`${a.ad} ${a.yer} ${a.v.map(v=>t(v[1])).join(' ')} foto video`})),
  ...haberler.map(n=>({tur:'Haber',ad:t(n[1]),alt:yaz({gun:n[0]},{day:'numeric',month:'long',year:'numeric'}),l:'haberler',h:n[1],ek:`${n[1]} ${n[2]} ${t(n[2])}`})),
- ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Kart koleksiyonu','koleksiyon'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın şarkısı','haftanin'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Hayran haritası','harita'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Işık çubuğu','isik.html'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[...DEPO.defterAcik?[['Konser defteri','anilar']]:[],['Blog','blog'],['Hesabım','hesap']]:[]].filter(x=>!gizli.includes(x[1])).map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
+ ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Kart koleksiyonu','koleksiyon'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın şarkısı','haftanin'],['Dans stüdyosu','dans'],['Klip gecesi','klip'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Hayran haritası','harita'],['Galeri','galeri'],['Haberler','haberler'],['Haber ver','bildirim'],['Öneri','oneri'],['Işık çubuğu','isik.html'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[...DEPO.defterAcik?[['Konser defteri','anilar']]:[],['Blog','blog'],['Hesabım','hesap']]:[]].filter(x=>!gizli.includes(x[1])).map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
 let araSon=[];
 const araCiz=()=>{
  const k=sade($('ara-k').value).split(/\s+/).filter(Boolean);
@@ -857,7 +868,6 @@ const uyeCiz=(k,n)=>{
  u.innerHTML=`<div class="nd-film">${DUNYA.sahne}<div class="nd-akis"><section class="nd-giris in"><a class="back" href="#kizlar">${t('Tüm kızlara dön')}</a><div class="nd-yan">${DUNYA.ad(k)}<p class="role">${t(k.rol)}</p></div><div class="sol"><span class="holo">${pic(k)}</span><button type="button" class="dugme" data-boya="${k.id}"></button></div><p class="text">${t(k.yazi)}</p></section>
  <ol class="nd-hikaye">${ICERIK.bio[k.id].map(([b,y])=>`<li class="nd-bolum"><div><h2>${t(b)}</h2><p>${t(y)}</p></div></li>`).join('')}</ol></div></div>
  <div class="in"><div class="bioek nd-son"><h2>${t('Kısaca')}</h2><dl class="nd-jenerik">${Object.entries(k.bilgi).map(b=>`<div><dt>${t(b[0])}</dt><dd>${t(b[1])}</dd></div>`).join('')}</dl></div>
- <div class="bioek"><h2>${t('Şarkılarda onun sesi')}</h2><p>${t('Her çizgi bir şarkı. Renkli parçalarda {0} öne çıkıyor, taralı parçaları hep birlikte söylüyorlar.',k.ad.split(' ')[0])}</p>${soz.harita(n)}${gizli.includes('kimsoyluyor')?'':`<a class="dugme ikinci" style="margin-top:24px" href="#kimsoyluyor">${t('Kim söylüyor? oyununu oyna')}</a>`}</div>
  <nav class="kardes" aria-label="${t('Diğer üyeler')}">${yan(o,'Önceki üye','m14 5-7 7 7 7')}${yan(s,'Sonraki üye','m10 5 7 7-7 7')}</nav></div>`;
  DUNYA.kur(u.querySelector('.nd-film'),n);
 };
@@ -877,18 +887,23 @@ const ac=ilk=>{
  if(onceki==='quiz'&&id!=='quiz'){araVer();ciz()}
  if(onceki==='test'&&id!=='test'){tst=[];testCiz()}
  if(onceki==='sureli'&&id!=='sureli')surBitir();
+ if(onceki==='dans'&&id!=='dans')dans.birak();
  if(id==='galeri'&&alb!==albumId){albumId=alb;galeriCiz()}
  if(id==='gunun')gunCiz();
  if(id==='sureli'&&!sur)surCiz();
  if(id==='rozetler')rozetCiz();
  if(id==='duello')duelloCiz();
  if(id==='koleksiyon')koleksiyon.ciz();
+ if(id==='bildirim'&&say)bildirim?.ac();
  if(id==='sarkilar')sarki??=SARKITUNEL($('sarkilar'),SGRUP,t,{adet,kazanan:haftanin.kazanan});
  onceki=id;
  $('ana').hidden=!!(k||say);u.hidden=!k;if(!k)DUNYA.birak();if(yeni==='ana')atari.ciz();
  for(const s of sayfalar)$(s).hidden=s!==id;
+ const dansta=id==='dans'&&dans.gir();
+ if(id==='klip')klip.ac();else klip.birak();
  if(id==='haftanin'||id==='sarkilar'){haftanin.ciz();haftanin.yenile()}
- document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin'].includes(id)?'oyunlar':['rehber','anilar'].includes(id)?'biletler':id==='harita'?'hayranlar':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin','dans'].includes(id)?'oyunlar':['rehber','anilar'].includes(id)?'biletler':id==='harita'?'hayranlar':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(dansta)return;
  if(say){scrollTo({top:kal||0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef&&id==='sarkilar'&&sarki.bul(hedef)){hedef='';say.querySelector('h1').focus({preventScroll:true})}else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
  if(!k){if(kal!==undefined)scrollTo({top:kal,behavior:'instant'});else if(id==='ana')scrollTo({top:0,behavior:'instant'});else if(id&&$(id))$(id).scrollIntoView({behavior:'instant'});return}
  uyeCiz(k,n);EFEKT.ciz();
@@ -901,13 +916,16 @@ const dilUygula=()=>{
  sabit.forEach(f=>f());veriCiz();koleksiyon.ciz();ciz();testCiz();gunCiz();surCiz();rozetCiz();araCiz();haf.k.forEach((_,i)=>hafKart(i));
  for(const[el,p]of canli)el.isConnected?yz(el,...p):canli.delete(el);
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
- katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();kaset.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();atari.ciz();uyelik?.ciz();anilar&&anilar.ciz();
+ katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();kaset.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();klip.ciz();dans.ciz();atari.ciz();bildirim?.ciz();uyelik?.ciz();anilar&&anilar.ciz();
  const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);
  EFEKT.ciz();
 };
 $('dil').onchange=e=>{dil=e.target.value;sakla('dil',dil);const g=new Set((sakla('diller')||'').split(',').filter(d=>yerel[d]));g.add(dil);sakla('diller',[...g].join());dilUygula();rozetBak()};
 const soz=SOZ({$,t,adet,kizlar,sakla,kar,paylas,bitince:()=>rozetBak()});
 const haftanin=HAFTANIN({$,t,adet,gruplar:SGRUP,yerel,dil:()=>dil,bugun:bugunTR,degisti:()=>sarki?.hafta()});
+const klip=KLIP({$,t,adet,yerel,dil:()=>dil});
+const dans=DANS({$,t,paylas,rozetBak:()=>rozetBak()});
+const bildirim=gizli.includes('bildirim')?null:BILDIRIM({$,t,sakla,yerel,dil:()=>dil});
 const harita=HARITA({$,t,dil:()=>dil,paylas});
 const turne=TURNE({$,t,dil:()=>dil,adet,yaz,gunu,konser,sirada,takvim,S24,ANDROID,NEON:EFEKT.NEON});
 const tunel=TUNEL($('hikaye'),ICERIK.durak,t);
@@ -921,9 +939,9 @@ if(!uyelik)document.querySelectorAll('[data-uyelik]').forEach(e=>e.remove());
 const koleksiyon=KOLEKSIYON({$,t,kizlar,sakla,yerel,dil:()=>dil,bugunTR,rozetBak:()=>rozetBak(),paylas});
 // Oyunlar atari salonu: makinelerin ışıklı satırındaki rekorlar
 const atari=ATARI({$,t,skorlar:()=>{
- const q=Math.max(0,...quiz.map(q=>+enIyi(q.id)||0)),kv=KOLEKSIYON.oku(),g=js('gunun'),sz=Object.keys(js('soz-rekor')).length,kr=+sakla('kart-rekor')||0,sr=+sakla('sureli-rekor')||0,rz=js('rozetler'),rn=rozet.filter(r=>rz[r.id]).length;
+ const q=Math.max(0,...quiz.map(q=>+enIyi(q.id)||0)),kv=KOLEKSIYON.oku(),g=js('gunun'),sz=Object.keys(js('soz-rekor2')).length,kr=+sakla('kart-rekor')||0,sr=+sakla('sureli-rekor')||0,rz=js('rozetler'),rn=rozet.filter(r=>rz[r.id]).length;
  return{quiz:q&&t('Rekor: {0}',q+'/10'),koleksiyon:kv.gun===bugunTR()&&t('Albümün: {0} / {1}',Object.keys(kv.k).length,24),kimsoyluyor:sz&&t('Bitirdiğin şarkı: {0} / {1}',sz,ICERIK.parca.length),
-  kartlar:kr&&t('En iyi: {0} hamle',kr),sureli:sr&&t('Rekor: {0}',sr),gunun:g.gun===bugunTR()&&t('Serim: {0}',adet(+g.seri||1,'gün')),rozetler:rn&&t('Sende: {0} / {1}',rn,rozet.length)};
+  kartlar:kr&&t('En iyi: {0} hamle',kr),sureli:sr&&t('Rekor: {0}',sr),gunun:g.gun===bugunTR()&&t('Serim: {0}',adet(+g.seri||1,'gün')),dans:DANS.biten()&&t('Öğrendiğin dans: {0} / {1}',DANS.biten(),DANS.adet),rozetler:rn&&t('Sende: {0} / {1}',rn,rozet.length)};
 }});
 EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>{tunel.renk?.(r);turne.renk()}});
 dilUygula();rozetBak(true);

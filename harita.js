@@ -72,9 +72,9 @@ const sahne=(tuval,secilen)=>{
  let bicim='',adimlar=null;const kucuk=yap(1,1).getContext('2d'),bitir=()=>kucuk.drawImage(zemin,0,0,1,1);
  const zeminCiz=function*(m){
   const[k,a,b]=m;zemin.width=G*o;zemin.height=Y*o;
-  z.setTransform(o,0,0,o,0,0);z.fillStyle='#070508';z.fillRect(0,0,G,Y);
+  z.setTransform(o,0,0,o,0,0);z.fillStyle=TEMA.zemin;z.fillRect(0,0,G,Y);
   const har=()=>z.setTransform(o*k,0,0,o*k,o*a,o*b);
-  z.save();har();z.clip(kara,'evenodd');z.setTransform(o,0,0,o,0,0);z.fillStyle='#150d18';z.fillRect(0,0,G,Y);
+  z.save();har();z.clip(kara,'evenodd');z.setTransform(o,0,0,o,0,0);z.fillStyle=TEMA.kara;z.fillRect(0,0,G,Y);
   const n=yap(7*o,7*o),nx=n.getContext('2d');nx.fillStyle='#5b2a4d';nx.beginPath();nx.arc(3.5*o,3.5*o,.95*o,0,7);nx.fill();
   z.setTransform(1,0,0,1,Math.round(a*o),Math.round(b*o));z.fillStyle=z.createPattern(n,'repeat');z.fillRect(-a*o,-b*o,G*o,Y*o);z.restore();bitir();yield;
   z.lineJoin='round';har();
@@ -83,7 +83,7 @@ const sahne=(tuval,secilen)=>{
   z.setTransform(o,0,0,o,0,0);
   z.fillStyle='#ffffff52';for(const s of SEHIR){const[p,q]=yer(s,m);z.beginPath();z.arc(p,q,1.4,0,7);z.fill()}
   // Kenarlar karanlığa karışır
-  const kn=Math.min(56,G*.1);for(const[x1,y1,x2,y2]of[[0,0,kn,0],[G,0,G-kn,0],[0,0,0,kn],[0,Y,0,Y-kn]]){const g=z.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,'#070508');g.addColorStop(1,'#07050800');z.fillStyle=g;z.fillRect(0,0,G,Y)}
+  const kn=Math.min(56,G*.1);for(const[x1,y1,x2,y2]of[[0,0,kn,0],[G,0,G-kn,0],[0,0,0,kn],[0,Y,0,Y-kn]]){const g=z.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,TEMA.zemin);g.addColorStop(1,TEMA.zemin+'00');z.fillStyle=g;z.fillRect(0,0,G,Y)}
  };
  const hazirla=()=>{const m=olc(),y=[...m,G,Y,o].join();if(bicim!==y||!adimlar){bicim=y;adimlar=zeminCiz(m);zeminM=null}if(adimlar.next().done){adimlar=null;zeminM=m}};
  const boya=()=>{
@@ -103,7 +103,7 @@ const sahne=(tuval,secilen)=>{
   if(eski){eski=false;boya()}
   if(hedef){hedef.bas||=performance.now();const p=Math.max(0,Math.min(1,(zaman-hedef.bas)/650)),e=1-(1-p)**3;kam=hedef.den.map((v,i)=>v+(hedef.e[i]-v)*e);if(p===1)hedef=null;else gecis=e}
   const m=olc(),ben=benim();x.setTransform(1,0,0,1,0,0);
-  if(hedef){x.fillStyle='#070508';x.fillRect(0,0,G*o,Y*o);kaydir(onceki,oncekiM,m,1);kaydir(zemin,zeminM,m,gecis);x.globalAlpha=1}else x.drawImage(zemin,0,0);
+  if(hedef){x.fillStyle=TEMA.zemin;x.fillRect(0,0,G*o,Y*o);kaydir(onceki,oncekiM,m,1);kaydir(zemin,zeminM,m,gecis);x.globalAlpha=1}else x.drawImage(zemin,0,0);
   x.setTransform(o,0,0,o,0,0);
   x.globalCompositeOperation='lighter';
   for(const{s,n}of liste()){const[p,q]=yer(s,m),b=(s===ben?34:22)+8*Math.log2(1+(n||2)),u=Math.min(b,96)*(G<600?.85:1);if(p<-u||p>G+u||q<-u||q>Y+u*2)continue;

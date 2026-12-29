@@ -6,6 +6,7 @@ Object.assign(window.DIL,{
 "{0}. durak":["Stop {0}","Stopp {0}","Étape {0}"],
 "durak":["stop","Stopp","étape"],
 "Arada {0} var":["{0} in between","{0} dazwischen","{0} entre les deux"],
+"M8 Dünya Şampiyonası finali":["M8 World Championship final","Finale der M8-Weltmeisterschaft","Finale du championnat du monde M8"],"konuk":["guest","Gast","invité"],
 "Avrupa turnesi {0}":["Europe tour {0}","Europatour {0}","Tournée européenne {0}"],
 "Hayran hatırası, girişte geçmez":["Fan souvenir, not valid for entry","Fan-Andenken, gilt nicht als Ticket","Souvenir de fan, non valable à l’entrée"],
 "Kopar":["Tear","Abreißen","Détacher"],
@@ -36,16 +37,16 @@ const GENEL='<path d="M0 110V76h26v34zM32 110V52h22v58zM60 110V68h28v42zM94 110V
 const koyuMu=c=>{const n=parseInt(c.slice(1),16);return .3*(n>>16)+.59*(n>>8&255)+.11*(n&255)<60};
 
 // ---- Biletler ----
-const liste=$('bilet'),acik=new Set();
+const liste=$('bilet'),acik=new Set(),turda=konser.filter(k=>!k.konuk);
 const DIS=S24('<path d="m5 12.500 4.500 4.500L19 7"/>'),TAK=S24('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5"/>'),YER=S24('<path d="M12 22S4 15 4 9a8 8 0 0 1 16 0c0 6-8 13-8 13z"/><circle cx="12" cy="9" r="2.500"/>');
 const etiket=k=>t(acik.has(k.gun)?'{0} hatıra biletini geri tak':'{0} hatıra biletini kopar, salonu ve geri sayımı gör',t(k.sehir));
 const bilet=k=>`<li class="ty-bilet${acik.has(k.gun)?' acik':''}" data-ad="${k.gun}" style="--c:${k.c};--t:${k.t};--g:${koyuMu(k.c)?'#ffffff24':'#00000030'}">
 <div class="ty-on"><div class="ty-salon"><canvas></canvas><div class="ty-isin" aria-hidden="true">${NEON.map((r,i)=>`<i style="--i:${r};--n:${i}"></i>`).join('')}</div><div class="ty-ekran"><p>${t(k.sehir)}, ${k.salon}</p><div data-say="${k.gun}"></div></div><canvas class="ty-kitle"></canvas><canvas class="ty-kitle on"></canvas></div>
-<div class="ty-kagit"><div class="ty-govde"><svg viewBox="0 0 300 110" preserveAspectRatio="xMaxYMax meet" fill="currentColor" aria-hidden="true">${SILUET[k.sehir]||GENEL}</svg><p class="ty-ust"><b>manifest</b> ${t('Avrupa turnesi {0}',k.gun.slice(0,4))}</p><h2>${t(k.sehir)}</h2><time datetime="${k.gun}"><b>${yaz(k,{day:'numeric',month:'long'})}</b> ${yaz(k,{weekday:'long'})}</time><p>${k.salon}, ${t(k.ulke)}</p>${k.saat?`<p>${t(k.saat)}</p>`:''}<small>${t('Hayran hatırası, girişte geçmez')}</small></div>
-<div class="ty-kocan" aria-hidden="true"><b>${konser.indexOf(k)+1}</b><span>${t('durak')}</span><em>${t('Kopar')}</em></div></div>
+<div class="ty-kagit"><div class="ty-govde"><svg viewBox="0 0 300 110" preserveAspectRatio="xMaxYMax meet" fill="currentColor" aria-hidden="true">${SILUET[k.sehir]||GENEL}</svg><p class="ty-ust"><b>manifest</b> ${k.konuk?t(k.konuk):t('Avrupa turnesi {0}',k.gun.slice(0,4))}</p><h2>${t(k.sehir)}</h2><time datetime="${k.gun}"><b>${yaz(k,{day:'numeric',month:'long'})}</b> ${yaz(k,{weekday:'long'})}</time><p>${k.salon}, ${t(k.ulke)}</p>${k.saat?`<p>${t(k.saat)}</p>`:''}<small>${t('Hayran hatırası, girişte geçmez')}</small></div>
+<div class="ty-kocan" aria-hidden="true">${k.konuk?`<b>★</b><span>${t('konuk')}</span>`:`<b>${turda.indexOf(k)+1}</b><span>${t('durak')}</span>`}<em>${t('Kopar')}</em></div></div>
 <button type="button" class="ty-kopar" data-kopar="${k.gun}" aria-expanded="${acik.has(k.gun)}" aria-label="${etiket(k)}"></button></div>
 <div class="ty-al"><a class="dugme" href="${k.link}" target="_blank" rel="noopener" aria-label="${t('{0} konseri için bilet al, {1}',t(k.sehir),k.satici)}">${t('Bilet al')}</a><p>${t('{0} sitesinde',k.satici)}${k.fiyat?`<br>${t(k.fiyat)}`:''}</p></div>
-<div class="islem"><button type="button" data-gel="${k.gun}" aria-pressed="false">${DIS}<span>${t('Ben de geliyorum')}</span></button><a href="${takvim(k)}"${ANDROID?' target="_blank" rel="noopener"':` download="manifest-${k.gun}.ics"`}>${TAK}${t('Takvime ekle')}</a><a href="#rehber" data-rehber="${k.gun}">${YER}${t('Şehir rehberi')}</a></div><p class="gelen" data-gelen="${k.gun}"></p></li>`;
+<div class="islem">${k.konuk?'':`<button type="button" data-gel="${k.gun}" aria-pressed="false">${DIS}<span>${t('Ben de geliyorum')}</span></button>`}<a href="${takvim(k)}"${ANDROID?' target="_blank" rel="noopener"':` download="manifest-${k.gun}.ics"`}>${TAK}${t('Takvime ekle')}</a>${k.konuk?'':`<a href="#rehber" data-rehber="${k.gun}">${YER}${t('Şehir rehberi')}</a>`}</div><p class="gelen" data-gelen="${k.gun}"></p></li>`;
 
 // Başlama anı: turnedeki bütün şehirler Orta Avrupa saatinde. Saati duyurulmayan konserde yalnız gün sayılır.
 const dilim=ms=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(ms).map(x=>[x.type,+x.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-Math.floor(ms/6e4)*6e4};
@@ -112,7 +113,7 @@ liste.addEventListener('click',e=>{const b=e.target.closest('[data-kopar]');if(b
 // ---- Turne yolu ----
 // Şehirler arası ara noktalar otoyolları kabaca izler; listede olmayan ikili hafif kavisle bağlanır
 const ARA={'Hamburg>Köln':[[725,601],[704,622],[694,635],[688,650],[679,657]],'Köln>Frankfurt':[[680,678],[693,689]],'Frankfurt>Berlin':[[722,689],[742,685],[764,679],[790,670],[804,652]],'Berlin>Amsterdam':[[790,637],[757,635],[741,628],[704,629],[680,623],[660,617]],'Amsterdam>Brüksel':[[642,620],[633,633],[621,646]]};
-const duraklar=konser.map(k=>{const s=V.sehir.find(s=>s[3]===k.sehir);return s&&{k,x:s[1],y:s[2]}}).filter(Boolean);
+const duraklar=turda.map(k=>{const s=V.sehir.find(s=>s[3]===k.sehir);return s&&{k,x:s[1],y:s[2]}}).filter(Boolean);
 const kutu=$('ty-kutu'),tuval=$('ty-tuval'),bilgi=$('ty-bilgi');
 const varMi=duraklar.length>1&&sirada.length>0;kutu.hidden=!varMi;$('ty-duzen').classList.toggle('haritasiz',!varMi);
 const parcalar=duraklar.slice(1).map((b,i)=>{
@@ -127,8 +128,8 @@ const yap=(e,h)=>{const c=document.createElement('canvas');c.width=e;c.height=h;
 const zeminYap=()=>{
  const[a,b,c,d]=BOLGE,s=Math.min(5.4,Math.max(3,G/130)*o);zemin=yap((c-a)*s,(d-b)*s);zemin.olcek=s;
  const z=zemin.getContext('2d'),kara=new Path2D(V.kara),sinir=new Path2D(V.sinir),u=1/s*o;
- z.fillStyle='#070508';z.fillRect(0,0,zemin.width,zemin.height);z.setTransform(s,0,0,s,-a*s,-b*s);
- z.save();z.clip(kara,'evenodd');z.fillStyle='#1d1224';z.fillRect(a,b,c-a,d-b);
+ z.fillStyle=TEMA.zemin;z.fillRect(0,0,zemin.width,zemin.height);z.setTransform(s,0,0,s,-a*s,-b*s);
+ z.save();z.clip(kara,'evenodd');z.fillStyle=TEMA.kara2;z.fillRect(a,b,c-a,d-b);
  // Uzaktaki yerleşimlerin ışıkları: gerçek şehirlerin çevresi daha yoğun
  for(const s of V.sehir){if(s[1]<a||s[1]>c||s[2]<b||s[2]>d)continue;const g=z.createRadialGradient(s[1],s[2],0,s[1],s[2],10);g.addColorStop(0,'#ffcf8a40');g.addColorStop(1,'#ffcf8a00');z.fillStyle=g;z.fillRect(s[1]-10,s[2]-10,20,20);
   for(let i=0;i<34;i++){const r=Math.random()**1.7*11,f=Math.random()*6.3;z.fillStyle=Math.random()<.7?'#ffd9a0':'#fff';z.globalAlpha=.25+Math.random()*.6;z.beginPath();z.arc(s[1]+Math.cos(f)*r,s[2]+Math.sin(f)*r,(.45+Math.random()*.6)*u,0,7);z.fill()}z.globalAlpha=1}
@@ -167,7 +168,7 @@ const ciz=dt=>{
  const a0=nokta(p,m-2.5),a1=nokta(p,m+2.5);let ha=Math.atan2(a1[1]-a0[1],a1[0]-a0[0])+(yon<0?Math.PI:0);
  if(aci===null)aci=ha;let fark=Math.atan2(Math.sin(ha-aci),Math.cos(ha-aci));aci+=fark*(dt?1-Math.exp(-dt*9):1);
  const[cx,cy,k]=kamera(v,car),ox=G/2-cx*k,oy=(Y-ALT())/2-cy*k,yer=d=>[d[0]*k+ox,d[1]*k+oy];
- x.setTransform(1,0,0,1,0,0);x.fillStyle='#070508';x.fillRect(0,0,tuval.width,tuval.height);
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=TEMA.zemin;x.fillRect(0,0,tuval.width,tuval.height);
  const s=o*k/zemin.olcek;x.setTransform(s,0,0,s,(BOLGE[0]*k+ox)*o,(BOLGE[1]*k+oy)*o);x.drawImage(zemin,0,0);
  // Yol: önü kesik çizgi, geçilen kısım neon
  x.setTransform(o*k,0,0,o*k,ox*o,oy*o);x.lineJoin=x.lineCap='round';
@@ -189,7 +190,7 @@ const ciz=dt=>{
  const f=q-i,yolda=f>.12&&f<.88,im=yolda?'y'+i:'d'+Math.round(q);
  if(im!==bilgiAn){bilgiAn=im;const B=bilgi.children;
   if(yolda){const[c,d]=[duraklar[i].k,duraklar[i+1].k];B[0].textContent=`${t(c.sehir)} – ${t(d.sehir)}`;B[1].textContent=t('Arada {0} var',gunSay(Math.round((gunu(d)-gunu(c))/864e5)))}
-  else{const j=Math.round(q),d=duraklar[j].k;B[0].textContent=t('{0}. durak',konser.indexOf(d)+1)+': '+t(d.sehir);B[1].textContent=`${yaz(d,{day:'numeric',month:'long',weekday:'long'})}, ${d.salon}`;
+  else{const j=Math.round(q),d=duraklar[j].k;B[0].textContent=t('{0}. durak',turda.indexOf(d)+1)+': '+t(d.sehir);B[1].textContent=`${yaz(d,{day:'numeric',month:'long',weekday:'long'})}, ${d.salon}`;
    if(j!==sonDurak){if(sonDurak>=0&&!sakin())dalga={d:duraklar[j],bas:performance.now()};sonDurak=j}}}
 };
 // Listede ekranın ortasına gelen bilet arabanın durağını belirler

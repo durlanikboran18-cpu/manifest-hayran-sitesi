@@ -22,7 +22,7 @@ h2{font:800 24px/1.2 Unbounded,sans-serif;margin:44px 0 14px}
 p{margin:0}
 form{background:var(--yuzey);border-radius:28px;padding:24px;display:grid;gap:14px;max-width:460px}
 label{font-weight:600;display:grid;gap:6px}
-input{font:16px Figtree,sans-serif;color:var(--wine);background:var(--soft);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+input,textarea,select{font:16px Figtree,sans-serif;color:var(--wine);background:var(--soft);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
 button{font:800 16px Figtree,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--soft);color:var(--wine);cursor:pointer}
 button:hover{background:var(--butter)}
 .ana{background:var(--hot);color:#fff}.ana:hover{background:#f0177f}
@@ -33,6 +33,8 @@ li{background:var(--yuzey);border-radius:22px;padding:18px 20px;overflow-wrap:an
 li p{white-space:pre-line;font-size:18px}li small{display:block;font-size:15px;font-weight:600;margin:6px 0 12px}
 li div,.ust{display:flex;flex-wrap:wrap;gap:8px}
 #durum{font-weight:600;min-height:1.6em;margin-top:14px}
+textarea{resize:vertical;min-height:88px}label small{font-weight:600;color:#d9c9d3}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}details label+label{margin-top:12px}
+.telefon{background:#26202b;border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;overflow-wrap:anywhere}.telefon img{border-radius:10px}.telefon b,.telefon span{display:block}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -42,6 +44,20 @@ li div,.ust{display:flex;flex-wrap:wrap;gap:8px}
 <form id="giris"><label for="sifre">Yönetim şifresi<input id="sifre" type="password" autocomplete="current-password" required></label><button class="ana">Gir</button></form>
 <div id="ic" hidden>
 <div class="ust"><button id="yenile" type="button">Yenile</button><button id="cik" type="button">Çıkış yap</button><a href="./" style="align-self:center;margin-left:8px;color:inherit;font-weight:600">Siteye dön</a></div>
+<h2>Klip geceleri</h2><form id="klip"><label for="kg-ad">Klibin adı<input id="kg-ad" maxlength="80" required></label><label for="kg-link">YouTube bağlantısı (klip çıkmadıysa boş bırak)<input id="kg-link" inputmode="url"></label><label for="kg-bas">Başlama günü ve saati (senin saatinle)<input id="kg-bas" type="datetime-local" required></label><label for="kg-sure">Klibin süresi (dakika:saniye, YouTube’da yazar)<input id="kg-sure" placeholder="3:50" pattern="[0-9]{1,2}:[0-5][0-9]" required></label><div class="ust"><button class="ana" id="kg-kaydet">Geceyi ekle</button><button type="button" id="kg-vazgec" hidden>Vazgeç</button></div></form><ul id="klipler" style="margin-top:12px"></ul>
+<div id="bl-bolum" hidden><h2>Telefonlara bildirim gönder</h2>
+<form id="bildirim">
+<p id="bl-say"></p>
+<label for="bl-tur">Ne oldu?<select id="bl-tur"><option value="sarki">Yeni şarkı</option><option value="konser">Yeni konser</option><option value="bilet">Bilet satışı</option></select></label>
+<label for="bl-baslik">Başlık<input id="bl-baslik" maxlength="60" autocomplete="off" required placeholder="Örneğin: Yeni şarkı çıktı"></label>
+<label for="bl-metin">Yazı<textarea id="bl-metin" maxlength="160" required></textarea><small id="bl-harf">En çok 160 harf</small></label>
+<details><summary>İngilizcesini de ekle (istersen)</summary><label for="bl-baslik-en">İngilizce başlık<input id="bl-baslik-en" maxlength="60" autocomplete="off"></label><label for="bl-metin-en">İngilizce yazı<textarea id="bl-metin-en" maxlength="160"></textarea></label><small>Siteyi İngilizce, Almanca ya da Fransızca kullananlara bu gider. Boş bırakırsan onlara da Türkçesi gider.</small></details>
+<div class="telefon" aria-label="Telefonda böyle görünür"><img src="simge/neon-192.png" width="44" height="44" alt=""><div><b id="bl-o1"></b><span id="bl-o2"></span></div></div>
+<button type="button" id="bl-dene">Önce bu cihaza dene</button>
+<button class="ana" id="bl-yolla">Herkese gönder</button>
+<p id="bl-durum" role="status"></p>
+</form>
+<h2>Gönderilen bildirimler</h2><ul id="bl-liste"></ul></div>
 <h2 id="b-yazi">Onay bekleyen blog yazıları</h2><ul id="yazi-bekleyen"></ul>
 <h2>Yayındaki blog yazıları</h2><ul id="yazi-yayin"></ul>
 <h2 id="b-bekleyen">Onay bekleyen mesajlar</h2><ul id="bekleyen"></ul>

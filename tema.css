@@ -1,0 +1,63 @@
+/* Arka plan temaları (tema.js). Her kural [data-tema] altında: tema seçilmemişse bu dosya hiçbir şeyi değiştirmez. */
+
+/* Gün batımı: üstte koyu mor, aşağıda pembe ve turuncu gökyüzü */
+:root[data-tema=gunbatimi]{--ust:#2b1256;--gok:linear-gradient(#2b1256 60px,#551c70 30%,#93296f 58%,#b23a5a 80%,#b5443f);
+ --manzara:url(photos/tema/gunbatimi-yatay.webp);--manzara-dik:url(photos/tema/gunbatimi-dik.webp);--yer:#1c0b3a;
+ --panel:#3a1658;--derin:#260f4a;--cizgi:#ffffff2b;
+ --pink:#2b1256;--soft:#522672;--yuzey:#3a1658;--koyu:#55276f;--bas1:#d0476099;--bas2:#7a236f66}
+/* Pembe düğme pembe gökyüzünde kaybolur: üye rengi seçilmemişse düğmeler güneş sarısı */
+:root[data-tema=gunbatimi]:not([data-uye]){--hot:#ffd27a;--hot-y:#3a0f34;--parlak:#fff0c9;--cubuk1:#8a2a72;--cubuk2:#b03a6e}
+
+/* Konser sahnesi: mor ve mavi ışık hüzmeleri, hafif sis */
+:root[data-tema=konser]{--ust:#17114f;--gok:#33309a url(photos/tema/konser-zemin.webp) 50% 0/100% 100%;--manzara:url(photos/tema/konser-yatay.webp);--manzara-dik:url(photos/tema/konser-dik.webp);--yer:#120d42;
+ --panel:#251b72;--derin:#17114f;--cizgi:#ffffff2b;
+ --pink:#17114f;--soft:#39309a;--yuzey:#251b72;--koyu:#3b2f96;--bas1:#a04dff88;--bas2:#3f7bff44}
+
+/* Gökyüzü ekrana sabit tek katman; kaydırırken yeniden boyanmaz */
+[data-tema] body{background:var(--ust)}
+[data-tema] body:before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:var(--gok);will-change:transform;pointer-events:none}
+/* Vurgu yazıları açık tonda, turuncuda da okunur */
+[data-tema]:root,[data-tema] #uye{--vurgu:color-mix(in srgb,var(--neon) 34%,#fff)}
+
+[data-tema] header{background:var(--ust)}
+[data-tema] :is(#kl-serit,.mid,.album,.kst,#oyunlar,.st.listede .st-ust){background:none}
+[data-tema] :is(.shead,.bhead){background:radial-gradient(90% 130% at 12% 0,var(--bas1),var(--bas2) 48%,#0000 82%)}
+[data-tema] :is(.box,.song,.haber li,.soru,.form,.facts div,.ticket,.dogum,a.kat){border-color:var(--cizgi)}
+[data-tema] footer{background:var(--derin);border-color:var(--cizgi)}
+[data-tema] :is(.uclu article,.vkap,.kl-lamba,.kl-setler .bos,.an-liste li,.hr-balon,.hr-gorunum button,.st-gorunum,.st-liste input){background-color:var(--panel)}
+[data-tema] :is(.kodkutu,.gunluk li:after){background:var(--derin)}
+[data-tema] .an-ozet div{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,var(--panel)),var(--panel) 70%)}
+[data-tema] .kardes a{background:var(--panel)}
+[data-tema] .album li{border-color:#ffffff4d}
+
+/* Karşılama */
+[data-tema] .hero:after{display:none}
+[data-tema] .hero :is(video,picture){display:none}
+[data-tema] .hero:before{inset:0;height:auto;z-index:-2;background:var(--manzara) 50% 0/cover}
+@media(orientation:portrait){[data-tema] .hero:before{background-image:var(--manzara-dik)}}
+[data-tema] .hero #tekrar{background:color-mix(in srgb,var(--derin) 80%,#0000)}
+
+/* Kart sahnesi ve tünel */
+[data-tema] .podyum:after{display:none}
+[data-tema] :is(.tn-sahne,.st-sahne){background:var(--derin)}
+[data-tema] .tn-sahne li{background:color-mix(in srgb,var(--derin) 90%,#0000)}
+[data-tema] .tn-alt{background:linear-gradient(#0000,color-mix(in srgb,var(--yer) 90%,#0000) 60%)}
+[data-tema] :is(.ty-kutu,.ty-salon){background:var(--derin)}
+[data-tema] .ty-bilgi{background:linear-gradient(#0000,var(--derin) 58%)}
+[data-tema] .hr-tuvalkutu canvas{border-radius:28px}
+
+/* Açılan menü aynı gökyüzünde */
+[data-tema] #menu[open]{background:var(--gok)}
+[data-tema] #menu::backdrop{background:var(--ust)}
+[data-tema] .isiklar{background:var(--derin)}
+[data-tema] :is(.mn .ef-kutu,.am-kur){background:var(--panel)}
+[data-tema] .izgara a{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 34%,var(--panel)),var(--panel) 66%);border-color:color-mix(in srgb,var(--c) 72%,var(--panel))}
+[data-tema] #menu #menukapat{box-shadow:0 0 0 6px var(--derin)}
+[data-tema] #altmenu{background:var(--derin);border-top-color:color-mix(in srgb,var(--neon) 60%,var(--derin))}
+[data-tema] #altmenu :is(a,button):not([aria-current]){color:#e3d3e6}
+
+/* Kaset ve atari: dönem rengiyle yazılanlar açık tonda */
+[data-tema] :is(.kst-ne,.kst-parca.on span b){color:color-mix(in srgb,var(--e) 45%,#fff)}
+[data-tema] .at-tabela{background-color:var(--derin)}
+[data-tema] .st-sahne:after{background:linear-gradient(color-mix(in srgb,var(--derin) 80%,#0000),#0000 16%,#0000 58%,color-mix(in srgb,var(--yer) 90%,#0000) 88%)}
+[data-tema] .st-bilgi :is(h2,p){text-shadow:0 1px 12px var(--derin)}

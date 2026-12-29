@@ -14,7 +14,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `acilis/` içindeki sürümler: `-av1` (Chrome, Firefox, yeni iPhone), `-hevc` (AV1 açamayan iPhone ve Mac), eki olmayan garaj ve `-hafif` dosyaları H.264 (herkes). `-hafif` olanlar 720p; yavaş bağlantı ve küçük ekran için. Seçim `acilis.js` içindeki `secenek`'te. Yeni video koyarken bütün sürümleri birlikte değiştir.
 - Üye kartları direksiyon sahnesinde döner. `photos/neon/`: parlaması resme işlenmiş kart yüzleri; telefonda canlı filtre çalıştırmamak için.
 - `yonetim.html`: duvar mesajlarını onaylama ve önerileri okuma. Şifresi Supabase'deki `manifest_ayar` tablosunda durur, bu depoya yazılmaz.
-- `takvim/`: konserlerin takvim dosyaları. `site.js` içindeki `konser` listesi değişirse bunlar da değişmeli.
+- `takvim/`: konserlerin takvim dosyaları. `site.js` içindeki `konser` listesi değişirse bunlar da değişmeli. Listede `konuk` alanı olan satır turne konseri değildir: turne haritasına, kasete ve durak sayısına girmez, "Ben de geliyorum" ve şehir rehberi göstermez.
 - `veritabani/002-onay-ve-oylamalar.sql`: onay, katılım, setlist ve düello için ikinci veritabanı adımı.
 
 ## Neon tünel sürümü (25 Aralık 2026)
@@ -24,7 +24,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `sarki-tunel.js`, `sarki-kapak.js`, `sarki-tunel.css`: şarkılar sayfası. Kapaklar tünelde gelir, seçilenin plağı çıkıp döner; aynı şarkılar liste olarak da açılır. Şarkılar ve bağlantılar `site.js` içindeki `tekli`, `album` ve `remiks` listelerinden okunur, kapakların çizimi ve renkleri `sarki-kapak.js` içinde. Gerçek kapaklar siteye kopyalanmaz, `kapak` alanındaki resmî YouTube kaydından gösterilir. `sarki-tunel.js` başındaki `GERCEK` false yapılırsa hepsi çizimlere döner.
 - `haftanin.js`, `haftanin.css`, `veritabani/005-haftanin-sarkisi.sql`: haftanın şarkısı oylaması (`#haftanin`) ve çevirileri. Hafta pazartesi 00.00'da (Türkiye) değişir. Kazanan, `sarki-tunel.js` içinde girişteki ilk yere konur; kazanan yoksa orada oylamaya çağıran kapak durur. Düellodan ayrıdır.
 - `koleksiyon.js`, `koleksiyon-kart.js`, `koleksiyon.css`: günlük kart koleksiyonu (#koleksiyon) ve ana sayfadaki şeridi. Kayıt yalnız tarayıcıda (`kartlarim`). 24 kartın çizimi kod içinde, fotoğraf yok; çıkma oranları `koleksiyon.js` içinde `YENI` ve `PARLAK`.
-- `soz.js`: "Kim söylüyor?" oyunu ve üye sayfasındaki ses haritası.
+- `soz.js`: "Kim söylüyor?" oyunu. Nakaratlar (N) sorulmaz.
 - `uyelik.js`: giriş, blog ve girişli konser işaretleme. `depo.js` içindeki `uyelikAcik` true olana kadar görünmez. Önce `veritabani/003-uyelik-blog.sql` çalıştırılmalı.
 - Sayfada satır içi betik yok; `index.html` başındaki içerik güvenlik kuralı yalnız sitenin kendi betiklerine izin verir.
 - `demo-bilet.html`, `demo-bilet.js`, `demo-bilet-veri.js`, `jsqr.js`: bilet okutmalı mesajlaşmanın demosu. Menüde yer almaz, ağ isteği yapmaz. `jsqr.js` dışarıdan alındı (Apache-2.0).
@@ -120,3 +120,32 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 - `depo.js` içindeki `gizli` listesi: listedeki sayfa menüden, aramadan, ana sayfadan ve oyunlardan kalkar, adresi de ana sayfayı açar. Şu an `galeri` ve `kimsoyluyor` gizli. Yeniden açmak için adı listeden silmek yeter.
 - Galeriye fotoğraf eklemek yukarıdaki "Karanlık oda" bölümünde anlatılıyor. "Kim söylüyor?" bölümlerinin söyleyenleri `icerik.js` içindeki `parca` listesinde `b` alanındadır.
+
+## Arka plan temaları (29 Aralık 2026)
+
+- `tema.js`, `tema.css`: arka plan temaları. Şimdilik yalnız önizleme: adresin sonuna `?tema=gunbatimi` ya da `?tema=konser` eklenince görünür, yoksa site gece temasında kalır.
+- Yeni tema: `tema.js` içindeki `TEMALAR` listesine bir satır, `tema.css` içine `:root[data-tema=ad]` renkleri. Gökyüzü ekrana sabit tek katmandır; bölümlerin zemini saydamdır.
+- Yeni stilde zemin rengini elle yazmak yerine `--yuzey`, `--koyu`, `--soft`, `--pink` kullan; tuvalde `TEMA.zemin`. Yoksa o parça öbür temalarda siyah kalır.
+- `photos/tema/`: karşılama manzaraları (betikle çizildi, fotoğraf değil).
+
+## Klip gecesi (29 Aralık 2026)
+
+- `klip.js`, `klip.css`, `veritabani/012-klip-gecesi.sql`: `#klip` sayfası, ana sayfadaki davet (yalnız iki hafta içinde gece varsa görünür) ve çevirileri. Geceler `yonetim.html` içindeki "Klip geceleri" bölümünden eklenir; klip çıkmadıysa bağlantı boş bırakılıp sonra eklenebilir.
+- Klip, resmî YouTube oynatıcısında çalar ve oynatıcıyla `postMessage` üzerinden konuşulur; dışarıdan betik yüklenmez. Saat veritabanından gelir, fark 0,8 saniyeyi geçince sarılır. YouTube kuralları gereği videonun önüne hiçbir şey konmamalı; emojiler bu yüzden perdenin arkasından geçer.
+- Sürekli bağlantı yoktur: sayfa 4 ile 15 saniyede bir `manifest_klip_nabiz` çağırır, aralık kalabalıkta uzar. Bağlantı başına saatte en çok 60 yeni izleyen sayılır.
+- Denemek için `?klipdene#klip`: her beş dakikada bir Tralala ile yeniden başlar. İki cihazda açılınca ikisi aynı salonda olur.
+
+## Dans stüdyosu (29 Aralık 2026)
+
+- `dans.js`, `dans.css`: `#dans` sayfası ve çevirileri. Resmî dans videosu YouTube oynatıcısında çalar; hız, bölüm tekrarı, her turda hızlanma, geri sayım ve "öğrendim" işaretleri burada. Kayıt yalnız tarayıcıda (`dans`).
+- Yeni şarkı `dans.js` içindeki `SARKI` listesine eklenir (`ad` site.js'teki adla aynı olmalı, `v` video numarası, `sn` süre, `bpm` tempo). Bölümler tempoya göre tam sekizliklerden hesaplanır, elle ölçülmedi; ziyaretçi başını ve sonunu saniye saniye kaydırabilir. Süre ya da tempo değişirse eski işaretler başka bölüme kayar.
+- Oynatıcının üstüne bir şey konmaz, görüntüsü aynalanmaz: YouTube kuralı.
+- `video.js`, iPhone uygulamasında bu sayfanın komutlarını oynatıcıya aktarır.
+
+## Haber bildirimleri (29 Aralık 2026)
+
+- `bildirim.js`, `bildirim.css`: `#bildirim` ("Haber ver") sayfası, çevirileri de içinde. Ziyaretçi haber türünü (şarkı, konser, bilet) seçip telefonunda bildirimi açar. Bildirimi gösteren ve dokununca sayfayı açan kod `site-sw.js` sonunda. iPhone'da yalnız ana ekrana eklenen sitede çalışır, sayfa bunu anlatır.
+- Yazma ve gönderme `yonetim.html` içinde: "Önce bu cihaza dene" yalnız o cihaza, "Herkese gönder" iki basıştan sonra o türü seçen herkese gider. Aynı metin bir günde iki kez gönderilemez. Yeni kaydolanlara eski bildirim gitmez.
+- `veritabani/013-bildirim.sql`: tablolar ve işlevler. `veritabani/bildirim-islevi.ts`: Supabase'deki `bildirim` sunucu işlevinin kaynağı (JWT denetimi kapalı; onun yerine `manifest_yonet_bildirim_hazirla`'nın verdiği 15 dakikalık anahtarı ister). Değişirse Supabase'e yeniden yüklenmeli. Ücretli hizmet kullanılmaz.
+- İmza anahtarının herkese açık yarısı `depo.js` içindeki `bildirimAnahtari`'nda, gizli yarısı yalnız `manifest_bildirim_ayar` tablosunda. Anahtar değişirse bütün aboneler kaybolur. `bildirimAnahtari` boşsa sayfa ve düğmeleri görünmez.
+- Yeni haber türü eklenecekse: `bildirim.js` (`TUR`), `yonetim.html`/`yonetim.js`, `013` içindeki tür listeleri (yeni numaralı dosyayla) ve sunucu işlevindeki `HEDEF` birlikte değişmeli.

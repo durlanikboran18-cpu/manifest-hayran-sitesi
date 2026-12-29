@@ -64,7 +64,7 @@ const DONEM=[
  {ad:'Dünyaya açılış',ne:'Ekim – Aralık 2026',bas:[2026,10],c:'#ff4f9e',yazi:'İlk İngilizce şarkıları Tralala çıktı, bir hafta sonra Wembley’deydiler. Yılı Almanya’da kapattılar.',
   iz:[['Tralala','9 Ekim 2026'],['Wembley','16 Ekim 2026','#album-wembley'],['Düsseldorf','12 Aralık 2026'],['Münih','24 Aralık 2026']]},
  {ad:'Boş bant',ne:'Mayıs 2027',bas:[2027,5],c:'#e6dde8',bos:1,yazi:'Kasetin bu bölümü henüz boş. Avrupa turnesi burada kaydedilecek.',
-  iz:konser.map(k=>[k.sehir,gunYaz(k.gun)]),git:'#biletler',dugme:'Biletlere bak'}];
+  iz:konser.filter(k=>!k.konuk).map(k=>[k.sehir,gunYaz(k.gun)]),git:'#biletler',dugme:'Biletlere bak'}];
 // CEVIR: B yüzünün başladığı dönem. PAY: durulunca okuma çizgisi dönemin bu kadar içinde kalır. SURE: oynatırken bir dönem
 const N=DONEM.length,CEVIR=4,PAY=.04,SON=N-.02,SURE=9000;
 const kod=i=>i<CEVIR?`A${i+1}`:`B${i-CEVIR+1}`,yuzu=p=>p<CEVIR?0:1;

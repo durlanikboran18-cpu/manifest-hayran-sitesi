@@ -38,7 +38,7 @@ const gorunum=(g,i)=>{const l=g==='liste';if(l&&!sonuc.firstChild)listeCiz();lis
  if(l){kapat();scrollTo({top:0,behavior:'instant'})}else{git(i??Math.max(0,akt),true);if(i!==undefined)s=Math.max(0,i-1.4);uyan()}};
 
 const OYVER=()=>`<a class="oyver" href="#haftanin">${t('Oy ver')}</a>`;
-const dugmeler=()=>{const x=L[akt];$('.st-dugme').innerHTML=x.bos?OYVER().replace('oyver','ana oyver'):acik?bag(x.yt,'YouTube')+bag(x.sp,'Spotify')+`<button type="button" class="kapa" data-plak aria-label="${t('Plağı kaldır')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:`<button type="button" class="ana" data-plak>${PLAK}${t('Plağı çıkar')}</button>${x.oy?OYVER():''}`};
+const dugmeler=()=>{const x=L[akt];$('.st-dugme').innerHTML=x.bos?OYVER().replace('oyver','ana oyver'):acik?bag(x.yt,'YouTube')+bag(x.sp,'Spotify')+`<button type="button" class="kapa" data-plak aria-label="${t('Plağı kaldır')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:`<button type="button" class="ana" data-plak>${PLAK}${t('Plağı çıkar')}</button>${x.oy?OYVER():''}${DANS.var(x.ad)?`<a class="oyver" href="#dans" data-dans="${kac(x.ad)}">${t('Dansını öğren')}</a>`:''}`};
 const goster=i=>{if(i===akt)return;akt=i;acik=false;const x=L[i],[ad,ek]=K.parcala(x.ad),c=K.stil(x.ad).c;
  kok.style.setProperty('--sa',c[0]);kok.style.setProperty('--sb',c[1]);
  bilgi.querySelector('h2').innerHTML=kac(ad)+(ek?`<small>${kac(ek)}</small>`:'');bilgi.querySelector('p').textContent=alt(x);dugmeler();
@@ -149,7 +149,7 @@ gl.bindVertexArray(vao);const nit=[['m',3,0],['s',4,12],['c',2,28]].map(([a,n,b]
 // Yalnız kameranın gördüğü aralık çizilir
 const aralik=(bas,adet)=>{for(const[l,n,b]of nit)gl.vertexAttribPointer(l,n,gl.FLOAT,false,AD*4,bas*AD*4+b);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,adet)};
 const U=p=>new Proxy({},{get:(o,a)=>o[a]===undefined?o[a]=gl.getUniformLocation(p,a):o[a]}),uc=U(cubuk),ur=U(resim);
-gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);const gok=TEMA.gokyuzu(gl);
 
 // ---- Kapak dokuları: karede en çok bir iş yapılır (kapak ya da plağın etiketi), uzakta kalanlar silinir ----
 const bosDoku=gl.createTexture(),doku=Array(N).fill(null);let yaziHazir=false;
@@ -193,7 +193,7 @@ const ciz=an=>{
  const zaman=an/1000%600,oran=en/boy,dik=oran<.9,i0=Math.floor(s),z=(i0+yum(.2,.8,s-i0))*ARA,ku=yum(0,.3,Math.abs(z/ARA-Math.round(z/ARA)));
  ilerle.style.transform=`scaleX(${(s/(N-1)).toFixed(4)})`;
  const kx=Math.sin(z*.03)*.9*ku+fx*.12,ky=1.9+Math.sin(zaman*.8)*.03,yer=dik?.1:.12,ox=FY/oran;
- gl.viewport(0,0,tuval.width,tuval.height);gl.clearColor(.022,.014,.026,1);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.viewport(0,0,tuval.width,tuval.height);gl.clearColor(.022,.014,.026,1);gl.clear(gl.COLOR_BUFFER_BIT);gok(yer,oran);
  const ortak=v=>{gl.uniform3f(v.kam,kx,ky,z);gl.uniform3f(v.kiv,Math.cos(z*.045)*.002*ku,Math.sin(z*.05)*.05*ku,yer);gl.uniform2f(v.odak,ox,FY)};
  // Yerleşim: kapağın yarı boyu ekrana göre seçilir; dik ekranda plak yukarı, yatayda sağa çıkar
  const yh=D0/FY,A=dik?Math.min(.33*yh,.68*yh*oran):.4*yh,kk=Math.max(0,ka),oy=dik?.16:.2,kc=dik?.86:.94,cy=ky+(oy-yer)*yh;
