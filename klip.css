@@ -1,8 +1,9 @@
-/* Klip gecesi: perde, koltuklar ve emojiler (klip.js) */
-.kg-salon{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:clamp(20px,3vw,36px) clamp(12px,3vw,40px) 0;background:radial-gradient(70% 46% at 50% 40%,color-mix(in srgb,var(--neon) 30%,#0000),#0000),linear-gradient(var(--bas2),#0b080d 78%)}
+/* Klip gecesi: perde, koltuklar ve emojiler (klip.js). Sinema salonu olduğu için her arka planda karanlıktır */
+.kg-salon{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:clamp(20px,3vw,36px) clamp(12px,3vw,40px) 0;background:radial-gradient(70% 46% at 50% 40%,color-mix(in srgb,var(--neon) 30%,#0000),#0000),linear-gradient(color-mix(in srgb,var(--neon) 16%,#0b080d),#0b080d 78%);color:#f9edf3}
 .kg-ust{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;max-width:960px;margin:0 auto 20px;position:relative;z-index:1;min-height:34px}
 .kg-ust h2{font-size:clamp(22px,3vw,34px);overflow-wrap:anywhere}
-.kg-say{font-weight:800;color:var(--vurgu);font-size:18px}
+.kg-ust h2{color:#fff}
+.kg-say{font-weight:800;color:color-mix(in srgb,var(--neon) 55%,#fff);font-size:18px}
 /* Emojiler perdenin arkasındadır, videonun önüne hiçbir şey gelmez */
 .kg-hava{position:absolute;inset:0;z-index:0;pointer-events:none}
 .kg-hava span{position:absolute;font-size:clamp(26px,3vw,38px);line-height:1;will-change:transform,opacity}
