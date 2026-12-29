@@ -1,4 +1,17 @@
-/* Arka plan temaları (tema.js). Her kural [data-tema] altında: tema seçilmemişse bu dosya hiçbir şeyi değiştirmez. */
+/* Arka plan temaları (tema.js). Site siyah açılır; aşağıdaki seçici dışında her kural [data-tema] altındadır. */
+
+/* Menüdeki arka plan seçici */
+.ef-sec.ar-sec button i{width:100%;max-width:84px;height:46px;border-radius:12px;background:#070508}
+.ef-sec.ar-sec span{flex-wrap:nowrap;gap:8px;padding-inline:6px}
+.ef-sec.ar-sec button{flex:1 1 0;min-width:0;align-content:start;justify-items:center;text-align:center}
+.ef-sec.ar-sec button i{border-width:2px;border-color:#ffffff40}
+.ef-sec.ar-sec [data-arka=gunbatimi] i{background:linear-gradient(#2b1256,#93296f 50%,#ff8a54)}
+@media(min-width:761px){.ef-sec.ar-sec button{flex:0 0 92px}}
+.ef-sec.ar-sec [data-arka=konser] i{background:linear-gradient(105deg,#0000 30%,#7fa8ff99 38%,#0000 46%),linear-gradient(75deg,#0000 54%,#ff7fe099 62%,#0000 70%),linear-gradient(#17114f,#6a4ae0)}
+.ef-sec.ar-sec [data-arka=gunduz] i{background:linear-gradient(#ffeee6,#ffc3d9)}
+.ef-sec.ar-sec [aria-pressed=true] i{box-shadow:0 0 0 3px #fff;transform:none}
+[data-tema=gunduz] .ef-sec.ar-sec button i{border-color:#7a1f5240}
+[data-tema=gunduz] .ef-sec.ar-sec [aria-pressed=true] i{box-shadow:0 0 0 3px var(--wine)}
 
 /* Gün batımı: üstte koyu mor, aşağıda pembe ve turuncu gökyüzü */
 :root[data-tema=gunbatimi]{--ust:#2b1256;--gok:linear-gradient(#2b1256 60px,#551c70 30%,#93296f 58%,#b23a5a 80%,#b5443f);
@@ -100,3 +113,4 @@
 [data-tema=gunduz] #sarkilar.listede .st-gorunum [aria-pressed=true]{background:var(--hot);color:var(--hot-y)}
 [data-tema=gunduz] #dansalan .dugme.ikinci{color:#fff}
 [data-tema=gunduz] #dansalan h2{color:color-mix(in srgb,var(--c,var(--neon)) 50%,#2a0620)}
+[data-tema=gunduz] :is(.bl-zil,.bl-satir b,.bl-satir small,.cq-son.ben>h2){color:var(--wine);text-shadow:none}

@@ -19,7 +19,7 @@ const ekle=(ad,ana=document.body)=>{const e=document.createElement('div');e.clas
 const KAPAN=120,ACIL=330;
 let perde=null,perdeIm='',kapaniyor=false,simdi=null,bekleyen=null;
 const perdeKur=()=>{
- const en=Math.min(960,Math.round(innerWidth/2)),boy=Math.round(en*innerHeight/innerWidth),im=[en,boy,uye].join();
+ const en=Math.min(960,Math.round(innerWidth/2)),boy=Math.round(en*innerHeight/innerWidth),im=[en,boy,uye,TEMA.ad].join();
  if(perdeIm===im)return;perdeIm=im;
  if(!perde){const k=ekle('ef-perde');k.hidden=true;perde={k,t:[0,1,2].map(()=>k.appendChild(document.createElement('canvas')))}}
  const r=renk(),R=uye?[r,r,'#ffffff']:[...NEON,PEMBE,'#ffffff'],hiz=(x,n,ic,al)=>{
@@ -186,6 +186,11 @@ const CEVIRI={
 "Sitenin kendi pembesi":["The site’s own pink","Das Pink der Seite","Le rose du site"],
 "Siteyi onun rengine boya":["Paint the site in her colour","Seite in ihre Farbe tauchen","Mettre le site à sa couleur"],
 "Site şu an onun renginde":["The site is in her colour","Die Seite hat gerade ihre Farbe","Le site est à sa couleur"],
+"Arka plan":["Background","Hintergrund","Arrière-plan"],
+"Siyah":["Black","Schwarz","Noir"],
+"Gün batımı":["Sunset","Abendrot","Coucher de soleil"],
+"Konser":["Concert","Konzert","Concert"],
+"Gündüz":["Daylight","Tageslicht","Plein jour"],
 "Efektler açık":["Effects on","Effekte an","Effets activés"],
 "Efektler kapalı":["Effects off","Effekte aus","Effets désactivés"],
 "Telefonu eğince kart parlasın":["Make the card shine when I tilt","Karte beim Neigen glänzen lassen","Faire briller la carte en inclinant"],
@@ -208,18 +213,22 @@ const kur=s=>{
   if(!sakin()&&yer)isik(yer,renk(),Math.hypot(innerWidth,innerHeight)*1.7,1100,.8);
   s.renkDegisti(renk());ciz();bosta(perdeKur);
  };
+ // Arka plan: menüden seçilir, renkler tema.js ve tema.css içinde
+ const ARKA=[['','Siyah'],['gunbatimi','Gün batımı'],['konser','Konser'],['gunduz','Gündüz']];
+ const arka=()=>`<div class="ef-sec ar-sec" role="group" aria-label="${t('Arka plan')}"><b>${t('Arka plan')}</b><span>${ARKA.map(([id,ad])=>`<button type="button" data-arka="${id}" aria-pressed="${TEMA.ad===id}"><i></i>${t(ad)}</button>`).join('')}</span></div>`;
  ciz=()=>{
   document.querySelectorAll('[data-renksec]').forEach(e=>{
-   const odak=e.contains(document.activeElement)&&document.activeElement.dataset.renk;
-   e.innerHTML=`<div class="ef-sec" role="group" aria-label="${t('Kimin renginde olsun?')}"><b>${t('Kimin renginde olsun?')}</b><span>${['',...UYE].map((id,i)=>`<button type="button" data-renk="${id}" style="--r:${i?NEON[i-1]:PEMBE}" aria-pressed="${uye===id}" aria-label="${i?kizlar[i-1].ad:t('Sitenin kendi pembesi')}"><i></i>${i?kisa(kizlar[i-1]):'manifest'}</button>`).join('')}</span></div>${e.dataset.renksec==='menu'&&!azalt.matches?`<button type="button" class="ef-anahtar" data-efekt aria-pressed="${!kapali}"><i></i>${t(kapali?'Efektler kapalı':'Efektler açık')}</button>`:''}`;
-   if(odak!==false&&odak!==undefined)e.querySelector(`[data-renk="${odak}"]`)?.focus({preventScroll:true});
+   const o=e.contains(document.activeElement)?document.activeElement.dataset:{},odak=o.renk===undefined?o.arka===undefined?'':`[data-arka="${o.arka}"]`:`[data-renk="${o.renk}"]`;
+   e.innerHTML=`<div class="ef-sec" role="group" aria-label="${t('Kimin renginde olsun?')}"><b>${t('Kimin renginde olsun?')}</b><span>${['',...UYE].map((id,i)=>`<button type="button" data-renk="${id}" style="--r:${i?NEON[i-1]:PEMBE}" aria-pressed="${uye===id}" aria-label="${i?kizlar[i-1].ad:t('Sitenin kendi pembesi')}"><i></i>${i?kisa(kizlar[i-1]):'manifest'}</button>`).join('')}</span></div>${e.dataset.renksec==='menu'?arka():''}${e.dataset.renksec==='menu'&&!azalt.matches?`<button type="button" class="ef-anahtar" data-efekt aria-pressed="${!kapali}"><i></i>${t(kapali?'Efektler kapalı':'Efektler açık')}</button>`:''}`;
+   if(odak)e.querySelector(odak)?.focus({preventScroll:true});
   });
   document.querySelectorAll('[data-boya]').forEach(b=>{const v=uye===b.dataset.boya;b.setAttribute('aria-pressed',v);b.textContent=t(v?'Site şu an onun renginde':'Siteyi onun rengine boya')});
   izinDugme();konserYaz();
  };
  document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-renk],[data-boya],[data-efekt],[data-egim]');if(!b)return;const d=b.dataset;
+  const b=e.target.closest('[data-renk],[data-arka],[data-boya],[data-efekt],[data-egim]');if(!b)return;const d=b.dataset;
   if('renk'in d)sec(d.renk,nokta(b));
+  else if('arka'in d){TEMA.sec(d.arka);ciz();bosta(perdeKur)}
   else if('boya'in d)sec(uye===d.boya?'':d.boya,nokta(b));
   else if('egim'in d){try{izinli=await DeviceOrientationEvent.requestPermission()==='granted'}catch{izinli=false}document.querySelectorAll('[data-egim]').forEach(x=>x.remove());if(!izinli)izinDugme=()=>{};dinle()}
   else{kapali=!kapali;yazK('efekt',kapali?'kapali':null);kok.classList.toggle('ef-kapali',kapali);const o=b.parentElement;ciz();o.querySelector('[data-efekt]')?.focus();sayfa()}

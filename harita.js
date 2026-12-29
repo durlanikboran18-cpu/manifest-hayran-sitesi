@@ -85,9 +85,9 @@ const sahne=(tuval,secilen)=>{
   // Kenarlar karanlığa karışır
   const kn=Math.min(56,G*.1);for(const[x1,y1,x2,y2]of[[0,0,kn,0],[G,0,G-kn,0],[0,0,0,kn],[0,Y,0,Y-kn]]){const g=z.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,TEMA.zemin);g.addColorStop(1,TEMA.zemin+'00');z.fillStyle=g;z.fillRect(0,0,G,Y)}
  };
- const hazirla=()=>{const m=olc(),y=[...m,G,Y,o].join();if(bicim!==y||!adimlar){bicim=y;adimlar=zeminCiz(m);zeminM=null}if(adimlar.next().done){adimlar=null;zeminM=m}};
+ const hazirla=()=>{const m=olc(),y=[...m,G,Y,o,TEMA.ad].join();if(bicim!==y||!adimlar){bicim=y;adimlar=zeminCiz(m);zeminM=null}if(adimlar.next().done){adimlar=null;zeminM=m}};
  const boya=()=>{
-  const m=olc(hedef?hedef.e:kam),y=[...m,G,Y,o].join();if(bicim!==y||!zeminM){if(bicim!==y||!adimlar)adimlar=zeminCiz(m);bicim=y;while(!adimlar.next().done);adimlar=null}zeminM=m;
+  const m=olc(hedef?hedef.e:kam),y=[...m,G,Y,o,TEMA.ad].join();if(bicim!==y||!zeminM){if(bicim!==y||!adimlar)adimlar=zeminCiz(m);bicim=y;while(!adimlar.next().done);adimlar=null}zeminM=m;
   // Adlar: önce ziyaretçinin şehri, sonra parlaklar, kalan yere yön gösterenler; üst üste binen yazılmaz
   adlar=[];
   const yanan=liste().map(l=>l.s),dolu=[],sira=[...new Set([secili,benim(),...yanan,...YON].filter(Boolean))];
@@ -122,7 +122,7 @@ const sahne=(tuval,secilen)=>{
  // Harita ekrana gelmeden, boş zamanda hazırlanır
  const onden=()=>{if(G&&!zeminM&&!hedef){hazirla();if(!zeminM)AKICI.bosta(onden)}};
  new IntersectionObserver(([e],g)=>{if(e.isIntersecting){g.disconnect();AKICI.bosta(onden)}},{rootMargin:'1400px'}).observe(tuval);
- document.fonts?.ready.then(tazele);
+ document.fonts?.ready.then(tazele);document.addEventListener('temadegisti',tazele);
  return{tazele,
   git:g=>{const e=GOR[g];if(az||!zeminM)kam=e.slice();else{onceki.width=zemin.width;onceki.height=zemin.height;onceki.getContext('2d').drawImage(zemin,0,0);oncekiM=zeminM;hedef={den:kam.slice(),e,bas:0}}tazele()},
   patlat:s=>{if(!az)patlama={s,bas:performance.now()+500};uyan()},

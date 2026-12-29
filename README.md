@@ -113,7 +113,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 ## Arka plan temaları (29 Aralık 2026)
 
-- `tema.js`, `tema.css`: arka plan temaları. Şimdilik yalnız önizleme: adresin sonuna `?tema=gunbatimi`, `?tema=konser` ya da `?tema=gunduz` eklenince görünür, yoksa site gece temasında kalır.
+- `tema.js`, `tema.css`: arka plan temaları. Site siyah açılır; ziyaretçi menüdeki "Arka plan" bölümünden gün batımı, konser ya da gündüzü seçer (`efekt.js` içindeki `ARKA`). Seçim yalnız tarayıcıda (`arka-plan`) saklanır. `?tema=gunbatimi`, `?tema=konser`, `?tema=gunduz` bağlantıları o temayı kaydetmeden gösterir. Tuvalini kendi boyayan parça `temadegisti` olayını dinlemeli.
 - Yeni tema: `tema.js` içindeki `TEMALAR` listesine bir satır, `tema.css` içine `:root[data-tema=ad]` renkleri. Gökyüzü ekrana sabit tek katmandır; bölümlerin zemini saydamdır.
 - Yeni stilde zemin rengini elle yazmak yerine `--yuzey`, `--koyu`, `--soft`, `--pink` kullan; tuvalde `TEMA.zemin`. Yoksa o parça öbür temalarda siyah kalır.
 - `photos/tema/`: karşılama manzaraları (betikle çizildi, fotoğraf değil).
