@@ -15,7 +15,10 @@ window.ATARI=({$,t,skorlar})=>{
 const EN=72,BOY=54,HIZ=125,UYE=window.ICERIK.neon,SARI='#ffe07a',PEMBE='#ff4f9e',YESIL='#7df09a',BEYAZ='#fff',KOYU='#3a2a47';
 const kok=document.documentElement,azalt=matchMedia('(prefers-reduced-motion:reduce)');
 const sakin=()=>azalt.matches||kok.classList.contains('ef-kapali');
-const alan=$('atari'),mak=[...alan.querySelectorAll('.at-mak')];
+const alan=$('atari');
+// Son sırada tek makine kalacaksa salonu tamamlamak için konan "Rastgele oyun" kalkar
+if(alan.querySelectorAll('.at-mak').length%12===1)alan.querySelector('[data-o=rastgele]').closest('li').remove();
+const mak=[...alan.querySelectorAll('.at-mak')];
 
 // ---- Piksel çizim araçları ----
 let x;
@@ -46,6 +49,13 @@ quiz(f){
  resim(SORU,30,[3,2,1,2][(f>>1)%4],SARI,2);
  for(let i=0;i<3;i++){const y=20+i*11;k(10,y,52,9,i===s?(d>=20?YESIL:SARI):KOYU);k(14,y+3,[24,30,20][i],3,i===s?'#0a0510':'#8a7499')}
  if(d>=20)resim(TIK,51,32,'#0a0510');
+},
+canli(f){
+ sahne('#0f2a1a');const d=f%48,a=Math.min(1,d/40),b=Math.min(1,d/40*(.86+.2*Math.sin(d/6)));
+ k(0,16,EN,2,PEMBE);k(0,50,EN,2,'#5cc8ff');for(let i=-1;i<8;i++)k(i*11-(f*3)%11,33,6,2,'#5b6b60');
+ for(let i=0;i<8;i++)k(66,18+i*4,i%2?3:3,4,i%2?BEYAZ:'#0a0510');
+ [[4+a*42,24,PEMBE],[4+b*42,41,'#5cc8ff']].forEach(([p,q,c])=>{k(p,q,17,5,c);k(p+4,q-3,8,3,c);k(p+6,q-2,4,2,'#0a0510');k(p+2,q+4,4,3,BEYAZ);k(p+11,q+4,4,3,BEYAZ)});
+ sayi(d>40?1:0,26,4,PEMBE,2);k(35,6,2,2,BEYAZ);k(35,10,2,2,BEYAZ);sayi(0,40,4,'#5cc8ff',2);
 },
 kimsoyluyor(f){
  sahne('#0d2430');const kim=(f>>4)%6;
