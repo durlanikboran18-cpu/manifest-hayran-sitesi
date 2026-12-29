@@ -23,7 +23,7 @@ window.DEPO={
  // 'canli' veritabani/011-canli-quiz.sql çalıştırılınca silinir
  gizli:['galeri','kimsoyluyor','canli',...new URLSearchParams(location.search).has('klipdene')?[]:['klip']],
  // Bildirimleri imzalayan anahtarın herkese açık yarısı (gizli yarısı yalnız veritabanında). Boşsa "Haber ver" sayfası görünmez
- bildirimAnahtari:'',
+ bildirimAnahtari:'BLN3AH9z2KQ0LGLppZQa0kDEoYxPCowivSevmRgHRz5BaV3R85T90GP3-Z9QJoZMPECC8O_oFeHqHU3H2wu5LzQ',
  uyelikAcik:true,
  // false yapılırsa konser defteri gizlenir (tablosu: veritabani/007-konser-defteri.sql)
  defterAcik:true,
