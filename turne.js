@@ -128,8 +128,8 @@ const yap=(e,h)=>{const c=document.createElement('canvas');c.width=e;c.height=h;
 const zeminYap=()=>{
  const[a,b,c,d]=BOLGE,s=Math.min(5.4,Math.max(3,G/130)*o);zemin=yap((c-a)*s,(d-b)*s);zemin.olcek=s;
  const z=zemin.getContext('2d'),kara=new Path2D(V.kara),sinir=new Path2D(V.sinir),u=1/s*o;
- z.fillStyle='#070508';z.fillRect(0,0,zemin.width,zemin.height);z.setTransform(s,0,0,s,-a*s,-b*s);
- z.save();z.clip(kara,'evenodd');z.fillStyle='#1d1224';z.fillRect(a,b,c-a,d-b);
+ z.fillStyle=TEMA.zemin;z.fillRect(0,0,zemin.width,zemin.height);z.setTransform(s,0,0,s,-a*s,-b*s);
+ z.save();z.clip(kara,'evenodd');z.fillStyle=TEMA.kara2;z.fillRect(a,b,c-a,d-b);
  // Uzaktaki yerleşimlerin ışıkları: gerçek şehirlerin çevresi daha yoğun
  for(const s of V.sehir){if(s[1]<a||s[1]>c||s[2]<b||s[2]>d)continue;const g=z.createRadialGradient(s[1],s[2],0,s[1],s[2],10);g.addColorStop(0,'#ffcf8a40');g.addColorStop(1,'#ffcf8a00');z.fillStyle=g;z.fillRect(s[1]-10,s[2]-10,20,20);
   for(let i=0;i<34;i++){const r=Math.random()**1.7*11,f=Math.random()*6.3;z.fillStyle=Math.random()<.7?'#ffd9a0':'#fff';z.globalAlpha=.25+Math.random()*.6;z.beginPath();z.arc(s[1]+Math.cos(f)*r,s[2]+Math.sin(f)*r,(.45+Math.random()*.6)*u,0,7);z.fill()}z.globalAlpha=1}
@@ -168,7 +168,7 @@ const ciz=dt=>{
  const a0=nokta(p,m-2.5),a1=nokta(p,m+2.5);let ha=Math.atan2(a1[1]-a0[1],a1[0]-a0[0])+(yon<0?Math.PI:0);
  if(aci===null)aci=ha;let fark=Math.atan2(Math.sin(ha-aci),Math.cos(ha-aci));aci+=fark*(dt?1-Math.exp(-dt*9):1);
  const[cx,cy,k]=kamera(v,car),ox=G/2-cx*k,oy=(Y-ALT())/2-cy*k,yer=d=>[d[0]*k+ox,d[1]*k+oy];
- x.setTransform(1,0,0,1,0,0);x.fillStyle='#070508';x.fillRect(0,0,tuval.width,tuval.height);
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=TEMA.zemin;x.fillRect(0,0,tuval.width,tuval.height);
  const s=o*k/zemin.olcek;x.setTransform(s,0,0,s,(BOLGE[0]*k+ox)*o,(BOLGE[1]*k+oy)*o);x.drawImage(zemin,0,0);
  // Yol: önü kesik çizgi, geçilen kısım neon
  x.setTransform(o*k,0,0,o*k,ox*o,oy*o);x.lineJoin=x.lineCap='round';

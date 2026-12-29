@@ -386,7 +386,7 @@ const profil=(k,e)=>{
  const r=e.querySelector('.yuz').getBoundingClientRect();
  const u=document.createElement('div'),y=document.createElement('div');
  u.className='ucan';y.className='yikama';u.style.cssText=`--c:${k.c};--kw:${r.width}px`;u.innerHTML=yuzler(k);
- y.style.background=`radial-gradient(circle at ${r.x+r.width/2}px ${r.y+r.height/2}px,${k.c},#070508 70%)`;
+ y.style.background=`radial-gradient(circle at ${r.x+r.width/2}px ${r.y+r.height/2}px,${k.c},${TEMA.zemin} 70%)`;
  document.body.append(y,u);location.hash=k.id;
  // Adres değişince sayfa çizilir; hedef resim o zaman ölçülür
  addEventListener('hashchange',()=>requestAnimationFrame(()=>{

@@ -1,0 +1,57 @@
+/* Arka plan temaları (tema.js). Her kural [data-tema] altında: tema seçilmemişse bu dosya hiçbir şeyi değiştirmez. */
+
+/* Gün batımı: üstte koyu mor, aşağıda pembe ve turuncu gökyüzü */
+:root[data-tema=gunbatimi]{--ust:#2b1256;--gok:linear-gradient(#2b1256 60px,#551c70 30%,#93296f 58%,#b23a5a 80%,#b5443f);
+ --panel:#3a1658;--panel2:#4b1f69;--derin:#260f4a;--cizgi:#ffffff2b;
+ --pink:#2b1256;--soft:#522672;--yuzey:#3a1658;--koyu:#55276f;--bas1:#d0476099;--bas2:#7a236f66}
+/* Pembe düğme pembe gökyüzünde kaybolur: üye rengi seçilmemişse düğmeler güneş sarısı */
+:root[data-tema=gunbatimi]:not([data-uye]){--hot:#ffd27a;--hot-y:#3a0f34;--parlak:#fff0c9;--cubuk1:#8a2a72;--cubuk2:#b03a6e}
+
+/* Gökyüzü ekrana sabit tek katman; kaydırırken yeniden boyanmaz */
+[data-tema] body{background:var(--ust)}
+[data-tema] body:before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:var(--gok);will-change:transform;pointer-events:none}
+/* Vurgu yazıları açık tonda, turuncuda da okunur */
+[data-tema]:root,[data-tema] #uye{--vurgu:color-mix(in srgb,var(--neon) 34%,#fff)}
+
+[data-tema] header{background:var(--ust)}
+[data-tema] :is(#kl-serit,.mid,.album,.kst,#oyunlar,.st.listede .st-ust){background:none}
+[data-tema] :is(.shead,.bhead){background:radial-gradient(90% 130% at 12% 0,var(--bas1),var(--bas2) 48%,#0000 82%)}
+[data-tema] :is(.box,.song,.haber li,.soru,.form,.facts div,.ticket,.dogum,a.kat){border-color:var(--cizgi)}
+[data-tema] footer{background:var(--derin);border-color:var(--cizgi)}
+[data-tema] :is(.uclu article,.vkap,.kl-lamba,.kl-setler .bos,.an-liste li,.hr-balon,.hr-gorunum button,.st-gorunum,.st-liste input){background-color:var(--panel)}
+[data-tema] :is(.kodkutu,.gunluk li:after){background:var(--derin)}
+[data-tema] .an-ozet div{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,var(--panel)),var(--panel) 70%)}
+[data-tema] .kardes a{background:var(--panel)}
+[data-tema] .album li{border-color:#ffffff4d}
+
+/* Karşılama */
+[data-tema] .hero:after{display:none}
+[data-tema] .hero :is(video,picture){display:none}
+[data-tema] .hero:before{inset:0;height:auto;z-index:-2;background:url(photos/tema/gunbatimi-yatay.webp) 50% 0/cover}
+@media(orientation:portrait){[data-tema] .hero:before{background-image:url(photos/tema/gunbatimi-dik.webp)}}
+[data-tema] .hero #tekrar{background:#260f4acc}
+
+/* Kart sahnesi ve tünel */
+[data-tema] .podyum:after{display:none}
+[data-tema] :is(.tn-sahne,.st-sahne){background:var(--derin)}
+[data-tema] .tn-sahne li{background:#2a1150e6}
+[data-tema] .tn-alt{background:linear-gradient(#1c0b3a00,#1c0b3ae6 60%)}
+[data-tema] :is(.ty-kutu,.ty-salon){background:var(--derin)}
+[data-tema] .ty-bilgi{background:linear-gradient(#260f4a00,#260f4a 58%)}
+[data-tema] .hr-tuvalkutu canvas{border-radius:28px}
+
+/* Açılan menü aynı gökyüzünde */
+[data-tema] #menu[open]{background:var(--gok)}
+[data-tema] #menu::backdrop{background:var(--ust)}
+[data-tema] .isiklar{background:var(--derin)}
+[data-tema] :is(.mn .ef-kutu,.am-kur){background:var(--panel)}
+[data-tema] .izgara a{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 34%,var(--panel)),var(--panel) 66%);border-color:color-mix(in srgb,var(--c) 72%,var(--panel))}
+[data-tema] #menu #menukapat{box-shadow:0 0 0 6px var(--derin)}
+[data-tema] #altmenu{background:var(--derin);border-top-color:color-mix(in srgb,var(--neon) 60%,var(--derin))}
+[data-tema] #altmenu :is(a,button):not([aria-current]){color:#e3d3e6}
+
+/* Kaset ve atari: dönem rengiyle yazılanlar açık tonda */
+[data-tema] :is(.kst-ne,.kst-parca.on span b){color:color-mix(in srgb,var(--e) 45%,#fff)}
+[data-tema] .at-tabela{background-color:var(--derin)}
+[data-tema] .st-sahne:after{background:linear-gradient(#260f4acc,#260f4a00 16%,#260f4a00 58%,#1c0b3ae6 88%)}
+[data-tema] .st-bilgi :is(h2,p){text-shadow:0 1px 12px var(--derin)}

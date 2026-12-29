@@ -67,7 +67,7 @@ yk(cubuk,'m',3,44,0,1);yk(cubuk,'s',4,44,12,1);yk(cubuk,'c',4,44,28,1);
 const vaoY=gl.createVertexArray();gl.bindVertexArray(vaoY);gl.bindBuffer(gl.ARRAY_BUFFER,kose);yk(yazi,'q',2,0,0);
 const U=(p,l)=>Object.fromEntries(l.map(a=>[a,gl.getUniformLocation(p,a)]));
 const uc=U(cubuk,['kam','kiv','odak','hiz','yakin','zaman']),uy=U(yazi,['kam','kiv','odak','m','boy','ay','guc']);
-gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);const gok=TEMA.gokyuzu(gl);
 
 // Duraktaki dev neon yazılar
 // Parlamalı yazı çizmek yavaş: sayfa açılırken hepsi birden değil, boş zamanda teker teker, bulunulan duraktan başlayarak hazırlanır
@@ -117,7 +117,7 @@ const ciz=an=>{
  goster(Math.min(N-1,Math.round(s)));
  const km=Math.round(hiz*180);if(km!==kmSon){kmSon=km;kmYazi.textContent=km;ibre.style.transform=`rotate(${-120+hiz*240}deg)`}
  const oran=en/boy,fy=1.5,kx=Math.sin(z*.021)*1.1,bukum=Math.cos(z*.021)*.0016,yer=oran<1?.2:.12;
- gl.viewport(0,0,tuval.width,tuval.height);gl.clearColor(.022,.014,.026,1);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.viewport(0,0,tuval.width,tuval.height);gl.clearColor(.022,.014,.026,1);gl.clear(gl.COLOR_BUFFER_BIT);gok(yer,oran);
  const ortak=v=>{gl.uniform4f(v.kam,kx,1.9+Math.sin(zaman*.8)*.04,z,0);gl.uniform4f(v.kiv,bukum*(1-Math.max(0,1-Math.abs(s-Math.round(s))*4)),0,-Math.cos(z*.021)*.03,yer);gl.uniform2f(v.odak,fy/oran,fy)};
  kartlar(z,s,zaman);
  gl.useProgram(cubuk);gl.bindVertexArray(vao);ortak(uc);gl.uniform1f(uc.hiz,hiz);gl.uniform1f(uc.yakin,5);gl.uniform1f(uc.zaman,zaman%600);

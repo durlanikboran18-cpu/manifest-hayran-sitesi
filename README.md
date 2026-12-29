@@ -110,3 +110,10 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 - `depo.js` içindeki `gizli` listesi: listedeki sayfa menüden, aramadan, ana sayfadan ve oyunlardan kalkar, adresi de ana sayfayı açar. Şu an `galeri` ve `kimsoyluyor` gizli. Yeniden açmak için adı listeden silmek yeter.
 - Galeriye fotoğraf eklemek yukarıdaki "Karanlık oda" bölümünde anlatılıyor. "Kim söylüyor?" bölümlerinin söyleyenleri `icerik.js` içindeki `parca` listesinde `b` alanındadır.
+
+## Arka plan temaları (29 Aralık 2026)
+
+- `tema.js`, `tema.css`: arka plan temaları. Şimdilik yalnız önizleme: adresin sonuna `?tema=gunbatimi` eklenince görünür, yoksa site gece temasında kalır.
+- Yeni tema: `tema.js` içindeki `TEMALAR` listesine bir satır, `tema.css` içine `:root[data-tema=ad]` renkleri. Gökyüzü ekrana sabit tek katmandır; bölümlerin zemini saydamdır.
+- Yeni stilde zemin rengini elle yazmak yerine `--yuzey`, `--koyu`, `--soft`, `--pink` kullan; tuvalde `TEMA.zemin`. Yoksa o parça öbür temalarda siyah kalır.
+- `photos/tema/`: karşılama manzaraları (betikle çizildi, fotoğraf değil).

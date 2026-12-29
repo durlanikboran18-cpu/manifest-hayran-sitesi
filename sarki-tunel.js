@@ -149,7 +149,7 @@ gl.bindVertexArray(vao);const nit=[['m',3,0],['s',4,12],['c',2,28]].map(([a,n,b]
 // Yalnız kameranın gördüğü aralık çizilir
 const aralik=(bas,adet)=>{for(const[l,n,b]of nit)gl.vertexAttribPointer(l,n,gl.FLOAT,false,AD*4,bas*AD*4+b);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,adet)};
 const U=p=>new Proxy({},{get:(o,a)=>o[a]===undefined?o[a]=gl.getUniformLocation(p,a):o[a]}),uc=U(cubuk),ur=U(resim);
-gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);const gok=TEMA.gokyuzu(gl);
 
 // ---- Kapak dokuları: karede en çok bir iş yapılır (kapak ya da plağın etiketi), uzakta kalanlar silinir ----
 const bosDoku=gl.createTexture(),doku=Array(N).fill(null);let yaziHazir=false;
@@ -193,7 +193,7 @@ const ciz=an=>{
  const zaman=an/1000%600,oran=en/boy,dik=oran<.9,i0=Math.floor(s),z=(i0+yum(.2,.8,s-i0))*ARA,ku=yum(0,.3,Math.abs(z/ARA-Math.round(z/ARA)));
  ilerle.style.transform=`scaleX(${(s/(N-1)).toFixed(4)})`;
  const kx=Math.sin(z*.03)*.9*ku+fx*.12,ky=1.9+Math.sin(zaman*.8)*.03,yer=dik?.1:.12,ox=FY/oran;
- gl.viewport(0,0,tuval.width,tuval.height);gl.clearColor(.022,.014,.026,1);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.viewport(0,0,tuval.width,tuval.height);gl.clearColor(.022,.014,.026,1);gl.clear(gl.COLOR_BUFFER_BIT);gok(yer,oran);
  const ortak=v=>{gl.uniform3f(v.kam,kx,ky,z);gl.uniform3f(v.kiv,Math.cos(z*.045)*.002*ku,Math.sin(z*.05)*.05*ku,yer);gl.uniform2f(v.odak,ox,FY)};
  // Yerleşim: kapağın yarı boyu ekrana göre seçilir; dik ekranda plak yukarı, yatayda sağa çıkar
  const yh=D0/FY,A=dik?Math.min(.33*yh,.68*yh*oran):.4*yh,kk=Math.max(0,ka),oy=dik?.16:.2,kc=dik?.86:.94,cy=ky+(oy-yer)*yh;
