@@ -2,10 +2,16 @@
 
 /* Gün batımı: üstte koyu mor, aşağıda pembe ve turuncu gökyüzü */
 :root[data-tema=gunbatimi]{--ust:#2b1256;--gok:linear-gradient(#2b1256 60px,#551c70 30%,#93296f 58%,#b23a5a 80%,#b5443f);
- --panel:#3a1658;--panel2:#4b1f69;--derin:#260f4a;--cizgi:#ffffff2b;
+ --manzara:url(photos/tema/gunbatimi-yatay.webp);--manzara-dik:url(photos/tema/gunbatimi-dik.webp);--yer:#1c0b3a;
+ --panel:#3a1658;--derin:#260f4a;--cizgi:#ffffff2b;
  --pink:#2b1256;--soft:#522672;--yuzey:#3a1658;--koyu:#55276f;--bas1:#d0476099;--bas2:#7a236f66}
 /* Pembe düğme pembe gökyüzünde kaybolur: üye rengi seçilmemişse düğmeler güneş sarısı */
 :root[data-tema=gunbatimi]:not([data-uye]){--hot:#ffd27a;--hot-y:#3a0f34;--parlak:#fff0c9;--cubuk1:#8a2a72;--cubuk2:#b03a6e}
+
+/* Konser sahnesi: mor ve mavi ışık hüzmeleri, hafif sis */
+:root[data-tema=konser]{--ust:#17114f;--gok:#33309a url(photos/tema/konser-zemin.webp) 50% 0/100% 100%;--manzara:url(photos/tema/konser-yatay.webp);--manzara-dik:url(photos/tema/konser-dik.webp);--yer:#120d42;
+ --panel:#251b72;--derin:#17114f;--cizgi:#ffffff2b;
+ --pink:#17114f;--soft:#39309a;--yuzey:#251b72;--koyu:#3b2f96;--bas1:#a04dff88;--bas2:#3f7bff44}
 
 /* Gökyüzü ekrana sabit tek katman; kaydırırken yeniden boyanmaz */
 [data-tema] body{background:var(--ust)}
@@ -27,17 +33,17 @@
 /* Karşılama */
 [data-tema] .hero:after{display:none}
 [data-tema] .hero :is(video,picture){display:none}
-[data-tema] .hero:before{inset:0;height:auto;z-index:-2;background:url(photos/tema/gunbatimi-yatay.webp) 50% 0/cover}
-@media(orientation:portrait){[data-tema] .hero:before{background-image:url(photos/tema/gunbatimi-dik.webp)}}
-[data-tema] .hero #tekrar{background:#260f4acc}
+[data-tema] .hero:before{inset:0;height:auto;z-index:-2;background:var(--manzara) 50% 0/cover}
+@media(orientation:portrait){[data-tema] .hero:before{background-image:var(--manzara-dik)}}
+[data-tema] .hero #tekrar{background:color-mix(in srgb,var(--derin) 80%,#0000)}
 
 /* Kart sahnesi ve tünel */
 [data-tema] .podyum:after{display:none}
 [data-tema] :is(.tn-sahne,.st-sahne){background:var(--derin)}
-[data-tema] .tn-sahne li{background:#2a1150e6}
-[data-tema] .tn-alt{background:linear-gradient(#1c0b3a00,#1c0b3ae6 60%)}
+[data-tema] .tn-sahne li{background:color-mix(in srgb,var(--derin) 90%,#0000)}
+[data-tema] .tn-alt{background:linear-gradient(#0000,color-mix(in srgb,var(--yer) 90%,#0000) 60%)}
 [data-tema] :is(.ty-kutu,.ty-salon){background:var(--derin)}
-[data-tema] .ty-bilgi{background:linear-gradient(#260f4a00,#260f4a 58%)}
+[data-tema] .ty-bilgi{background:linear-gradient(#0000,var(--derin) 58%)}
 [data-tema] .hr-tuvalkutu canvas{border-radius:28px}
 
 /* Açılan menü aynı gökyüzünde */
@@ -53,5 +59,5 @@
 /* Kaset ve atari: dönem rengiyle yazılanlar açık tonda */
 [data-tema] :is(.kst-ne,.kst-parca.on span b){color:color-mix(in srgb,var(--e) 45%,#fff)}
 [data-tema] .at-tabela{background-color:var(--derin)}
-[data-tema] .st-sahne:after{background:linear-gradient(#260f4acc,#260f4a00 16%,#260f4a00 58%,#1c0b3ae6 88%)}
+[data-tema] .st-sahne:after{background:linear-gradient(color-mix(in srgb,var(--derin) 80%,#0000),#0000 16%,#0000 58%,color-mix(in srgb,var(--yer) 90%,#0000) 88%)}
 [data-tema] .st-bilgi :is(h2,p){text-shadow:0 1px 12px var(--derin)}
