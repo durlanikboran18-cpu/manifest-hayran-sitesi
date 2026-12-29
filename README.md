@@ -117,3 +117,10 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - Yeni tema: `tema.js` içindeki `TEMALAR` listesine bir satır, `tema.css` içine `:root[data-tema=ad]` renkleri. Gökyüzü ekrana sabit tek katmandır; bölümlerin zemini saydamdır.
 - Yeni stilde zemin rengini elle yazmak yerine `--yuzey`, `--koyu`, `--soft`, `--pink` kullan; tuvalde `TEMA.zemin`. Yoksa o parça öbür temalarda siyah kalır.
 - `photos/tema/`: karşılama manzaraları (betikle çizildi, fotoğraf değil).
+
+## Klip gecesi (29 Aralık 2026)
+
+- `klip.js`, `klip.css`, `veritabani/012-klip-gecesi.sql`: `#klip` sayfası, ana sayfadaki davet (yalnız iki hafta içinde gece varsa görünür) ve çevirileri. Geceler `yonetim.html` içindeki "Klip geceleri" bölümünden eklenir; klip çıkmadıysa bağlantı boş bırakılıp sonra eklenebilir.
+- Klip, resmî YouTube oynatıcısında çalar ve oynatıcıyla `postMessage` üzerinden konuşulur; dışarıdan betik yüklenmez. Saat veritabanından gelir, fark 0,8 saniyeyi geçince sarılır. YouTube kuralları gereği videonun önüne hiçbir şey konmamalı; emojiler bu yüzden perdenin arkasından geçer.
+- Sürekli bağlantı yoktur: sayfa 4 ile 15 saniyede bir `manifest_klip_nabiz` çağırır, aralık kalabalıkta uzar. Bağlantı başına saatte en çok 60 yeni izleyen sayılır.
+- Denemek için `?klipdene#klip`: her beş dakikada bir Tralala ile yeniden başlar. İki cihazda açılınca ikisi aynı salonda olur.

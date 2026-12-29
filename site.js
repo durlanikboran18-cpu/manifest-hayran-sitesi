@@ -135,7 +135,7 @@ const remiks=[
 // Soru eklemek için ilgili kategorinin sorular listesine satır ekle: [soru, doğru cevap, [üç yanlış], açıklama]
 // Her oyunda 10 soru gelir, önce çözülmemiş olanlar. Soru ve cevaplar düz metindir.
 const gizli=DEPO.gizli||[];
-const sayfalar=['harita','kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist','haftanin',...DEPO.defterAcik?['anilar']:[]].filter(s=>!gizli.includes(s));
+const sayfalar=['harita','kimsoyluyor','big5','blog','hesap','gizlilik','cerezler','kosullar','telif','guvenlik','sarkilar','biletler','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','hayranlar','galeri','haberler','oneri','ara','rehber','duello','setlist','haftanin','klip',...DEPO.defterAcik?['anilar']:[]].filter(s=>!gizli.includes(s));
 // Galeri gizliyken hikâyedeki ve Big5 sayfasındaki albüm düğmeleri de kalkar
 if(gizli.includes('galeri')){document.querySelectorAll('a[href^="#album-"]').forEach(a=>a.remove());for(const d of ICERIK.durak)if(d.git?.startsWith('#album-'))delete d.git}
 gizli.forEach(s=>document.querySelectorAll(`a[href="#${s}"]`).forEach(a=>(a.closest('li')||a).remove()));
@@ -843,7 +843,7 @@ const araDizin=()=>[
  ...tumGecmis.map(g=>({tur:'Geçmiş konser',ad:t(g[2]),alt:`${aralik(g)} ${g[0].slice(0,4)}, ${t(g[4])}`,l:'biletler',h:g[0],ek:`${g[2]} ${g[3]} ${t(g[3])} ${g[5]} ${t(g[5])}`})),
  ...(gizli.includes('galeri')?[]:ICERIK.album).map(a=>({tur:'Albüm',ad:t(a.ad),alt:t(a.yer),l:'album-'+a.id,ek:`${a.ad} ${a.yer} ${a.v.map(v=>t(v[1])).join(' ')} foto video`})),
  ...haberler.map(n=>({tur:'Haber',ad:t(n[1]),alt:yaz({gun:n[0]},{day:'numeric',month:'long',year:'numeric'}),l:'haberler',h:n[1],ek:`${n[1]} ${n[2]} ${t(n[2])}`})),
- ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Kart koleksiyonu','koleksiyon'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın şarkısı','haftanin'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Hayran haritası','harita'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Işık çubuğu','isik.html'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[...DEPO.defterAcik?[['Konser defteri','anilar']]:[],['Blog','blog'],['Hesabım','hesap']]:[]].filter(x=>!gizli.includes(x[1])).map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
+ ...[['Hikâye','hikaye'],['Şarkılar','sarkilar'],['Biletler','biletler'],['Quiz','quiz'],['Hangi manifest kızısın?','test'],['Kart eşleştirme','kartlar'],['Kart koleksiyonu','koleksiyon'],['Günün sorusu','gunun'],['60 saniye','sureli'],['Haftanın şarkısı','haftanin'],['Klip gecesi','klip'],['Haftanın düellosu','duello'],['Setlist tahmini','setlist'],['Turne rehberi','rehber'],['Rozetler','rozetler'],['Hayran duvarı','hayranlar'],['Hayran haritası','harita'],['Galeri','galeri'],['Haberler','haberler'],['Öneri','oneri'],['Işık çubuğu','isik.html'],['Kim söylüyor?','kimsoyluyor'],['Big5 günleri','big5'],['Kişisel verilerin ve KVKK','gizlilik'],['Çerezler ve tarayıcı kaydı','cerezler'],['Kullanım koşulları','kosullar'],['Telif ve içerik kaldırma','telif'],['Güvenlik','guvenlik'],...DEPO.uyelikAcik?[...DEPO.defterAcik?[['Konser defteri','anilar']]:[],['Blog','blog'],['Hesabım','hesap']]:[]].filter(x=>!gizli.includes(x[1])).map(([a,l])=>({tur:'Sayfa',ad:t(a),alt:'',l,ek:a}))];
 let araSon=[];
 const araCiz=()=>{
  const k=sade($('ara-k').value).split(/\s+/).filter(Boolean);
@@ -895,6 +895,7 @@ const ac=ilk=>{
  onceki=id;
  $('ana').hidden=!!(k||say);u.hidden=!k;if(!k)DUNYA.birak();if(yeni==='ana')atari.ciz();
  for(const s of sayfalar)$(s).hidden=s!==id;
+ if(id==='klip')klip.ac();else klip.birak();
  if(id==='haftanin'||id==='sarkilar'){haftanin.ciz();haftanin.yenile()}
  document.querySelectorAll('header nav a').forEach(a=>say&&a.hash==='#'+(['kimsoyluyor','quiz','test','kartlar','koleksiyon','gunun','sureli','rozetler','duello','setlist','haftanin'].includes(id)?'oyunlar':['rehber','anilar'].includes(id)?'biletler':id==='harita'?'hayranlar':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(say){scrollTo({top:kal||0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef&&id==='sarkilar'&&sarki.bul(hedef)){hedef='';say.querySelector('h1').focus({preventScroll:true})}else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
@@ -909,13 +910,14 @@ const dilUygula=()=>{
  sabit.forEach(f=>f());veriCiz();koleksiyon.ciz();ciz();testCiz();gunCiz();surCiz();rozetCiz();araCiz();haf.k.forEach((_,i)=>hafKart(i));
  for(const[el,p]of canli)el.isConnected?yz(el,...p):canli.delete(el);
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
- katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();kaset.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();atari.ciz();uyelik?.ciz();anilar&&anilar.ciz();
+ katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();kaset.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();klip.ciz();atari.ciz();uyelik?.ciz();anilar&&anilar.ciz();
  const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);
  EFEKT.ciz();
 };
 $('dil').onchange=e=>{dil=e.target.value;sakla('dil',dil);const g=new Set((sakla('diller')||'').split(',').filter(d=>yerel[d]));g.add(dil);sakla('diller',[...g].join());dilUygula();rozetBak()};
 const soz=SOZ({$,t,adet,kizlar,sakla,kar,paylas,bitince:()=>rozetBak()});
 const haftanin=HAFTANIN({$,t,adet,gruplar:SGRUP,yerel,dil:()=>dil,bugun:bugunTR,degisti:()=>sarki?.hafta()});
+const klip=KLIP({$,t,adet,yerel,dil:()=>dil});
 const harita=HARITA({$,t,dil:()=>dil,paylas});
 const turne=TURNE({$,t,dil:()=>dil,adet,yaz,gunu,konser,sirada,takvim,S24,ANDROID,NEON:EFEKT.NEON});
 const tunel=TUNEL($('hikaye'),ICERIK.durak,t);

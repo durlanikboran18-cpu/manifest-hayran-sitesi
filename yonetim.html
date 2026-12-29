@@ -42,6 +42,7 @@ li div,.ust{display:flex;flex-wrap:wrap;gap:8px}
 <form id="giris"><label for="sifre">Yönetim şifresi<input id="sifre" type="password" autocomplete="current-password" required></label><button class="ana">Gir</button></form>
 <div id="ic" hidden>
 <div class="ust"><button id="yenile" type="button">Yenile</button><button id="cik" type="button">Çıkış yap</button><a href="./" style="align-self:center;margin-left:8px;color:inherit;font-weight:600">Siteye dön</a></div>
+<h2>Klip geceleri</h2><form id="klip"><label for="kg-ad">Klibin adı<input id="kg-ad" maxlength="80" required></label><label for="kg-link">YouTube bağlantısı (klip çıkmadıysa boş bırak)<input id="kg-link" inputmode="url"></label><label for="kg-bas">Başlama günü ve saati (senin saatinle)<input id="kg-bas" type="datetime-local" required></label><label for="kg-sure">Klibin süresi (dakika:saniye, YouTube’da yazar)<input id="kg-sure" placeholder="3:50" pattern="[0-9]{1,2}:[0-5][0-9]" required></label><div class="ust"><button class="ana" id="kg-kaydet">Geceyi ekle</button><button type="button" id="kg-vazgec" hidden>Vazgeç</button></div></form><ul id="klipler" style="margin-top:12px"></ul>
 <h2 id="b-yazi">Onay bekleyen blog yazıları</h2><ul id="yazi-bekleyen"></ul>
 <h2>Yayındaki blog yazıları</h2><ul id="yazi-yayin"></ul>
 <h2 id="b-bekleyen">Onay bekleyen mesajlar</h2><ul id="bekleyen"></ul>
