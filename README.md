@@ -148,6 +148,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - Yazma ve gönderme `yonetim.html` içinde: "Önce bu cihaza dene" yalnız o cihaza, "Herkese gönder" iki basıştan sonra o türü seçen herkese gider. Aynı metin bir günde iki kez gönderilemez. Yeni kaydolanlara eski bildirim gitmez.
 - `veritabani/013-bildirim.sql`: tablolar ve işlevler. `veritabani/bildirim-islevi.ts`: Supabase'deki `bildirim` sunucu işlevinin kaynağı (JWT denetimi kapalı; onun yerine `manifest_yonet_bildirim_hazirla`'nın verdiği 15 dakikalık anahtarı ister). Değişirse Supabase'e yeniden yüklenmeli. Ücretli hizmet kullanılmaz.
 - İmza anahtarının herkese açık yarısı `depo.js` içindeki `bildirimAnahtari`'nda, gizli yarısı yalnız `manifest_bildirim_ayar` tablosunda. Anahtar değişirse bütün aboneler kaybolur. `bildirimAnahtari` boşsa sayfa ve düğmeleri görünmez.
+- Uygulamada Web Push yok: `HaberIsi.java` (WorkManager) ve `Haber.swift` (BGAppRefreshTask) `manifest_bildirim_son` listesine arada bir bakar, yeni haberi telefonun kendisi gösterir. Sayfa ile yerel kod `UYGULAMA_HABER` üzerinden konuşur (`uygulama/ek/uygulama.js`).
 - Yeni haber türü eklenecekse: `bildirim.js` (`TUR`), `yonetim.html`/`yonetim.js`, `013` içindeki tür listeleri (yeni numaralı dosyayla) ve sunucu işlevindeki `HEDEF` birlikte değişmeli.
 
 ## Canlı 1'e 1 quiz (29 Aralık 2026)

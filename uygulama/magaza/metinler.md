@@ -14,6 +14,7 @@ Kız grubu manifest'in hayranları için, hayranların hazırladığı uygulama.
 
 • Işık çubuğu: üyeni seç, ekranın onun renginde yansın. İnternetsiz çalışır, parlaklığı kendisi açar.
 • Konser hatırlatması: gideceğin şehri seç, bir gün önce ve o sabah haber verelim.
+• Haber ver: yeni şarkı, konser ve bilet satışı duyurulunca telefonuna bildirim gelsin.
 • Turne yolu ve şehir rehberi.
 • Her gün bir kart: 24 kartlık koleksiyonu tamamla.
 • 150 soruluk quiz, kart eşleştirme ve daha fazlası.
@@ -80,7 +81,7 @@ Cevaplar kodun 27 Aralık 2026 hâline göredir; özellik değişince yeniden ba
 - Toplanan veri: kullanıcı adı, doğum yılı (hesap); duvar, blog ve öneri yazıları; oylar ve quiz puanı; isteğe bağlı şehir (listeden seçilir, konum izni yok). Hepsi uygulamanın çalışması için; reklam ya da izleme için değil.
 - Üçüncü taraflar: Supabase (veritabanı), YouTube (video oynatılınca), i.ytimg.com (şarkı kapakları).
 - Mikrofon: yalnız ışık çubuğunda "sese uy" seçilince, telefonda işlenir, kaydedilmez, gönderilmez.
-- Bildirimler: telefonda kurulur, sunucudan bildirim gelmez.
+- Bildirimler: konser hatırlatması telefonda kurulur. Yeni şarkı, konser ve bilet haberlerinde telefon sitedeki haber listesine arka planda arada bir bakar (Android yaklaşık 15 dakikada bir, iPhone'da sistem ne zaman izin verirse); Firebase ya da Apple bildirim hizmeti yok, cihaz kimliği toplanmaz. İkisi de isteğe bağlı, kullanıcı açar.
 - Kullanıcı yazıları: yayından önce onaylanır; her yazıda Bildir ve Gizle var; iletişim bilgisi gizlilik sayfasında.
 - Hedef yaş: 13 ve üstü. Üyelik en az 14 yaş.
-- İnceleme notu (App Store, İngilizce): "Unofficial fan app. No login is needed. Native features: concert reminders (Tickets > Remind me of a concert), light stick with brightness control and keep-awake (Menu > Light stick), native sharing, haptics. User posts are moderated before publication; every post has Report and Hide."
+- İnceleme notu (App Store, İngilizce): "Unofficial fan app. No login is needed. Native features: concert reminders (Tickets > Remind me of a concert), optional news alerts fetched in the background (Menu > Get alerts), light stick with brightness control and keep-awake (Menu > Light stick), native sharing, haptics. User posts are moderated before publication; every post has Report and Hide."
