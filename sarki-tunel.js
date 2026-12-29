@@ -38,7 +38,7 @@ const gorunum=(g,i)=>{const l=g==='liste';if(l&&!sonuc.firstChild)listeCiz();lis
  if(l){kapat();scrollTo({top:0,behavior:'instant'})}else{git(i??Math.max(0,akt),true);if(i!==undefined)s=Math.max(0,i-1.4);uyan()}};
 
 const OYVER=()=>`<a class="oyver" href="#haftanin">${t('Oy ver')}</a>`;
-const dugmeler=()=>{const x=L[akt];$('.st-dugme').innerHTML=x.bos?OYVER().replace('oyver','ana oyver'):acik?bag(x.yt,'YouTube')+bag(x.sp,'Spotify')+`<button type="button" class="kapa" data-plak aria-label="${t('Plağı kaldır')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:`<button type="button" class="ana" data-plak>${PLAK}${t('Plağı çıkar')}</button>${x.oy?OYVER():''}`};
+const dugmeler=()=>{const x=L[akt];$('.st-dugme').innerHTML=x.bos?OYVER().replace('oyver','ana oyver'):acik?bag(x.yt,'YouTube')+bag(x.sp,'Spotify')+`<button type="button" class="kapa" data-plak aria-label="${t('Plağı kaldır')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:`<button type="button" class="ana" data-plak>${PLAK}${t('Plağı çıkar')}</button>${x.oy?OYVER():''}${DANS.var(x.ad)?`<a class="oyver" href="#dans" data-dans="${kac(x.ad)}">${t('Dansını öğren')}</a>`:''}`};
 const goster=i=>{if(i===akt)return;akt=i;acik=false;const x=L[i],[ad,ek]=K.parcala(x.ad),c=K.stil(x.ad).c;
  kok.style.setProperty('--sa',c[0]);kok.style.setProperty('--sb',c[1]);
  bilgi.querySelector('h2').innerHTML=kac(ad)+(ek?`<small>${kac(ek)}</small>`:'');bilgi.querySelector('p').textContent=alt(x);dugmeler();

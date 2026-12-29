@@ -124,3 +124,10 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - Klip, resmî YouTube oynatıcısında çalar ve oynatıcıyla `postMessage` üzerinden konuşulur; dışarıdan betik yüklenmez. Saat veritabanından gelir, fark 0,8 saniyeyi geçince sarılır. YouTube kuralları gereği videonun önüne hiçbir şey konmamalı; emojiler bu yüzden perdenin arkasından geçer.
 - Sürekli bağlantı yoktur: sayfa 4 ile 15 saniyede bir `manifest_klip_nabiz` çağırır, aralık kalabalıkta uzar. Bağlantı başına saatte en çok 60 yeni izleyen sayılır.
 - Denemek için `?klipdene#klip`: her beş dakikada bir Tralala ile yeniden başlar. İki cihazda açılınca ikisi aynı salonda olur.
+
+## Dans stüdyosu (29 Aralık 2026)
+
+- `dans.js`, `dans.css`: `#dans` sayfası ve çevirileri. Resmî dans videosu YouTube oynatıcısında çalar; hız, bölüm tekrarı, her turda hızlanma, geri sayım ve "öğrendim" işaretleri burada. Kayıt yalnız tarayıcıda (`dans`).
+- Yeni şarkı `dans.js` içindeki `SARKI` listesine eklenir (`ad` site.js'teki adla aynı olmalı, `v` video numarası, `sn` süre, `bpm` tempo). Bölümler tempoya göre tam sekizliklerden hesaplanır, elle ölçülmedi; ziyaretçi başını ve sonunu saniye saniye kaydırabilir. Süre ya da tempo değişirse eski işaretler başka bölüme kayar.
+- Oynatıcının üstüne bir şey konmaz, görüntüsü aynalanmaz: YouTube kuralı.
+- `video.js`, iPhone uygulamasında bu sayfanın komutlarını oynatıcıya aktarır.
