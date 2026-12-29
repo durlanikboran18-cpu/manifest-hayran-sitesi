@@ -128,7 +128,7 @@ const M=mak.map((e,i)=>{
  e.querySelector('.at-kol').innerHTML=KOL;
  return{e,li:e.parentElement,x:c.getContext('2d'),ad:e.dataset.o,f:i*11,led:e.querySelector('.at-led i'),gorunur:false,don:false};
 });
-const ciz1=m=>{x=m.x;EKRAN[m.ad](m.f,m)};
+const ciz1=m=>{x=m.x;EKRAN[m.ad]?.(m.f,m)};
 M.forEach(ciz1);
 // Tabelanın ampulleri dört kenara eşit aralıkla dizilir
 {const a=alan.querySelector('.at-ampul'),N=[];for(let i=0;i<=14;i++)N.push([i/14*100,0]);for(let i=1;i<4;i++)N.push([100,i*25]);for(let i=14;i>=0;i--)N.push([i/14*100,100]);for(let i=3;i>0;i--)N.push([0,i*25]);
