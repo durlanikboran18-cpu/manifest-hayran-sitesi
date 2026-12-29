@@ -12,6 +12,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.work.BackoffPolicy;
 import androidx.work.Constraints;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.ExistingWorkPolicy;
@@ -46,12 +47,12 @@ public class HaberIsi extends Worker {
     // Android'in izin verdiği en sık aralık 15 dakika; pil tasarrufunda daha seyrek çalışır
     static void kur(Context c) {
         WorkManager.getInstance(c).enqueueUniquePeriodicWork("haber", ExistingPeriodicWorkPolicy.KEEP,
-            new PeriodicWorkRequest.Builder(HaberIsi.class, 15, TimeUnit.MINUTES).setConstraints(internet()).build());
+            new PeriodicWorkRequest.Builder(HaberIsi.class, 15, TimeUnit.MINUTES).setConstraints(internet()).setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.SECONDS).build());
     }
 
     static void simdi(Context c) {
         WorkManager.getInstance(c).enqueueUniqueWork("haber-simdi", ExistingWorkPolicy.KEEP,
-            new OneTimeWorkRequest.Builder(HaberIsi.class).setConstraints(internet()).build());
+            new OneTimeWorkRequest.Builder(HaberIsi.class).setConstraints(internet()).setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.SECONDS).build());
     }
 
     @NonNull
@@ -62,7 +63,9 @@ public class HaberIsi extends Worker {
             try {
                 bak();
             } catch (Exception e) {
-                Log.w("Haber", String.valueOf(e.getMessage()));
+                Log.w("Haber", "DENETIM haber hata " + e);
+                // Bağlantı anlık koptuysa 10 saniye arayla iki kez daha bakılır
+                if (getRunAttemptCount() < 2) return Result.retry();
             }
         }
         return Result.success();
