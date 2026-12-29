@@ -31,7 +31,7 @@ const perdeKur=()=>{
   if(i===2){hiz(x,44,.1,.9);return}
   // Dikiş hafif eğik: üstteki perde sağda, alttaki solda daha kısa
   const y1=boy*.57,y2=boy*.43,u=i?boy:0;
-  x.save();x.beginPath();x.moveTo(0,u);x.lineTo(0,y1);x.lineTo(en,y2);x.lineTo(en,u);x.closePath();x.fillStyle=TEMA.zemin;x.fill();x.clip();hiz(x,80,.16,.6);x.restore();
+  x.save();x.beginPath();x.moveTo(0,u);x.lineTo(0,y1);x.lineTo(en,y2);x.lineTo(en,u);x.closePath();x.fillStyle=TEMA.perde;x.fill();x.clip();hiz(x,80,.16,.6);x.restore();
   for(const[w,al]of[[26,.12],[12,.3],[4,1]]){x.globalAlpha=al;x.lineWidth=w;x.strokeStyle=r;x.beginPath();x.moveTo(0,y1);x.lineTo(en,y2);x.stroke()}
   x.globalAlpha=1;x.lineWidth=1.4;x.strokeStyle='#fff';x.beginPath();x.moveTo(0,y1);x.lineTo(en,y2);x.stroke()});
 };

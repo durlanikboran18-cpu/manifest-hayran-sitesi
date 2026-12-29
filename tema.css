@@ -61,3 +61,42 @@
 [data-tema] .at-tabela{background-color:var(--derin)}
 [data-tema] .st-sahne:after{background:linear-gradient(color-mix(in srgb,var(--derin) 80%,#0000),#0000 16%,#0000 58%,color-mix(in srgb,var(--yer) 90%,#0000) 88%)}
 [data-tema] .st-bilgi :is(h2,p){text-shadow:0 1px 12px var(--derin)}
+
+/* Gündüz: krem ve açık pembe zemin, koyu yazı. Işığa ihtiyacı olan parçalar (tüneller, üye dünyaları, haritalar, atari makineleri) koyu ada olarak kalır */
+:root[data-tema=gunduz]{color-scheme:light;--ust:#ffeee6;--gok:linear-gradient(#ffeee6 60px,#ffe3e6 35%,#ffd6e3 68%,#fbd3ee);--manzara:url(photos/tema/gunduz-yatay.webp);--manzara-dik:url(photos/tema/gunduz-dik.webp);--yer:#2f2069;
+ --panel:#fff;--derin:#2f2069;--cizgi:#7a1f5226;
+ --pink:#ffeee6;--soft:#ffe4ec;--yuzey:#fff;--koyu:#5c2a7a;--wine:#3b1033;--butter:#a8195f;--bas1:#ffb0cd;--bas2:#ffd3cc;--cubuk1:#ffcfe0;--cubuk2:#ffaccb}
+[data-tema=gunduz]:root{--vurgu:color-mix(in srgb,var(--neon) 46%,#3b0428)}
+[data-tema=gunduz] :is(#uye,.tn-sahne,.st:not(.listede),.at-tabela,.at-mak,.ty-kutu,.ty-bilet,.podyum,#acilis,.kg-ekran){--pink:#2b1256;--soft:#522672;--yuzey:#3a1658;--panel:#3a1658;--koyu:#55276f;--wine:#f9edf3;--butter:#fff0a3;--cizgi:#ffffff2b;--vurgu:color-mix(in srgb,var(--neon) 34%,#fff)}
+[data-tema=gunduz] :is(.tn-sahne,.st:not(.listede),.ty-kutu){color:#f9edf3}
+[data-tema=gunduz] :is(.shead,.bhead,.album,.mid,footer,.hero h1,.haber li:first-child,.kalan,.izgara a,.ef-sec button,.sekme button:not([aria-pressed=true]),.arac a.hesapac,.arac select,.mn-ara,.hukuknav a,.hr-gorunum button,.hs-raf button,#menu,#sozalan button:not(.dugme,.sz-karisik),.yazidugme:hover,.am-kur b,.st.listede :is(button,input),.kst-parca.on span){color:var(--wine)}
+[data-tema=gunduz] :is(.izgara small,.am-kur small,.hs-raf small,.hs-sira small,.kst-parca span,.kst-donem li :is(small,time),.an-liste time,.hr-form small,.hr-liste span,.st.listede .st-grup button,.st-satir div>span,.st-satir .bos,.st-son p){color:#6b4063}
+[data-tema=gunduz] :is(.kalan,.song:first-child,.haber li:first-child,.tablo .ben,.tur li.simdi,.sonuclar a:hover,.arac a:hover,.arac select){background:var(--yuzey)}
+[data-tema=gunduz] :is(.tablo .ben,.tur li.simdi,.arac select,.hs-raf button[aria-pressed=true]){background:#ffd0e0}
+[data-tema=gunduz] :is(.box,.song,.haber li,.soru,.form,.dogum,.kalan,.uclu article,.rozetler li,.mesajlar li,.gunluk li,.izgara a){box-shadow:0 6px 22px #7a1f5217}
+[data-tema=gunduz] :is(.kimlik :checked+span,.kapisma [aria-pressed=true]){color:#fff}
+[data-tema=gunduz] :is(.kimlik span,.sekme button,.mn-ara,.hukuknav a,.hr-gorunum button,.gecmis li,.album li,.other li,.liste li){border-color:#7a1f5240}
+[data-tema=gunduz] .kodkutu{background:#fff}
+[data-tema=gunduz] footer{background:#fbcfdd}
+[data-tema=gunduz] main:not(#uye,.st:not(.listede)) :is(h1,section>.in>h2,.top>h2,.ikili h2,.isik-tanit h2,.kl-bas h2,#hs-alan>h2){text-shadow:none}
+[data-tema=gunduz] #ana .hero h1{color:#d1006a}
+[data-tema=gunduz][data-uye] #ana .hero h1{color:var(--vurgu)}
+[data-tema=gunduz] .hero #tekrar{color:#fff}
+[data-tema=gunduz] main:not(#uye) .back{background:#ffffffb8;border-color:#7a1f5240}
+[data-tema=gunduz] .ef-sec [aria-pressed=true] i{box-shadow:0 0 0 3px var(--wine)}
+[data-tema=gunduz] .ef-sec button i{border-color:#fff}
+[data-tema=gunduz] .isiklar{background:#fff}
+[data-tema=gunduz] .izgara a{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 40%,#fff),#fff 68%);border-color:color-mix(in srgb,var(--c) 80%,#5c2a7a)}
+[data-tema=gunduz] .izgara svg{color:color-mix(in srgb,var(--c) 62%,#3b0428)}
+[data-tema=gunduz] #altmenu{background:#fff;box-shadow:0 -6px 22px -8px #7a1f5240}
+[data-tema=gunduz] #altmenu :is(a,button):not([aria-current]){color:#6b4063}
+[data-tema=gunduz] #altmenu [aria-current],[data-tema=gunduz] #altmenu [aria-current] svg{color:var(--vurgu)}
+[data-tema=gunduz] #menu #menukapat{box-shadow:0 0 0 6px #fff}
+[data-tema=gunduz] :is(.kst-ne,.kst-parca.on span b){color:color-mix(in srgb,var(--e) 55%,#2a0620)}
+[data-tema=gunduz] .at-tabela:after{border-color:#5c2a7a}
+[data-tema=gunduz] #oyunlar :is(.at-tabela h2,.at-mak){color:#fff}
+:where([data-tema=gunduz]) #dansalan button,[data-tema=gunduz] #dansalan .ds-karo button:not(.y){color:var(--wine)}
+[data-tema=gunduz] :is(.ds-ayna small,#dansalan button small){color:#6b4063}
+[data-tema=gunduz] #sarkilar.listede .st-gorunum [aria-pressed=true]{background:var(--hot);color:var(--hot-y)}
+[data-tema=gunduz] #dansalan .dugme.ikinci{color:#fff}
+[data-tema=gunduz] #dansalan h2{color:color-mix(in srgb,var(--c,var(--neon)) 50%,#2a0620)}
