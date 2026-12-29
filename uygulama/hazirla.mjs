@@ -24,7 +24,12 @@ const degistir=(h,ara,koy)=>{if(h.split(ara).length!==2)throw Error('index.html 
 const js=readFileSync(join(SITE,'site.js'),'utf8'),m=/^const konser=(\[[\s\S]*?\n?.*\}\]);$/m.exec(js);
 if(!m)throw Error('site.js içinde konser listesi bulunamadı');
 const konser=Function('return '+m[1])().map(({gun,sehir,salon,saat})=>({gun,sehir,salon,saat}));
-writeFileSync(join(WWW,'uygulama-veri.js'),`window.UYGULAMA_VERI=${JSON.stringify({adres:ADRES,konser})};\n`);
+// Haber bildirimlerini telefon kendi sorar; sorulacak yer sitenin veritabanı bağlantısıyla aynıdır
+const depo=readFileSync(join(SITE,'depo.js'),'utf8'),vt=/ADRES='(https:[^']+)',ANAHTAR='([^']+)'/.exec(depo);
+if(!vt)throw Error('depo.js içinde veritabanı adresi bulunamadı');
+writeFileSync(join(WWW,'uygulama-veri.js'),`window.UYGULAMA_VERI=${JSON.stringify({adres:ADRES,konser,...deneme?{dal:process.env.GITHUB_REF_NAME||'mobil-uygulama'}:{},haber:{adres:vt[1]+'/rest/v1/rpc/manifest_bildirim_son',anahtar:vt[2]}})};\n`);
+// Denemede "Haber ver" sayfası, veritabanı hazır olmasa da açılır
+if(deneme&&/bildirimAnahtari:''/.test(depo))writeFileSync(join(WWW,'depo.js'),depo.replace("bildirimAnahtari:''","bildirimAnahtari:'deneme'"));
 
 const BAS='<script src="capacitor.js"></script>\n<script src="uygulama-veri.js"></script>\n<script src="uygulama.js"></script>\n<link rel="stylesheet" href="uygulama.css">\n';
 const ZIL='<svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c2-2 2-4 2-8a6 6 0 0 1 12 0c0 4 0 6 2 8zM10.500 22.500h5"/></svg>';
@@ -46,7 +51,9 @@ h=degistir(h,'<ul class="izgara">',`<button type="button" class="uy-menu" data-u
 h=degistir(h,'<a class="pill" href="#rehber"',`<button type="button" class="pill uy-pill" data-uy-ac>${ZIL}<span>Konseri hatırlat</span></button>\n<a class="pill" href="#rehber"`);
 h=degistir(h,'<div><ul class="mesajlar" id="mesajlar"></ul>','<div><p class="uy-kural">Hakaret, taciz ve kişisel bilgi yasak. <a href="#kosullar">Kullanım koşulları</a></p><ul class="mesajlar" id="mesajlar"></ul>');
 // Aydınlatma metnine uygulamaya özgü bölüm
-h=h.replace(/(<main id="gizlilik"[\s\S]*?<div class="metinsayfa">)/,(_,b)=>b+'<h2>Uygulamada</h2><p>Hatırlatmaları telefonun kurar. Seçtiğin şehirler ve gizlediğin kişiler yalnız telefonunda durur, bize gelmez.</p><p>Mikrofon yalnız ışık çubuğunda “sese uy” seçiliyken çalışır. Ses kaydedilmez ve telefonundan çıkmaz.</p><p>Uygulama reklam göstermez, seni başka uygulamalarda izlemez.</p>');
+h=h.replace(/(<main id="gizlilik"[\s\S]*?<div class="metinsayfa">)/,(_,b)=>b+'<h2>Uygulamada</h2><p>Hatırlatmaları telefonun kurar. Seçtiğin şehirler ve gizlediğin kişiler yalnız telefonunda durur, bize gelmez.</p><p>“Haber ver” sayfasında bildirimleri açarsan telefonun arada bir son haberlerin listesine bakar. Hangi haberleri seçtiğin yalnız telefonunda durur, bize gelmez.</p><p>Mikrofon yalnız ışık çubuğunda “sese uy” seçiliyken çalışır. Ses kaydedilmez ve telefonundan çıkmaz.</p><p>Uygulama reklam göstermez, seni başka uygulamalarda izlemez.</p>');
+// Tarayıcı bildirimlerinin saklama metni uygulama için geçerli değil: burada teslim adresi yoktur
+h=h.replace(/<p data-bildirim>[^<]*<\/p>/g,'');
 if(!h.includes('<h2>Uygulamada</h2>'))throw Error('gizlilik sayfası bulunamadı');
 h=degistir(h,'<div id="toast"',PENCERE+'\n<div id="toast"');
 if(deneme)h=degistir(h,'<script src="site.js"></script>\n','<script src="site.js"></script>\n<script src="deneme.js"></script>\n');

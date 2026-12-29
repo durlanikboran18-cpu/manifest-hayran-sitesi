@@ -35,7 +35,12 @@ if(adim===1){
  const a=document.querySelector('a[href^="#album-"]');location.hash=a?a.hash:'sarkilar';await bekle(2500);
  const v=document.querySelector('main:not([hidden]) button[data-v]');if(v){v.scrollIntoView({block:'center'});v.click();await bekle(6000);yaz('video',document.querySelector('main:not([hidden]) iframe')?.src||'yok')}else yaz('video','dugme yok');
  await kare('10-video');
+ location.hash='bildirim';await bekle(1500);yaz('haber sayfasi',!document.getElementById('bildirim').hidden,document.querySelectorAll('#bl-alan [data-tur]').length);await kare('10b-haber');
+ // Uygulamadan çıkınca telefonun yeni haberi bulup göstermesi android-dene.sh içinde denetlenir; veritabanı yerine depodaki örnek liste okunur
+ await P('Preferences').set({key:'haber-son',value:'1'});
+ await P('Preferences').set({key:'haber',value:JSON.stringify({turler:['konser'],dil:'tr',kanal:'Haberler',anahtar:'x',adres:`https://raw.githubusercontent.com/durlanikboran18-cpu/manifest-hayran-sitesi/${window.UYGULAMA_VERI.dal}/uygulama/araclar/deneme-haber.json`})});
  gec(2,'isik.html#sueda');return}
+if(adim===3)yaz('haber acildi',location.pathname+location.hash);
 if(adim===2){
  await bekle(1500);await kare('11-isik-ayar');
  const B=P('ScreenBrightness'),K=P('KeepAwake'),o=async()=>{try{return(await B.getBrightness()).brightness}catch(e){return'HATA '+e.message}};

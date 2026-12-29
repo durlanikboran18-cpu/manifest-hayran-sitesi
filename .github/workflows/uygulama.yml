@@ -2,7 +2,7 @@
 name: Mobil uygulama
 on:
   push:
-    branches: [main, mobil-uygulama]
+    branches: [main, mobil-uygulama, bildirim-uygulama]
     paths: ['uygulama/**', '*.js', '*.css', '*.html', '.github/workflows/uygulama.yml']
   workflow_dispatch:
 permissions:

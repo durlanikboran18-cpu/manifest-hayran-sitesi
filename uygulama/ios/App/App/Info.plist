@@ -33,6 +33,14 @@
 	<false/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Işık çubuğu müziğin ritmine göre yanıp sönsün diye. Ses kaydedilmez.</string>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>app.neonhayran.mobil.haber</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
 	<key>LSRequiresIPhoneOS</key>

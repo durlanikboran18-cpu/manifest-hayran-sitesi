@@ -78,6 +78,34 @@ if(yerli)P.App.addListener('backButton',({canGoBack})=>{
 
 addEventListener('load',()=>setTimeout(()=>sessiz(P.SplashScreen.hide()),80));
 
+// ---- Haber ver sayfası (bildirim.js): yeni haberlere telefon kendi bakar (HaberIsi.java, Haber.swift) ----
+if(yerli&&!isik){
+ let kayit=oku('haber',null),izinli=true;
+ const cev=s=>window.DIL?.[s]?.[['en','de','fr'].indexOf(document.documentElement.lang)]??s;
+ const koyHaber=async turler=>{await P.Preferences.set({key:'haber',value:JSON.stringify({turler,dil:document.documentElement.lang,kanal:cev('Haberler'),...VERI.haber})});kayit={turler};yaz('haber',kayit)};
+ const izinBak=()=>P.LocalNotifications.checkPermissions().then(i=>{izinli=i.display!=='denied';return i.display});
+ sessiz(izinBak());
+ window.UYGULAMA_HABER={
+  not:IOS?'Telefonun yeni haberlere arada bir bakar. Haber bazen birkaç saat gecikebilir.':'Telefonun yeni haberlere yaklaşık 15 dakikada bir bakar. Pil tasarrufu açıksa haber gecikebilir.',
+  destek:()=>'',engelli:()=>!izinli,turler:()=>kayit?.turler,
+  ac:async turler=>{
+   let i=await izinBak();if(i.startsWith('prompt'))i=(await P.LocalNotifications.requestPermissions()).display;
+   if(i!=='granted')return i==='denied'?'engel':'vazgecti';
+   // Açmadan önceki haberler gelmesin
+   const l=await window.DEPO.uye('bildirim_son',{});
+   await P.Preferences.set({key:'haber-son',value:String(l[0]?.id??0)});await koyHaber(turler)},
+  degis:koyHaber,
+  kapat:async()=>{await P.Preferences.remove({key:'haber'});kayit=null;localStorage.removeItem('haber')}};
+ // Sayfa kaydı silinip yedekten dönmüş ya da dil değişmiş olabilir
+ addEventListener('load',()=>{const esitle=()=>kayit&&sessiz(koyHaber(kayit.turler));esitle();new MutationObserver(esitle).observe(document.documentElement,{attributeFilter:['lang']})});
+}
+// Android'de bildirime dokununca ilgili sayfa açılır; sayfa yenilenince yeniden gidilmez
+if(yerli){
+ const git=u=>{const m=/^app\.neonhayran\.mobil:\/\/haber\?n=\d+#(sarkilar|biletler)$/.exec(u||'');if(!m||oku('haber-acilan','')===u)return;yaz('haber-acilan',u);if(isik)location.href='index.html#'+m[1];else location.hash=m[1]};
+ P.App.addListener('appUrlOpen',({url})=>git(url));
+ addEventListener('load',()=>sessiz(P.App.getLaunchUrl().then(r=>git(r?.url))));
+}
+
 // ---- Hatırlatmalar ve gizlenen kişiler: yalnız ana sayfada ----
 if(!isik)addEventListener('DOMContentLoaded',()=>{
  const $=i=>document.getElementById(i),DILLER=['en','de','fr'];

@@ -1,0 +1,26 @@
+[
+ {
+  "id": 3,
+  "tur": "sarki",
+  "baslik": "Görünmemeli",
+  "metin": "Seçilmeyen tür",
+  "baslik_en": null,
+  "metin_en": null
+ },
+ {
+  "id": 2,
+  "tur": "konser",
+  "baslik": "Deneme konseri",
+  "metin": "Yalnız derleme makinesindeki denemede görünür.",
+  "baslik_en": null,
+  "metin_en": null
+ },
+ {
+  "id": 1,
+  "tur": "konser",
+  "baslik": "Eski haber",
+  "metin": "Görünmemeli",
+  "baslik_en": null,
+  "metin_en": null
+ }
+]
