@@ -54,6 +54,7 @@
 .kl-sayi b{font:800 40px/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums}.kl-sayi small{font-size:20px}
 .kl-sayi span{display:flex;gap:8px}.kl-sayi i{display:grid;gap:4px}
 .kl-sayi u{width:22px;height:8px;border-radius:3px;background:#ffffff2b}.kl-sayi u.v{background:var(--c)}
+.kl-hesap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px}.kl-hesap p{max-width:56ch}
 .kl-takas{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px;min-height:44px}
 .kl-setler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:28px}
 .kl-setler h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:3px solid var(--c);font-size:24px;font-weight:800}

@@ -25,6 +25,8 @@ window.DEPO={
  uyelikAcik:true,
  // false yapılırsa konser defteri gizlenir (tablosu: veritabani/007-konser-defteri.sql)
  defterAcik:true,
+ // Kartlar üyenin hesabında durur, her cihazda aynı albüm görünür (tablosu: veritabani/017-hesap-kayitlari.sql). false yapılırsa yalnız tarayıcıda kalır
+ kartlarHesapta:false,
  uye:istek,
  cagir,
  anahtar:()=>gizli,

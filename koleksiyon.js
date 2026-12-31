@@ -1,7 +1,16 @@
 // Günlük kart koleksiyonu: her gün (Türkiye saatiyle) bir kart açılır, 24 kartlık albüm dolar.
-// Kayıt yalnız bu tarayıcıda, 'kartlarim' anahtarında durur; sunucuya bir şey gitmez. Çizimler koleksiyon-kart.js içinde.
+// Üye değilken kayıt yalnız bu tarayıcıda, 'kartlarim' anahtarında durur. Giriş yapınca kartlar hesaba geçer ve her cihazda aynı olur
+// (veritabani/017-hesap-kayitlari.sql; depo.js içinde kartlarHesapta). Çizimler koleksiyon-kart.js içinde.
 {
 Object.assign(window.DIL,{
+"Kartların hesabında. Giriş yaptığın her cihazda aynı kartları görürsün.":["Your cards are in your account. You see the same cards on every device you log in to.","Deine Karten sind in deinem Konto. Auf jedem Gerät, auf dem du dich anmeldest, siehst du dieselben.","Tes cartes sont dans ton compte. Tu vois les mêmes sur chaque appareil où tu te connectes."],
+"Kartların bu cihazda duruyor, bağlantı gelince hesabına da kaydedilecek.":["Your cards are safe on this device and will be saved to your account once you’re back online.","Deine Karten sind auf diesem Gerät sicher und kommen in dein Konto, sobald die Verbindung wieder steht.","Tes cartes sont gardées sur cet appareil et rejoindront ton compte dès que la connexion revient."],
+"Kartların hesabınla eşitleniyor.":["Syncing your cards with your account.","Deine Karten werden mit deinem Konto abgeglichen.","Synchronisation de tes cartes avec ton compte."],
+"Giriş yaparsan kartların hesabına geçer, telefonunda ve tabletinde aynı albümü görürsün.":["Log in and your cards move to your account, so you see the same album on your phone and tablet.","Melde dich an, dann kommen deine Karten in dein Konto und du siehst auf Handy und Tablet dasselbe Album.","Connecte-toi et tes cartes passent dans ton compte : le même album sur ton téléphone et ta tablette."],
+"Kartlardaki çizimler bu siteye ait, resmî ürün değildir.":["The drawings are ours, they are not official merchandise.","Die Zeichnungen sind von uns und kein offizielles Produkt.","Les dessins sont les nôtres, ce n’est pas un produit officiel."],
+"Kart koleksiyonun: giriş yaptıysan açtığın kartlar, açtığın günler ve yedeklerin. Albümün her cihazında aynı görünsün diye hesabında tutulur, diğer üyeler ve ziyaretçiler göremez. Hukuki sebep: üyelik sözleşmesi (KVKK m. 5/2-c). Hesabını sildiğinde hemen silinir.":["Your card collection: if you’re logged in, the cards you opened, the days you opened them and your spares. Kept in your account so your album is the same on every device; other members and visitors can’t see it. Legal basis: membership contract (KVKK Art. 5/2-c). Deleted immediately when you delete your account.","Deine Kartensammlung: wenn du angemeldet bist, die geöffneten Karten, die Tage und deine doppelten. Sie liegt in deinem Konto, damit dein Album auf jedem Gerät gleich ist; andere Mitglieder und Besucher sehen sie nicht. Rechtsgrundlage: Mitgliedschaftsvertrag (KVKK Art. 5/2-c). Wird mit deinem Konto sofort gelöscht.","Ta collection de cartes : si tu es connecté·e, les cartes ouvertes, les jours et tes doubles. Elle est gardée dans ton compte pour que ton album soit le même partout ; les autres membres et visiteurs ne la voient pas. Base légale : contrat d’adhésion (KVKK art. 5/2-c). Supprimée immédiatement avec ton compte."],
+"Günlük kart koleksiyonun da burada durur: hangi kartları hangi gün açtığın ve yedeklerin. Giriş yapmadıysan bize gönderilmez, giriş yaptıysan hesabına da kaydedilir.":["Your daily card collection is kept here too: which cards you opened on which day, and your spares. If you’re not logged in it isn’t sent to us; if you are, it is also saved to your account.","Auch deine tägliche Kartensammlung liegt hier: welche Karten du an welchem Tag geöffnet hast und deine doppelten. Ohne Anmeldung wird sie nicht an uns gesendet, mit Anmeldung auch in deinem Konto gespeichert.","Ta collection de cartes est aussi gardée ici : quelles cartes tu as ouvertes, quel jour, et tes doubles. Sans connexion, elle ne nous est pas envoyée ; si tu es connecté·e, elle est aussi enregistrée dans ton compte."],
+"Kart koleksiyonun da silinir.":["Your card collection is deleted too.","Auch deine Kartensammlung wird gelöscht.","Ta collection de cartes est aussi supprimée."],
 "Kart koleksiyonu":["Card collection","Kartensammlung","Collection de cartes"],
 "Her gün bir kart":["One card a day","Jeden Tag eine Karte","Une carte par jour"],
 "Her gün bir kart aç, altı üyenin setini tamamla.":["Open one card a day and complete all six members’ sets.","Öffne jeden Tag eine Karte und vervollständige die Sets aller sechs Mitglieder.","Ouvre une carte par jour et complète les séries des six membres."],
@@ -74,9 +83,25 @@ const NOT={
 const Z=KARTCIZ,HEPSI=Z.uye.flatMap(u=>Z.tur.map(r=>u+'-'+r)),TAKAS=3;
 // Yeni kart çıkma payı: eksik varken dört günün üçünde yeni kart gelir. Parlak kartlar daha seyrek.
 const YENI=.75,PARLAK=.4;
-const oku=()=>{let v;try{v=JSON.parse(localStorage.getItem('kartlarim'))}catch{}
+const HESAPTA=!!(window.DEPO?.uyelikAcik&&DEPO.kartlarHesapta);
+document.querySelectorAll(`[data-kart="${HESAPTA?'yerel':'hesap'}"]`).forEach(e=>e.remove());
+const ls={al:k=>{try{return localStorage.getItem(k)}catch{return null}},yaz:(k,v)=>{try{localStorage.setItem(k,v);return localStorage.getItem(k)===v}catch{return false}},sil:k=>{try{localStorage.removeItem(k)}catch{}}},coz=m=>{try{return JSON.parse(m)}catch{}};
+// Hesaptaki kartların bu cihazdaki kopyası: {v: kartlar, taban: sunucuyla son ortak hal, bekleyen: cevabı gelmemiş yazmalar}. Her üyenin kopyası ayrıdır, ortak telefonda karışmaz
+const kim=()=>HESAPTA&&ls.al('uye-jeton')&&ls.al('kartlarim-kim')||'',ANAH=a=>'kartlarim-uye:'+a;
+const kopya=a=>{const r=coz(ls.al(ANAH(a)));return{v:temiz(r?.v),taban:temiz(r?.taban),bekleyen:Array.isArray(r?.bekleyen)?r.bekleyen.slice(-6):[]}};
+const oku=()=>{const a=kim();return a?kopya(a).v:temiz(coz(ls.al('kartlarim')))};
+const yazKart=v=>{const a=kim();return a?ls.yaz(ANAH(a),JSON.stringify({...kopya(a),v})):ls.yaz('kartlarim',JSON.stringify(v))};
+// İki cihazın kartlarını birleştirir. Ortak halden sonra iki tarafta kazanılanların ikisi de eklenir; aynı kart iki tarafta da yeni çıktıysa biri yedek olur
+const birlestir=(u,y,b)=>{
+ const k={};let iki=0;
+ for(const id of HEPSI){const x=u.k[id],z=y.k[id],o=b.k[id]?.[0]||0;if(!x&&!z)continue;const n=x?.[0]||0,m=z?.[0]||0;if(x&&z&&!o)iki++;
+  k[id]=[Math.max(n,m,n+m-o),[x?.[1],z?.[1]].filter(Boolean).sort()[0]||'']}
+ const s=y.gun>u.gun||!u.son?y:u;
+ return{gun:s.gun,son:s.son,yeni:s.yeni,yedek:Math.max(0,u.yedek+y.yedek-b.yedek+iki),iki:u.iki>y.iki?u.iki:y.iki,k}};
+const ayni=(a,b)=>JSON.stringify(temiz(a))===JSON.stringify(temiz(b)),bosMu=v=>!Object.keys(v.k).length;
+function temiz(v){
  const k={};for(const id of HEPSI){const x=v?.k?.[id];if(Array.isArray(x)&&x[0]>0)k[id]=[Math.floor(+x[0]),/^\d{4}-\d\d-\d\d$/.test(x[1])?x[1]:'']}
- return{gun:typeof v?.gun==='string'?v.gun:'',son:k[v?.son]?v.son:'',yeni:v?.yeni===1?1:0,yedek:Math.max(0,Math.floor(+v?.yedek)||0),iki:typeof v?.iki==='string'?v.iki:'',k}};
+ return{gun:typeof v?.gun==='string'?v.gun:'',son:k[v?.son]?v.son:'',yeni:v?.yeni===1?1:0,yedek:Math.max(0,Math.floor(+v?.yedek)||0),iki:typeof v?.iki==='string'?v.iki:'',k}}
 const tam=(k,u)=>Z.tur.every(r=>k[u+'-'+r]);
 const sec=(l,rnd)=>{const a=l.map(id=>id.endsWith('neon')?PARLAK:1);let x=rnd()*a.reduce((p,c)=>p+c,0);return l.find((_,i)=>(x-=a[i])<0)||l.at(-1)};
 // Bir gün için kart çeker ve kaydın yeni halini verir
@@ -85,10 +110,45 @@ const cek=(v,gun,rnd=Math.random)=>{
  const yeni=eksik.length>0&&(!var_.length||rnd()<YENI),id=sec(yeni?eksik:var_,rnd),e=v.k[id];
  return{...v,gun,son:id,yeni:+yeni,yedek:v.yedek+(!yeni&&eksik.length?1:0),k:{...v.k,[id]:e?[e[0]+1,e[1]]:[1,gun]}}};
 
-window.KOLEKSIYON=({$,t,kizlar,sakla,yerel,dil,bugunTR,rozetBak,paylas})=>{
+window.KOLEKSIYON=({$,t,kizlar,yerel,dil,bugunTR,rozetBak,paylas,uyelik})=>{
  const alan=$('kl-alan'),album=$('kl-album'),serit=$('kl-serit'),kutu=$('kl-buyuk'),az=matchMedia('(prefers-reduced-motion:reduce)');
  let ikinci=false,aciliyor=false,takasta=false,hata=false,gosterilen='';
- const yazKayit=v=>{const m=JSON.stringify(v);return sakla('kartlarim',m)===m};
+
+ // ---- Hesapla eşitleme ----
+ let esit='',suren=null,tekrar=false;
+ const KAYIT={p_tur:'kartlar'};
+ const gecir=async()=>{
+  const a=kim();let r=await uyelik.cagir('uye_kayit_oku',KAYIT);
+  for(let i=0;i<5;i++){
+   // Cevap beklenirken kart açılmış ya da hesap değişmiş olabilir, kopya her adımda yeniden okunur
+   if(kim()!==a)return;
+   const c=kopya(a),u=temiz(r.veri),izler=Array.isArray(r.veri?.izler)?r.veri.izler:[];
+   // Bağlantı koptuğu için cevabı gelmeyen yazma aslında kaydedilmiş olabilir: izi sunucudaysa o hal ortak sayılır, kartlar iki kez eklenmez
+   const b=c.bekleyen.findLast(x=>izler.includes(x.iz)),taban=!r.surum?temiz():b?temiz(b.v):c.taban,m=birlestir(u,c.v,taban);
+   if(r.surum?ayni(m,u):bosMu(m)){ls.yaz(ANAH(a),JSON.stringify({v:m,taban:m,bekleyen:[]}));return}
+   const iz=Math.random().toString(36).slice(2,12);
+   if(!ls.yaz(ANAH(a),JSON.stringify({...c,bekleyen:[...c.bekleyen,{iz,v:c.v}]})))return;
+   r=await uyelik.cagir('uye_kayit_yaz',{...KAYIT,p_surum:r.surum,p_veri:{...m,izler:[...izler,iz].slice(-20)}});
+   if(!r.cakisma)r=await uyelik.cagir('uye_kayit_oku',KAYIT);
+  }
+  throw Error('eşitlenemedi')};
+ const esitle=()=>{
+  if(!kim()||!uyelik?.uye())return Promise.resolve();
+  if(suren){tekrar=true;return suren}
+  const once=JSON.stringify(oku()),durum=esit;
+  if(!esit)esit='suruyor';
+  suren=(async()=>{do{tekrar=false;try{await gecir();esit='tamam'}catch{esit='bekliyor'}}while(tekrar&&esit==='tamam')})().finally(()=>{suren=null;if(JSON.stringify(oku())!==once||durum!==esit){ciz();rozetBak()}});
+  return suren};
+ const yazKayit=v=>{const o=yazKart(v);if(o)esitle();return o};
+ // Giriş yapınca cihazdaki kartlar hesaba geçer; çıkışta albüm hesapta kalır, bu cihazda yalnız kaydedilememiş kopya bekler
+ const uyeBak=()=>{
+  if(!HESAPTA)return;const u=uyelik?.uye();
+  if(u){const a=u.ad.toLocaleLowerCase('tr');if(ls.al('kartlarim-kim')!==a){ls.yaz('kartlarim-kim',a);esit=''}
+   const m=temiz(coz(ls.al('kartlarim')));
+   if(kim()&&!bosMu(m)){const c=kopya(a);if(ls.yaz(ANAH(a),JSON.stringify({...c,v:birlestir(c.v,m,temiz())})))ls.sil('kartlarim')}
+   ciz();esitle()}
+  else if(!ls.al('uye-jeton')){const a=ls.al('kartlarim-kim');if(a){const c=kopya(a);if(ayni(c.v,c.taban))ls.sil(ANAH(a));ls.sil('kartlarim-kim')}esit='';ciz()}};
+ const hesapSatiri=()=>!HESAPTA?'':kim()?`<p class="kl-hesap" role="status">${t(esit==='tamam'?'Kartların hesabında. Giriş yaptığın her cihazda aynı kartları görürsün.':esit==='bekliyor'?'Kartların bu cihazda duruyor, bağlantı gelince hesabına da kaydedilecek.':'Kartların hesabınla eşitleniyor.')}</p>`:`<div class="kl-hesap"><p>${t('Giriş yaparsan kartların hesabına geçer, telefonunda ve tabletinde aynı albümü görürsün.')}</p><button type="button" class="dugme kucuk" data-giris>${t('Giriş yap')}</button></div>`;
  const kiz=id=>kizlar.find(k=>k.id===id.split('-')[0]);
  const ad=id=>{const[u,r]=id.split('-'),k=kiz(id);return r==='pist'?t('{0} numara',kizlar.indexOf(k)+1):r==='rol'?t(k.rol):r==='iz'?t(NOT[u][1]):'Neon '+Z.renk[u].h};
  const not=id=>{const[u,r]=id.split('-');return r==='pist'?t('Amatör döneminde kart numarası {0}.',kizlar.indexOf(kiz(id))+1):r==='rol'?t(NOT[u][0]):r==='iz'?t(NOT[u][2]):t('Parlak kart. Her üyenin yalnız bir tane var ve daha seyrek çıkar.')};
@@ -116,15 +176,17 @@ window.KOLEKSIYON=({$,t,kizlar,sakla,yerel,dil,bugunTR,rozetBak,paylas})=>{
  const albumCiz=()=>{
   const v=oku(),n=kac(v),olur=v.yedek>=TAKAS&&n<24;if(!olur)takasta=false;
   album.innerHTML=`<div class="kl-bas"><h2 tabindex="-1">${t('Albümün')}</h2>${cubuk(v)}</div>
-  <div class="kl-takas"><p>${n===24?`<b>${t('Albüm tamam, 24 kartın hepsi sende!')}</b>`:`<b>${t('Yedek kart: {0}',v.yedek)}</b> ${t(takasta?'Almak istediğin eksik karta dokun.':'Üç yedek kartı, istediğin bir eksik kartla değiştirebilirsin.')}`}</p>${olur?`<button type="button" class="dugme kucuk" data-takas>${t(takasta?'Vazgeç':'Üç yedeği değiştir')}</button>`:''}</div>
+  ${hesapSatiri()}<div class="kl-takas"><p>${n===24?`<b>${t('Albüm tamam, 24 kartın hepsi sende!')}</b>`:`<b>${t('Yedek kart: {0}',v.yedek)}</b> ${t(takasta?'Almak istediğin eksik karta dokun.':'Üç yedek kartı, istediğin bir eksik kartla değiştirebilirsin.')}`}</p>${olur?`<button type="button" class="dugme kucuk" data-takas>${t(takasta?'Vazgeç':'Üç yedeği değiştir')}</button>`:''}</div>
   <div class="kl-setler${takasta?' secim':''}">${Z.uye.map((u,i)=>`<section style="--c:${Z.renk[u].a}"><h3>${kizlar[i].ad.split(' ')[0]}${tam(v.k,u)?`<small>${t('Set tamam')}</small>`:''}</h3><ul>${Z.tur.map(r=>{const id=u+'-'+r,x=v.k[id],no=Z.no(id);return`<li>${x?`<button type="button" data-bak="${id}" aria-label="${t('{0}, {1} numaralı kart',isim(id),no)}${x[0]>1?', '+t('{0} tane',x[0]):''}">${yuz(id)}${x[0]>1?`<em aria-hidden="true">×${x[0]}</em>`:''}</button>`:takasta?`<button type="button" class="bos" data-al="${id}" aria-label="${t('{0} numaralı kartı al',no)}">${no}</button>`:`<span class="bos" role="img" aria-label="${t('{0} numaralı kart eksik',no)}">${no}</span>`}</li>`}).join('')}</ul></section>`).join('')}</div>
-  <p class="kl-dip">${t('Koleksiyonun bu tarayıcıda saklanır. Site verilerini silersen kartların da silinir. Kartlardaki çizimler bu siteye ait, resmî ürün değildir.')}</p>`;
+  <p class="kl-dip">${t(kim()?'Kartlardaki çizimler bu siteye ait, resmî ürün değildir.':'Koleksiyonun bu tarayıcıda saklanır. Site verilerini silersen kartların da silinir. Kartlardaki çizimler bu siteye ait, resmî ürün değildir.')}</p>`;
  };
  const ciz=()=>{seritCiz();alanCiz();albumCiz();if(kutu.open&&gosterilen)bak(gosterilen)};
 
  const bekle=ms=>new Promise(o=>setTimeout(o,ms));
  const ac=async()=>{
   if(aciliyor)return;
+  // Üyede önce hesaba bakılır: bugünkü kart öbür cihazda açıldıysa o kart gösterilir. Bağlantı yavaşsa beklenmez, sonra birleşir
+  if(kim()){aciliyor=true;alan.querySelectorAll('[data-ac]').forEach(b=>b.disabled=true);await Promise.race([esitle(),bekle(2500)]);aciliyor=false}
   // Kayıt basıldığı anda yapılır: sayfa animasyon sırasında kapansa da kart kaybolmaz. Başka sekmede açıldıysa o kart gösterilir.
   let v=oku();const g=bugunTR();
   if(v.gun!==g||!v.son||ikinci&&hak(v)){v=cek(v,g);if(ikinci)v.iki=g;ikinci=false;hata=!yazKayit(v);if(hata){alanCiz();return}}
@@ -162,7 +224,7 @@ window.KOLEKSIYON=({$,t,kizlar,sakla,yerel,dil,bugunTR,rozetBak,paylas})=>{
  };
  $('koleksiyon').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
-  if('ac'in d)ac();else if('iki'in d){ikinci=true;alanCiz();alan.querySelector('.dugme')?.focus({preventScroll:true})}else if(d.bak)bak(d.bak);else if(d.al)al(d.al);else if(d.paylas)paylasKart(d.paylas);
+  if('giris'in d)uyelik.girisIste('koleksiyon');else if('ac'in d)ac();else if('iki'in d){ikinci=true;alanCiz();alan.querySelector('.dugme')?.focus({preventScroll:true})}else if(d.bak)bak(d.bak);else if(d.al)al(d.al);else if(d.paylas)paylasKart(d.paylas);
   else if('takas'in d){takasta=!takasta;albumCiz();album.querySelector('[data-takas]')?.focus({preventScroll:true})}
  });
  $('kl-kapat').onclick=()=>kutu.close();
@@ -178,9 +240,17 @@ window.KOLEKSIYON=({$,t,kizlar,sakla,yerel,dil,bugunTR,rozetBak,paylas})=>{
  const tik=()=>{if(document.hidden)return;if(bugunTR()!==gun){gun=bugunTR();ciz();return}
   const m=kalan(),k=alan.querySelector('.kl-bilgi .kl-kalan');if(k&&k.textContent!==m)k.textContent=m;const v=oku();if(v.gun===gun&&v.son){const s=serit.querySelector('.kl-soz>span');if(s)s.textContent=`${t('Albümün')}: ${kac(v)}/24. ${m}`}};
  setInterval(tik,30000);document.addEventListener('visibilitychange',tik);
- addEventListener('storage',e=>{if(e.key==='kartlarim')ciz()});
+ addEventListener('storage',e=>{if(e.key?.startsWith('kartlarim'))ciz()});
+ // Öbür cihazda açılan kart: sayfaya dönünce hemen, koleksiyon açıkken yarım dakikada bir gelir
+ if(HESAPTA){
+  let son=0;const bak2=zorla=>{if(document.hidden||!zorla&&Date.now()-son<20000)return;son=Date.now();esitle()};
+  document.addEventListener('visibilitychange',()=>bak2());addEventListener('online',()=>bak2(true));
+  addEventListener('hashchange',()=>{if(location.hash==='#koleksiyon')bak2()});setInterval(()=>{if(location.hash==='#koleksiyon')bak2()},30000);
+  document.addEventListener('uyedegisti',uyeBak);uyeBak();
+  document.addEventListener('uyesilindi',()=>{const a=ls.al('kartlarim-kim');if(a)ls.sil(ANAH(a))});
+ }
  return{ciz};
 };
 // Rozetler ve denemeler için
-Object.assign(KOLEKSIYON,{cek,oku,ilkSet:()=>Z.uye.some(u=>tam(oku().k,u)),dolu:()=>Object.keys(oku().k).length===HEPSI.length});
+Object.assign(KOLEKSIYON,{cek,oku,birlestir,temiz,ilkSet:()=>Z.uye.some(u=>tam(oku().k,u)),dolu:()=>Object.keys(oku().k).length===HEPSI.length});
 }

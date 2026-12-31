@@ -986,7 +986,7 @@ const anilar=uyelik&&DEPO.defterAcik&&ANILAR({$,t,yerel,dil:()=>dil,adet,aralik,
 if(!anilar)document.querySelectorAll('[data-defter]').forEach(e=>e.remove());
 if(!uyelik)document.querySelectorAll('[data-uyelik]').forEach(e=>e.remove());
 // Günlük kart koleksiyonu
-const koleksiyon=KOLEKSIYON({$,t,kizlar,sakla,yerel,dil:()=>dil,bugunTR,rozetBak:()=>rozetBak(),paylas});
+const koleksiyon=KOLEKSIYON({$,t,kizlar,sakla,yerel,dil:()=>dil,bugunTR,rozetBak:()=>rozetBak(),paylas,uyelik});
 // Oyunlar atari salonu: makinelerin ışıklı satırındaki rekorlar
 const atari=ATARI({$,t,skorlar:()=>{
  const q=Math.max(0,...quiz.map(q=>+enIyi(q.id)||0)),kv=KOLEKSIYON.oku(),g=js('gunun'),sz=Object.keys(js('soz-rekor2')).length,kr=+sakla('kart-rekor')||0,sr=+sakla('sureli-rekor')||0,rz=js('rozetler'),rn=rozet.filter(r=>rz[r.id]).length;
