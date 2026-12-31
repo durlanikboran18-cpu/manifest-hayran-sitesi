@@ -518,11 +518,14 @@ const takma=()=>sakla('takma-ad')||'';
 
 // Hangi manifest kızısın? testi. Sorular, karakter yazıları ve hesap kisilik.js içinde.
 // Yarım kalan test başka sayfaya geçince ve yenileyince durur, sekme kapanınca silinir
-let tst=[],tstEski=[],tstSira=[],tstAn=0;
-try{const v=JSON.parse(sessionStorage.getItem('test-cevap'));if(Array.isArray(v)&&v.length<=test.length&&v.every(c=>Number.isInteger(c)&&c>=0&&c<6))tst=v}catch{}
-const testSakla=()=>{try{sessionStorage.setItem('test-cevap',JSON.stringify(tst))}catch{}};
+const TSTBOY=[[10,'Hızlı'],[18,'Dengeli'],[30,'Ayrıntılı']];
+// tstSoru: sorulan soruların havuzdaki sırası; boşsa soru sayısı seçilir
+let tst=[],tstSoru=[],tstEski=[],tstSira=[],tstAn=0;
+try{const v=JSON.parse(sessionStorage.getItem('test-cevap'));const uy=(a,n)=>Array.isArray(a)&&a.every(c=>Number.isInteger(c)&&c>=0&&c<n);if(v&&uy(v.s,test.length)&&TSTBOY.some(b=>b[0]===v.s.length)&&uy(v.c,6)&&v.c.length<=v.s.length&&Array.isArray(v.k)&&v.k.every(k=>k===null||uy(k,6)&&new Set(k).size===6)){tst=v.c;tstSoru=v.s;tstSira=v.k}}catch{}
+const testSakla=()=>{try{sessionStorage.setItem('test-cevap',JSON.stringify({s:tstSoru,c:tst,k:tstSira}))}catch{}};
+const testSil=()=>{tst=[];tstSoru=[];tstEski=[];tstSira=[];testSakla()};
 const testSonuc=()=>{
- const h=KISILIK.hesap(tst),[n,m]=h.sira,k=kizlar[n],u=KISILIK.uye[n],adi=i=>kizlar[i].ad.split(' ')[0];
+ const h=KISILIK.hesap(tst,tstSoru),[n,m]=h.sira,k=kizlar[n],u=KISILIK.uye[n],adi=i=>kizlar[i].ad.split(' ')[0];
  return`<div class="kiz" style="--c:${k.c};--t:${k.t}">${pic(k)}<div><p style="margin:0">${t('Sana en yakın üye')}</p><h2 tabindex="-1">${k.ad}</h2><p class="ks-lakap">${t(u.ad)}</p><div class="sonuc"><button class="dugme" data-paylas="${n}">${t('Paylaşım kartı yap')}</button><button class="dugme" data-kopya="${t('Hangi manifest kızısın testinde {0} çıktım!',k.ad)}">${t('Sonucu kopyala')}</button><button class="dugme" data-yeni>${t('Tekrar çöz')}</button><a href="#${k.id}">${t('Biyografisini oku')}</a></div><p class="durum" id="t-durum" role="status"></p></div></div>
  <div class="ks"><section class="tam"><h3>${t('Karakter analizin')}</h3><p>${t(u.yazi)}</p><dl><div><dt>${t('Güçlü yanın')}</dt><dd>${t(u.guc)}</dd></div><div><dt>${t('Aklında olsun')}</dt><dd>${t(u.dikkat)}</dd></div></dl></section>
  <section><h3>${t('Cevapların ne diyor?')}</h3><ul>${KISILIK.olcu.map(([o,a,b,...y])=>{const v=h.yon[o];return`<li><div class="ks-uc"><span>${t(a)}</span><span>${t(b)}</span></div><div class="ks-cizgi" aria-hidden="true"><i style="left:${(50+v*46).toFixed(1)}%"></i></div><p>${t(y[v<-.2?0:v>.2?2:1])}</p></li>`}).join('')}</ul></section>
@@ -531,21 +534,23 @@ const testSonuc=()=>{
 };
 const testCiz=odak=>{
  const o=$('testalan'),n=tst.length;
- if(n<test.length){
-  const s=test[n],sira=tstSira[n]||=kar([0,1,2,3,4,5]);
-  o.innerHTML=`<div class="soru"><div class="ust">${n?'<button class="cik" data-geri>'+t('Önceki soru')+'</button>':'<a class="back" href="#oyunlar">'+t('Oyunlara dön')+'</a>'}<span>${t('Soru {0} / {1}',n+1,test.length)}</span></div><div class="bar" aria-hidden="true">${test.map((_,i)=>`<i class="${i<n?'d':i===n?'s':''}"></i>`).join('')}</div><h2 tabindex="-1">${t(s[0])}</h2><div class="sec">${sira.map(i=>`<button data-c="${i}"${tstEski[n]===i?' class="secili" aria-pressed="true"':''}>${t(s[1][i])}</button>`).join('')}</div></div>`;
+ if(!tstSoru.length)o.innerHTML=`<div class="soru"><div class="ust"><a class="back" href="#oyunlar">${t('Oyunlara dön')}</a></div><h2 tabindex="-1" style="margin-top:24px">${t('Kaç soru çözmek istersin?')}</h2><p>${t('Sorular 30 soruluk havuzdan karışık gelir. Soru arttıkça karakterini daha ayrıntılı görürsün.')}</p><div class="sec ks-boy">${TSTBOY.map(([b,a])=>`<button data-boy="${b}"><b>${t('{0} soru',b)}</b><span>${t(a)}</span></button>`).join('')}</div></div>`;
+ else if(n<tstSoru.length){
+  const s=test[tstSoru[n]];if(!tstSira[n]){tstSira[n]=kar([0,1,2,3,4,5]);testSakla()}const sira=tstSira[n];
+  o.innerHTML=`<div class="soru"><div class="ust">${n?'<button class="cik" data-geri>'+t('Önceki soru')+'</button>':'<button class="cik" data-yeni>'+t('Soru sayısını değiştir')+'</button>'}<span>${t('Soru {0} / {1}',n+1,tstSoru.length)}</span></div><div class="bar" aria-hidden="true">${tstSoru.map((_,i)=>`<i class="${i<n?'d':i===n?'s':''}"></i>`).join('')}</div><h2 tabindex="-1">${t(s[0])}</h2><div class="sec">${sira.map(i=>`<button data-c="${i}"${tstEski[n]===i?' class="secili" aria-pressed="true"':''}>${t(s[1][i])}</button>`).join('')}</div>${n?`<div class="sonuc"><button class="cik" data-yeni>${t('Baştan başla')}</button></div>`:''}</div>`;
  }else o.innerHTML=testSonuc();
  if(odak){o.querySelector('h2').focus({preventScroll:true});const y=o.getBoundingClientRect().top;if(y<70||y>innerHeight*.5)o.scrollIntoView({block:'start'})}
 };
 $('testalan').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;
- if('c'in b.dataset){
+ if('boy'in b.dataset){testSil();tstSoru=kar(test.map((_,i)=>i)).slice(0,+b.dataset.boy);tstAn=e.timeStamp;testCiz(true)}
+ else if('c'in b.dataset){
   // Hızlı çift dokunuş sıradaki soruyu cevaplamasın
   if(e.timeStamp-tstAn<350)return;tstAn=e.timeStamp;
-  tstEski[tst.length]=+b.dataset.c;tst.push(+b.dataset.c);testSakla();if(tst.length===test.length){sakla('test-bitti',1);rozetBak()}testCiz(true)}
+  tstEski[tst.length]=+b.dataset.c;tst.push(+b.dataset.c);testSakla();if(tst.length===tstSoru.length){sakla('test-bitti',1);rozetBak()}testCiz(true)}
  else if('paylas'in b.dataset)paylas({ust:t('Hangi manifest kızısın?'),uye:kizlar[b.dataset.paylas],alt:t(KISILIK.uye[b.dataset.paylas].ad),ad:'manifest-test'})
  else if('geri'in b.dataset){tstEski[tst.length-1]=tst.pop();testSakla();testCiz(true)}
- else if('yeni'in b.dataset){tst=[];tstEski=[];tstSira=[];testSakla();testCiz(true)}
+ else if('yeni'in b.dataset){testSil();testCiz(true)}
  else try{await navigator.clipboard.writeText(b.dataset.kopya);yz($('t-durum'),'Kopyalandı. İstediğin yere yapıştırabilirsin.')}catch{$('t-durum').textContent=b.dataset.kopya}
 };
 

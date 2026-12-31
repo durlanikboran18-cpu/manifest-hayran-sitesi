@@ -33,8 +33,8 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 
 ## Hangi manifest kızısın? (31 Aralık 2026)
 
-- `kisilik.js`, `kisilik.css`: `#test` sayfasının 18 sorusu, karakter yazıları ve dört dildeki çevirileri. Her şık bir üyeye yazılır, başındaki kod (`e+d-` gibi) dört ölçüyü besler; sonuç `KISILIK.hesap` içinde çıkar. Çizim `site.js` içindeki `testSonuc`.
-- Soru eklerken altı şık üye sırasıyla yazılmalı, `index.html`'deki "On sekiz" sözleri de değişmeli. "Neden" yazılarına yalnız röportajda ya da Big5'te geçen bilgi konur; aile ve sağlık konuları yazılmaz.
+- `kisilik.js`, `kisilik.css`: `#test` sayfasının 30 sorusu, karakter yazıları ve dört dildeki çevirileri. Her şık bir üyeye yazılır, başındaki kod (`e+d-` gibi) dört ölçüyü besler; sonuç `KISILIK.hesap` içinde çıkar. Çizim `site.js` içindeki `testSonuc`.
+- Soru eklerken altı şık üye sırasıyla yazılmalı. Ziyaretçi 10, 18 ya da 30 soru seçer (`site.js` içindeki `TSTBOY`), sorular havuzdan karışık gelir. Yarım kalan test `sessionStorage` içinde (`test-cevap`) durur. "Neden" yazılarına yalnız röportajda ya da Big5'te geçen bilgi konur; aile ve sağlık konuları yazılmaz.
 
 ## Işık çubuğu (26 Aralık 2026)
 

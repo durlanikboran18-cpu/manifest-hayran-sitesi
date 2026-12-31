@@ -18,3 +18,9 @@
 .ks .ks-not{font-size:15px;opacity:.85}
 .kiz .ks-lakap{font-weight:800;font-size:clamp(20px,2.4vw,26px)}
 @media(max-width:760px){.ks,.ks dl{grid-template-columns:minmax(0,1fr)}}
+#test .ks-boy{grid-template-columns:repeat(3,minmax(0,1fr))}
+#test .ks-boy button{text-align:center}
+.ks-boy b,.ks-boy span{display:block}.ks-boy b{font-size:22px}.ks-boy span{margin-top:4px;font-weight:600;font-size:16px}
+#test .soru .bar{gap:clamp(2px,.8vw,5px)}
+@media(max-width:560px){#test .ks-boy{grid-template-columns:minmax(0,1fr)}}
+#test .soru h2+p{margin-top:14px}
