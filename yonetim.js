@@ -33,6 +33,11 @@ const klipCiz=async v=>{
 const ligCiz=async()=>{const l=await cagir('yonet_lig',{p_is:'liste'}),bu=Math.max(...l.map(x=>x.hafta));
  koy('lig',l.map(x=>{const v={p_hafta:x.hafta,p_uye:x.uye},ne=l.some(y=>y.hafta!==x.hafta)?x.hafta===bu?'bu hafta':'geçen hafta':'';
   return kart(x.ceza?`${x.ad} (ligden çıkarıldı)`:`${x.sira}. ${x.ad}, ${x.puan} puan`,`${ne?ne+', ':''}${x.tur} tur oynadı, ${x.tam} turda tam puan${x.hizli?`, en hızlı quizi ${x.hizli} saniye`:''}`,x.ceza?[['Lige geri al','geri',v,1,'yonet_lig']]:[['Bu haftadan çıkar','cikar',v,0,'yonet_lig'],['Ligden kalıcı çıkar','engelle',v,0,'yonet_lig']])}),'Ligde henüz puan alan yok.')};
+// ---- Haritada listede olmayan şehirler ----
+let sehirL=[];const ulkeAd=new Intl.DisplayNames(['tr'],{type:'region'}),sehirYaz=x=>`${ulkeAd.of(x.ulke.toUpperCase())}: ${x.ad}`;
+const sehirCiz=async()=>{sehirL=await cagir('yonet_sehir',{p_is:'liste'});$('b-sehir').textContent=`Haritaya istenen şehirler${sehirL.length?` (${sehirL.length})`:''}`;$('se-kopya').hidden=!sehirL.length;
+ koy('sehirler',sehirL.map(x=>kart(sehirYaz(x),`${x.sayi} kez istendi, son istek ${new Date(x.gun+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}`,[['Sil','sil',{p_ulke:x.ulke,p_ad:x.ad},0,'yonet_sehir']])),'Henüz şehir istenmedi.')};
+$('se-kopya').onclick=async()=>{try{await navigator.clipboard.writeText(sehirL.map(sehirYaz).join('\n'));$('durum').textContent='Şehir listesi kopyalandı.'}catch{$('durum').textContent='Kopyalanamadı. Listeyi elle seçip kopyala.'}};
 $('kg-vazgec').onclick=()=>klipForm();
 $('klip').onsubmit=async e=>{
  e.preventDefault();const l=$('kg-link').value.trim(),video=l?/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})(?![\w-])/.exec(l)?.[1]:'';
@@ -54,6 +59,7 @@ const yukle=async mesaj=>{
  koy('yazi-yayin',y.filter(x=>x.onay).map(x=>kart(yz(x),alt(x),[yk('Yayından kaldır','gizle',x),yk('Sil','sil',x),yk('Hesabı kapat','kapat',x)])),'Yayında yazı yok.');
  koy('duvar',duvar.filter(k=>k.onay).map(k=>kart(k.veri.mesaj,`${k.veri.ad}, ${tarih(k.zaman)}`,[['Duvardan kaldır','gizle',v(k)],['Sil','sil',v(k)]])),'Duvarda mesaj yok.');
  koy('oneriler',l.filter(k=>k.tur==='oneriler').flatMap(k=>(k.veri.liste||[]).map(x=>({k,x}))).sort((a,b)=>b.x.t-a.x.t).map(({k,x})=>kart(x.metin,`${x.tur}, ${tarih(x.t)}`,[['Sil','sil',{...v(k),p_t:x.t}]])),'Henüz öneri yok.');
+ await sehirCiz().then(()=>{$('se-bolum').hidden=false},()=>{$('se-bolum').hidden=true});
  // Bildirim tabloları kurulmadıysa bölüm görünmez, sayfanın kalanı çalışır
  await bYukle().then(()=>{$('bl-bolum').hidden=false},()=>{$('bl-bolum').hidden=true});
  koy('puanlar',l.filter(k=>k.tur==='puanlar').map(k=>kart(k.veri.ad||'İsimsiz',`Toplam puan: ${['sarki','uye','genel'].reduce((a,q)=>a+(k.veri[q]||0),0)}`,[['Sil','sil',v(k)]])),'Tabloda kimse yok.');
@@ -78,7 +84,7 @@ $('bl-dene').onclick=()=>{if(!$('bildirim').reportValidity())return;bIs(async()=
 $('bildirim').onsubmit=e=>{e.preventDefault();const v=bVeri(),im=JSON.stringify(v);if(bMesgul)return;
  if(bEmin!==im){if(!bSay?.[v.p_tur])return de('Bu haber türünü seçen kimse yok, gönderilecek cihaz bulunamadı.');bEmin=im;$('bl-yolla').textContent=`${bSay[v.p_tur]} kişiye gidecek, göndermek için tekrar bas`;return de('Gönderilen bildirim geri alınamaz.')}
  onizle();bIs(async()=>{const n=await bGonder(v);$('bildirim').reset();onizle();return`Bildirim gönderildi, ${n} cihaza ulaştı.`},1)};
-const cik=()=>{sifre='';$('bildirim').reset();bSay=null;$('bl-liste').replaceChildren();de('');$('ic').hidden=true;$('giris').hidden=false;for(const i of['yazi-bekleyen','yazi-yayin','bekleyen','duvar','oneriler','puanlar','klipler','lig'])$(i).replaceChildren()};
+const cik=()=>{sifre='';$('bildirim').reset();bSay=null;$('bl-liste').replaceChildren();de('');$('ic').hidden=true;$('giris').hidden=false;for(const i of['yazi-bekleyen','yazi-yayin','bekleyen','duvar','oneriler','puanlar','klipler','lig','sehirler'])$(i).replaceChildren()};
 $('giris').onsubmit=async e=>{e.preventDefault();sifre=$('sifre').value.trim();$('durum').textContent='Bakılıyor.';try{await yukle();$('sifre').value=''}catch(x){sifre='';$('durum').textContent=x.message}};
 $('yenile').onclick=()=>yukle('Liste güncel.').catch(e=>{$('durum').textContent=e.message});
 $('cik').onclick=()=>{cik();$('durum').textContent='Çıkış yapıldı.'};

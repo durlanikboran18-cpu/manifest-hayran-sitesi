@@ -17,6 +17,7 @@
 .hr-form .dugme:not(.ikinci){font-size:18px}
 .hr-form small{font-size:15px;line-height:1.45;color:#d9c8d2}
 .hr-sehirkutu{display:grid;gap:8px}.hr-sehirkutu[hidden]{display:none}
+.hr-istek{display:grid;gap:12px;padding:16px;border:2px dashed #8b7a97;border-radius:4px 20px 4px 20px}.hr-istek[hidden]{display:none}
 .hr-secenek{position:relative;list-style:none;margin:0;padding:6px;max-height:290px;overflow-y:auto;overscroll-behavior:contain;border:2px solid #8b7a97;border-radius:14px;background:var(--soft)}
 .hr-secenek[hidden]{display:none}
 .hr-secenek li{display:flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:9px;cursor:pointer;overflow-wrap:anywhere}

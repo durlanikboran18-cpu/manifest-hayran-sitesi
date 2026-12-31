@@ -3,6 +3,15 @@
 // İki harita var: Avrupa (konik) ve Dünya (Mercator). Avrupa dışındaki ışıklar yalnız Dünya görünümünde görünür.
 // Tek 2B tuval: harita görünüm değişince bir kez çizilir, her karede yalnız ışıklar yenilenir. Veri harita-veri.js, kayıt veritabani/006-harita.sql ve 015-harita-sehirler.sql.
 Object.assign(window.DIL,{
+"Listede olmayan şehir: “Şehrim listede yok” seçip bize gönderirsen yazdığın şehir, ülkesi ve gönderildiği gün tutulur. Kimin gönderdiğini yazmayız. Şehri listeye ekleyebilmek için gerekir, en geç 180 gün sonra silinir. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).":["City not on the list: if you choose “My city is not listed” and send it to us, we keep the city you typed, its country and the day it was sent. We do not record who sent it. Needed to add the city to the list; deleted after 180 days at the latest. Legal basis: legitimate interest (KVKK art. 5/2-f, GDPR art. 6(1)(f)).", "Stadt fehlt in der Liste: Wenn du „Meine Stadt fehlt“ wählst und sie uns schickst, speichern wir die eingegebene Stadt, das Land und den Tag. Wer sie geschickt hat, speichern wir nicht. Nötig, um die Stadt zu ergänzen; spätestens nach 180 Tagen gelöscht. Rechtsgrundlage: berechtigtes Interesse (KVKK Art. 5/2-f, Art. 6 Abs. 1 lit. f DSGVO).", "Ville absente de la liste : si tu choisis « Ma ville n’est pas dans la liste » et que tu nous l’envoies, nous gardons la ville saisie, son pays et le jour de l’envoi. Nous n’enregistrons pas qui l’a envoyée. Nécessaire pour ajouter la ville ; supprimé au plus tard après 180 jours. Base légale : intérêt légitime (KVKK art. 5/2-f, RGPD art. 6, par. 1, f)."],
+"Şehrinin adı":["Name of your city", "Name deiner Stadt", "Nom de ta ville"],
+"Şehrimi gönder":["Send us my city", "Meine Stadt senden", "Envoyer ma ville"],
+"Yalnız şehrin ve seçtiğin ülke bize ulaşır, adın gitmez. Kontrol edip listeye ekleriz.":["We only receive your city and the country you chose, not your name. We check it and add it to the list.", "Wir bekommen nur deine Stadt und das gewählte Land, nicht deinen Namen. Wir prüfen sie und ergänzen die Liste.", "Nous recevons seulement ta ville et le pays choisi, pas ton nom. Nous vérifions, puis nous l’ajoutons à la liste."],
+"Şehrinin adını yaz, yalnız harf kullan.":["Type the name of your city, letters only.", "Gib den Namen deiner Stadt ein, nur Buchstaben.", "Écris le nom de ta ville, en lettres seulement."],
+"Şehrin bize ulaştı, teşekkürler! Eklenene kadar ışığını “Başka bir yer” olarak yakabilirsin.":["We got your city, thank you! Until it is added, you can light up “Somewhere else”.", "Deine Stadt ist angekommen, danke! Bis sie ergänzt ist, kannst du „Woanders“ leuchten lassen.", "Ta ville nous est parvenue, merci ! En attendant, tu peux allumer « Ailleurs »."],
+"Bu şehir listede var, senin için seçtik.":["This city is on the list, we selected it for you.", "Diese Stadt steht in der Liste, wir haben sie für dich ausgewählt.", "Cette ville est dans la liste, nous l’avons choisie pour toi."],
+"Gönderilemedi. Biraz sonra tekrar dene.":["Could not send. Try again in a moment.", "Senden fehlgeschlagen. Versuch es gleich noch mal.", "Échec de l’envoi. Réessaie dans un instant."],
+"Kısa sürede çok fazla şehir gönderildi. Daha sonra tekrar dene.":["Too many cities were sent. Try again later.", "Es wurden zu viele Städte gesendet. Versuch es später noch mal.", "Trop de villes ont été envoyées. Réessaie plus tard."],
 "Hayran haritası: yalnız listeden seçtiğin ülke ve şehir. Konum izni istemeyiz, haritada adın görünmez ve şehrini oylarınla ya da duvar mesajınla eşleştirmeyiz. Beş kişiden az hayranı olan şehirde sayı yazmaz. Haritayı göstermek için gerekir. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f). “Işığımı söndür” düğmesine basınca şehrin hemen silinir.":["Fan map: only the country and city you pick from the list. We never ask for your location, your name is not on the map, and we do not link your city to your votes or wall message. Cities with fewer than five fans show no number. Needed to show the map. Legal basis: legitimate interest (KVKK art. 5/2-f, GDPR art. 6(1)(f)). “Turn off my light” deletes your city at once.", "Fan-Karte: nur Land und Stadt, die du in der Liste wählst. Wir fragen nie nach deinem Standort, dein Name steht nicht auf der Karte, und wir verknüpfen die Stadt nicht mit deinen Stimmen oder deiner Wandnachricht. Bei weniger als fünf Fans steht keine Zahl. Nötig, um die Karte zu zeigen. Rechtsgrundlage: berechtigtes Interesse (KVKK Art. 5/2-f, Art. 6 Abs. 1 lit. f DSGVO). „Licht ausmachen“ löscht deine Stadt sofort.", "Carte des fans : seulement le pays et la ville que tu choisis dans la liste. Nous ne demandons jamais ta position, ton nom n’apparaît pas sur la carte et nous ne relions pas ta ville à tes votes ni à ton message. En dessous de cinq fans, aucun nombre n’est affiché. Nécessaire pour afficher la carte. Base légale : intérêt légitime (KVKK art. 5/2-f, RGPD art. 6(1)(f)). « Éteindre ma lumière » efface aussitôt ta ville."],
 "Hayran haritasındaki ışığın da bu rastgele anahtara bağlıdır. Tarayıcı verisini silmeden önce ışığını söndür, sonradan söndüremezsin.":["Your light on the fan map is tied to this random key too. Turn it off before you clear your browser data; you cannot do it afterwards.", "Auch dein Licht auf der Fan-Karte hängt an diesem Zufallsschlüssel. Mach es aus, bevor du die Browserdaten löschst, danach geht es nicht mehr.", "Ta lumière sur la carte des fans dépend aussi de cette clé aléatoire. Éteins-la avant d’effacer les données du navigateur, ensuite ce ne sera plus possible."],
 "Hayran haritası":["Fan map","Fan-Karte","Carte des fans"],
@@ -171,7 +180,7 @@ setInterval(()=>{if(!document.hidden&&(!$('harita').hidden||!$('ana').hidden&&so
 
 // ---- Sayfa ----
 const ulkeSec=$('hr-ulke'),ara=$('hr-ara'),kutuS=$('hr-sehirkutu'),lst=$('hr-secenek'),balon=$('hr-balon'),bilgi=$('hr-durum');
-let mesaj=null,acikSehir=null,gorunum='avrupa',secimYazili='',secilen=null,ulkeL=[],listeDurum='',listeAcik=false,akt=-1;
+let istekMesaj='',mesaj=null,acikSehir=null,gorunum='avrupa',secimYazili='',secilen=null,ulkeL=[],listeDurum='',listeAcik=false,akt=-1;
 const sayi=n=>n?t('{0} hayran',n.toLocaleString(dil())):t('Birkaç hayran');
 const ozet=()=>durum==='yukleniyor'?t('Işıklar yükleniyor.'):durum==='hata'?t('Işıklar şu an yüklenemedi. Biraz sonra tekrar dene.'):!listeSon.length?t('Harita henüz karanlık. İlk ışığı sen yak!'):[listeSon.length===1?t('1 şehirde ışık yanıyor'):t('{0} şehirde ışık yanıyor',listeSon.length),veri.toplam?t('{0}+ hayran',veri.toplam.toLocaleString(dil())):''].filter(Boolean).join(' · ');
 const ulkeAdi=u=>new Intl.DisplayNames([dil()],{type:'region'}).of(u.toUpperCase());
@@ -204,7 +213,17 @@ const ulkeAyarla=async(u,sessiz)=>{
  catch{if(n!==ulkeSira)return;if(ulkeL.length)listeCiz();else{listeDurum='Şehirler yüklenemedi. Ülkeyi yeniden seç.';listeCiz();ulkeSec.value=''}}
 };
 const sehirSec=s=>{secilen=s;ara.value=secilenAd();listeCiz();listeAc(false)};
-const dugmeler=()=>{const b=benim();$('hr-yak').textContent=t(b?'Işığımı taşı':'Işığımı yak');$('hr-yak').disabled=!secilen||secilen===b;$('hr-sondur').hidden=!b;$('hr-paylas').hidden=!b||b===DIGER};
+const dugmeler=()=>{const b=benim();$('hr-istek').hidden=secilen!==DIGER||!ulkeSec.value;$('hr-istekdurum').textContent=istekMesaj?t(istekMesaj):'';$('hr-yak').textContent=t(b?'Işığımı taşı':'Işığımı yak');$('hr-yak').disabled=!secilen||secilen===b;$('hr-sondur').hidden=!b;$('hr-paylas').hidden=!b||b===DIGER};
+// Listede olmayan şehir: yalnız ülke kodu ve yazılan ad gider, kimin gönderdiği tutulmaz (veritabani/016-sehir-istek.sql)
+const istekGonder=async()=>{
+ const g=$('hr-istekad'),d=$('hr-gonder'),y=g.value.replace(/\s+/g,' ').trim(),q=sadeS(y),bulunan=q&&ulkeL.find(s=>[...s.ad,...s.dg.split(',')].some(a=>a&&sadeS(a)===q));
+ if(d.disabled)return;
+ if(bulunan){g.value='';istekMesaj='';secildi(bulunan.id);mesaj=['Bu şehir listede var, senin için seçtik.'];return yaz()}
+ if(y.length<2||!/^[\p{L}\p{M}\s.,'’ʻ()-]+$/u.test(y)){istekMesaj='Şehrinin adını yaz, yalnız harf kullan.';dugmeler();return g.focus()}
+ d.disabled=true;istekMesaj='';dugmeler();
+ try{await cagir('harita_istek',{p_ulke:ulkeSec.value,p_ad:y});g.value='';istekMesaj='Şehrin bize ulaştı, teşekkürler! Eklenene kadar ışığını “Başka bir yer” olarak yakabilirsin.'}
+ catch(h){istekMesaj=/cok fazla/.test(h.message)?'Kısa sürede çok fazla şehir gönderildi. Daha sonra tekrar dene.':'Gönderilemedi. Biraz sonra tekrar dene.'}
+ d.disabled=false;dugmeler()};
 const balonYaz=()=>{
  if(!acikSehir){balon.hidden=true;return}
  const s=acikSehir,k=listeSon.find(l=>l.s===s),b=benim()===s;
@@ -239,9 +258,9 @@ $('hr-tuval').onclick=async e=>{
  const s=buyuk.bul(e.offsetX,e.offsetY);acikSehir=s;buyuk.sec(s);mesaj=s?null:mesaj;yaz();if(!s||s===DIGER)return;
  if(ulkeSec.value!==ulkesi(s))await ulkeAyarla(ulkesi(s),true);if(acikSehir===s){sehirSec(s);dugmeler()}};
 $('hr-tuval').onpointermove=e=>{if(e.pointerType==='mouse')e.target.style.cursor=buyuk.bul(e.offsetX,e.offsetY)?'pointer':''};
-ulkeSec.onchange=()=>{mesaj=null;secilen=null;ara.value='';buyuk.sec(null);yaz();ulkeAyarla(ulkeSec.value)};
+ulkeSec.onchange=()=>{mesaj=null;istekMesaj='';secilen=null;ara.value='';buyuk.sec(null);yaz();ulkeAyarla(ulkeSec.value)};
 const secildi=id=>{const s=sehirAl(id);if(!s)return;mesaj=null;sehirSec(s);acikSehir=null;if(s!==DIGER){if(!buyuk.icinde(s))gorunumSec(ulkesi(s));buyuk.sec(s)}yaz()};
-lst.onclick=e=>{const o=e.target.closest('[data-id]');if(o){secildi(o.dataset.id);$('hr-yak').focus({preventScroll:true})}};
+lst.onclick=e=>{const o=e.target.closest('[data-id]');if(o){secildi(o.dataset.id);(o.dataset.id==='diger'?$('hr-istekad'):$('hr-yak')).focus({preventScroll:o.dataset.id!=='diger'})}};
 // Listeye basınca kutu odağı kaybedip listeyi kapatmasın
 lst.onpointerdown=e=>{if(e.pointerType==='mouse')e.preventDefault()};
 ara.onfocus=()=>{ara.select();listeCiz();listeAc(true)};
@@ -251,6 +270,9 @@ ara.onkeydown=e=>{
  else if(e.key==='Enter'&&listeAcik){e.preventDefault();const l=lst.querySelectorAll('[role=option]'),o=l[akt]||(ara.value&&!secilen&&l.length>1?l[0]:null);if(o)secildi(o.dataset.id)}
  else if(e.key==='Escape'&&listeAcik){e.preventDefault();listeAc(false)}};
 $('hr-form').onsubmit=e=>{e.preventDefault();if(secilen)kaydet(secilen.id)};
+$('hr-gonder').onclick=istekGonder;$('hr-istekad').oninput=()=>{if(istekMesaj){istekMesaj='';dugmeler()}};
+// Bu kutuda Enter ışığı yakmaz, şehri gönderir
+$('hr-istekad').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();istekGonder()}};
 $('hr-sondur').onclick=()=>kaydet(null);
 $('hr-paylas').onclick=()=>paylas({ust:t('Işığım yandı'),buyuk:ad(benim()),alt:t('Sen de şehrini yak!'),ad:'manifest-haritam'});
 return{ciz:()=>{secenek();if(veri)gelen(veri);else yaz();sahneler.forEach(s=>s.tazele())}};

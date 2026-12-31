@@ -54,6 +54,7 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `harita-veri.js`: kıyılar, sınırlar (Natural Earth, kamu malı), 223 ana şehir ve ülke listesi. Betikle üretilir, elle değiştirilmez.
 - `sehir/xx.json`: ülkenin kalan bütün şehirleri (GeoNames, CC BY 4.0), ülke seçilince iner. Avrupa ve çevresinde nüfusu 5000, başka yerde 20000 üstü. Türkiye'de 81 il. `sehir/dunya.json`: dünya haritası.
 - `veritabani/015-harita-sehirler.sql`: her ülkenin şehrini kabul eder, yalnız kimliğin biçimini denetler.
+- `veritabani/016-sehir-istek.sql`: "Şehrim listede yok" seçip gönderilen şehirler. Kim gönderdiği tutulmaz; Boran `yonetim.html` içinde görür, kopyalar, siler.
 - `veritabani/006-harita.sql`: şehir tablosu. Beş kişiden az olan şehirde sayı dönmez, şehir oy ve duvar kayıtlarıyla eşleştirilemez.
 
 ## Efektler (26 Aralık 2026)
