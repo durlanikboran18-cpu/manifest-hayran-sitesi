@@ -31,6 +31,11 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - Sayfada satır içi betik yok; `index.html` başındaki içerik güvenlik kuralı yalnız sitenin kendi betiklerine izin verir.
 - `demo-bilet.html`, `demo-bilet.js`, `demo-bilet-veri.js`, `jsqr.js`: bilet okutmalı mesajlaşmanın demosu. Menüde yer almaz, ağ isteği yapmaz. `jsqr.js` dışarıdan alındı (Apache-2.0).
 
+## Hangi manifest kızısın? (31 Aralık 2026)
+
+- `kisilik.js`, `kisilik.css`: `#test` sayfasının 18 sorusu, karakter yazıları ve dört dildeki çevirileri. Her şık bir üyeye yazılır, başındaki kod (`e+d-` gibi) dört ölçüyü besler; sonuç `KISILIK.hesap` içinde çıkar. Çizim `site.js` içindeki `testSonuc`.
+- Soru eklerken altı şık üye sırasıyla yazılmalı, `index.html`'deki "On sekiz" sözleri de değişmeli. "Neden" yazılarına yalnız röportajda ya da Big5'te geçen bilgi konur; aile ve sağlık konuları yazılmaz.
+
 ## Işık çubuğu (26 Aralık 2026)
 
 - `isik.html`, `isik.js`, `isik.css`: konserde telefonu üyenin renginde ışığa çeviren ayrı sayfa. `isik.html#sueda` gibi bir adres o üyeyi seçili açar.

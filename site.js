@@ -298,13 +298,7 @@ const quiz=[
   ['Grubu hangi şirket kurdu?','Hypers',['Netflix','Sony Music','Universal Music'],'Hypers, Tolga Akış’ın medya şirketi.'],
   ['Yenikapı’daki Manifestival XL ne zaman yapıldı?','Temmuz 2026',['Haziran 2025','Mart 2026','Ekim 2026'],'Tarih 10-12 Temmuz 2026’ydı.']]}];
 // Test: her sorunun altı cevabı sırasıyla kizlar listesindeki üyelere yazılır (Sueda, Hilal, Lidya, Mina, Zeynep, Esin)
-const test=[
- ['Hangi renk seni anlatıyor?',['Yeşil','Mor','Pembe','Kırmızı','Mavi','Sarı']],
- ['Dolabında en çok ne var?',['Şehirli ve şık parçalar','Dikkat çeken, güçlü parçalar','Pastel ve dantelli parçalar','Siyah, beyaz ve kırmızı','Bol ve rahat parçalar','Sade ama cesur parçalar']],
- ['Boş bir akşamın var. Ne yaparsın?',['Şarkı söylerim','Kendi projemle uğraşırım','Buz patenine giderim','Salsa gecesine giderim','Sokakta dans ederim','Kitap okurum']],
- ['Yeni bir kursa yazılıyorsun. Hangisi?',['Koro','Yazılım','Piyano','Latin dansları','Hip hop','Dans sporu']],
- ['Üniversitede hangi dersi seçersin?',['Tasarım','Bilgisayar','Yabancı dil ve edebiyat','Sanat ve kültür','İletişim','Psikoloji']],
- ['Sahnede nerede olmak istersin?',['Ana mikrofonda','Dansın en önünde','Duygusal nakaratta','Gösterişli girişte','Enerjik geçişlerde','Zor dans bölümünde']]];
+const test=KISILIK.soru;
 // Galeriye fotoğraf eklemek: README, "Karanlık oda". dik: dikey baskı, konum: kırpılınca görünen yer (0 üst, 1 alt), kapak: ipte duran fotoğrafın sırası
 const galeri=[{id:'kartlar',ad:'Amatör kartları',alt:'Altı üye, altı renk',kapak:4,foto:kizlar.map(k=>({yol:`photos/${k.id}.webp`,yazi:k.ad,dik:1,konum:.06}))},
  {id:'yaris',ad:'Yarış gecesi',alt:'Açılış sahnemizden kareler',foto:['Izgarada bekleyiş','Bir, iki, üç','Dört, beş, altı','Işıklar yandı','Kalkış','İlk viraj','Yan yana'].map((y,i)=>({yol:`photos/yaris/${i+1}.webp`,yazi:y}))}];
@@ -316,7 +310,7 @@ const haberler=[
  ['2026-08-03','Grubun Londra’ya taşınacağı açıklandı','Tolga Akış, üyelerin eylülde Londra’ya taşınacağını duyurdu.','NTV','https://www.ntv.com.tr/yasam/galeri-manifest-grubu-turkiyeden-ayriliyor-surpriz-karari-menajerleri-acikladi-1735794'],
  ['2026-08-02','Sunny Hill’de Katy Perry’den önce sahnedeydiler','Grup, Priştine’deki festivalde Katy Perry’den hemen önce çaldı.','Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494']];
 const tum=[...galeri,...ICERIK.album].flatMap(g=>g.foto||[]);
-const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['fancam.tr','https://fancam.tr/sanatci/manifest'],['GZT26','https://www.gzt26.com/manifestten-eskisehirde-unutulmaz-konser-cosku-dolu-bir-gece-yasandi'],['Kent Gazetesi','https://www.kentgazetesi.com/bursada-manifest-ruzgari-binlerce-genc-as-merkezde-bulustu/'],['Gecce','https://www.gecce.com.tr/haber/manifest-kibrista-iki-gece-ust-uste-sahne-aldi-surprizlerimiz-var-334157.html'],['MLBB Esports','https://mlbbesports.com/tickets'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['LANXESS arena','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Festhalle','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html'],['Uber Arena','https://www.uber-arena.de/en/faqs'],['Ziggo Dome','https://www.ziggodome.nl/belangrijk/'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
+const kaynak=[['setlist.fm','https://www.setlist.fm/setlists/manifest-2390c07b.html'],['fancam.tr','https://fancam.tr/sanatci/manifest'],['GZT26','https://www.gzt26.com/manifestten-eskisehirde-unutulmaz-konser-cosku-dolu-bir-gece-yasandi'],['Kent Gazetesi','https://www.kentgazetesi.com/bursada-manifest-ruzgari-binlerce-genc-as-merkezde-bulustu/'],['Gecce','https://www.gecce.com.tr/haber/manifest-kibrista-iki-gece-ust-uste-sahne-aldi-surprizlerimiz-var-334157.html'],['MLBB Esports','https://mlbbesports.com/tickets'],['İzmir’de Son Dakika','https://www.izmirdesondakika.com.tr/manifestin-izmir-konserinde-izdiham-yaklasik-30-bin-kisi-kulturparka-akin-etti'],['Politikam','https://www.politikam.com/manifest-ulker-arena-4-gunluk-konser-serisi-tamamlandi-teknik-detaylar-ve-turne-takvimi'],['regioactive','https://www.regioactive.de/konzert/manifest-muenchen-zenith-die-kulturhalle-2026-12-24-HF17knKCNC'],['Barclays Arena','https://www.barclays-arena.de/events/manifest'],['LANXESS arena','https://www.lanxess-arena.de/besucherinfos/hinweise-zum-einlass'],['Festhalle','https://festhalle.messefrankfurt.com/frankfurt/en/visitors.html'],['Uber Arena','https://www.uber-arena.de/en/faqs'],['Ziggo Dome','https://www.ziggodome.nl/belangrijk/'],['Concertteam','https://concertteam.de/events/manifest-2027-05-17'],['ING Arena','https://ing.arena.brussels/en/show/manifest/'],['Friendly Fire','https://friendlyfire.nl/events/manifest/'],['Kprofiles','https://kprofiles.com/manifest-discography/'],['Wikipedia (albüm)','https://en.wikipedia.org/wiki/Manifestival'],['Wikipedia','https://en.wikipedia.org/wiki/Manifest_(band)'],['Biyografiler','https://www.biyografiler.com/kimdir/manifest-(muzik-grubu)'],['Listelist','https://listelist.com/manifest-grubu-uyeleri'],['Milliyet','https://www.milliyet.com.tr/pazar/manifestin-toz-pembe-dunyasina-daldik-7633494'],['Clash','https://www.clashmusic.com/?p=463379'],['Hürriyet','https://www.hurriyet.com.tr/kelebek/hurriyet-pazar/globale-turk-kimligimizi-de-yanimizda-tasiyarak-acilmak-istiyoruz-43345727'],['bianet','https://bianet.org/yazi/turkiyenin-yeni-kiz-grubu-manifest-310955'],['Karar','https://www.karar.com/hayat-haberleri/t-pop-ruzgari-k-pop-modelini-turkiyeye-tasiyan-manifest-listelerin-1987605'],['Power Türk','https://www.powerapp.com.tr/powerturk/muzik/muzik-haber/manifest-wembleyde-dolu-salona-cikti.html'],['Euronews','https://tr.euronews.com/2026/09/26/manifest-ilk-ingilizce-sarki-ve-ilk-ingiltere-konseri-ile-londrada-yeni-donemine-basliyor'],['Rezerve','https://rezervestation.com/manifest-avrupa-turnesini-duyurdu/']];
 
 const pic=k=>`<img class="pic" src="photos/${k.id}.webp" width="740" height="1190" loading="lazy" decoding="async" alt="${t('{0} kartı',k.ad)}">`;
 const tumGecmis=[...konser.filter(k=>gunu(k)<bugun).map(k=>[k.gun,'',k.sehir,k.ulke,k.salon,'']),...gecmis].sort((a,b)=>b[0].localeCompare(a[0]));
@@ -522,26 +516,36 @@ $('oyun').onclick=e=>{
 // Tarayıcıda tutulan küçük tercihler
 const takma=()=>sakla('takma-ad')||'';
 
-// Hangi manifest kızısın? testi
-let tst=[];
+// Hangi manifest kızısın? testi. Sorular, karakter yazıları ve hesap kisilik.js içinde.
+// Yarım kalan test başka sayfaya geçince ve yenileyince durur, sekme kapanınca silinir
+let tst=[],tstEski=[],tstSira=[],tstAn=0;
+try{const v=JSON.parse(sessionStorage.getItem('test-cevap'));if(Array.isArray(v)&&v.length<=test.length&&v.every(c=>Number.isInteger(c)&&c>=0&&c<6))tst=v}catch{}
+const testSakla=()=>{try{sessionStorage.setItem('test-cevap',JSON.stringify(tst))}catch{}};
+const testSonuc=()=>{
+ const h=KISILIK.hesap(tst),[n,m]=h.sira,k=kizlar[n],u=KISILIK.uye[n],adi=i=>kizlar[i].ad.split(' ')[0];
+ return`<div class="kiz" style="--c:${k.c};--t:${k.t}">${pic(k)}<div><p style="margin:0">${t('Sana en yakın üye')}</p><h2 tabindex="-1">${k.ad}</h2><p class="ks-lakap">${t(u.ad)}</p><div class="sonuc"><button class="dugme" data-paylas="${n}">${t('Paylaşım kartı yap')}</button><button class="dugme" data-kopya="${t('Hangi manifest kızısın testinde {0} çıktım!',k.ad)}">${t('Sonucu kopyala')}</button><button class="dugme" data-yeni>${t('Tekrar çöz')}</button><a href="#${k.id}">${t('Biyografisini oku')}</a></div><p class="durum" id="t-durum" role="status"></p></div></div>
+ <div class="ks"><section class="tam"><h3>${t('Karakter analizin')}</h3><p>${t(u.yazi)}</p><dl><div><dt>${t('Güçlü yanın')}</dt><dd>${t(u.guc)}</dd></div><div><dt>${t('Aklında olsun')}</dt><dd>${t(u.dikkat)}</dd></div></dl></section>
+ <section><h3>${t('Cevapların ne diyor?')}</h3><ul>${KISILIK.olcu.map(([o,a,b,...y])=>{const v=h.yon[o];return`<li><div class="ks-uc"><span>${t(a)}</span><span>${t(b)}</span></div><div class="ks-cizgi" aria-hidden="true"><i style="left:${(50+v*46).toFixed(1)}%"></i></div><p>${t(y[v<-.2?0:v>.2?2:1])}</p></li>`}).join('')}</ul></section>
+ <section><h3>${t('İçindeki karışım')}</h3><ul class="ks-pay">${h.sira.map(i=>`<li><div class="ks-uc"><span>${adi(i)}</span><span>${dil==='tr'?'%'+h.pay[i]:h.pay[i]+'%'}</span></div><span aria-hidden="true"><i style="width:${h.pay[i]}%;--k:${ICERIK.neon[i]}"></i></span></li>`).join('')}</ul>${h.pay[m]?`<p>${t('İkinci sırada {0} var. {1}',adi(m),t(KISILIK.uye[m].ek))}</p>`:''}</section>
+ <section class="tam"><h3>${t('Neden {0}?',adi(n))}</h3><p>${t(u.neden)}</p><p class="ks-not">${t('Üyelerin karakterlerini, röportajlarda söylediklerinden ve Big5’te yaşadıklarından yola çıkarak biz yorumladık. Eğlence içindir, gerçek bir kişilik testi değildir.')}</p></section></div>`;
+};
 const testCiz=odak=>{
- const o=$('testalan');
- if(tst.length<test.length){
-  const n=tst.length,s=test[n];
-  o.innerHTML=`<div class="soru"><div class="ust">${n?'<button class="cik" data-geri>'+t('Önceki soru')+'</button>':'<a class="back" href="#oyunlar">'+t('Oyunlara dön')+'</a>'}<span>${t('Soru {0} / {1}',n+1,test.length)}</span></div><div class="bar" aria-hidden="true">${test.map((_,i)=>`<i class="${i<n?'d':i===n?'s':''}"></i>`).join('')}</div><h2 tabindex="-1">${t(s[0])}</h2><div class="sec">${kar([0,1,2,3,4,5]).map(i=>`<button data-c="${i}">${t(s[1][i])}</button>`).join('')}</div></div>`;
- }else{
-  // Eşitlikte son cevaplara daha yakın olan üye kazanır
-  const p=kizlar.map((_,i)=>tst.reduce((t,c,n)=>t+(c===i?1+n/100:0),0)),n=p.indexOf(Math.max(...p)),k=kizlar[n],say=tst.filter(c=>c===n).length;
-  o.innerHTML=`<div class="kiz" style="--c:${k.c};--t:${k.t}">${pic(k)}<div><p style="margin:0">${t('Sana en yakın üye')}</p><h2 tabindex="-1">${k.ad}</h2><p>${t('Altı cevabından {0} tanesi onu gösterdi. Gruptaki rolü: {1}. Rengi: {2}.',say,t(k.rol),t(k.bilgi.Rengi))}</p><div class="sonuc"><button class="dugme" data-paylas="${n}">${t('Paylaşım kartı yap')}</button><button class="dugme" data-kopya="${t('Hangi manifest kızısın testinde {0} çıktım!',k.ad)}">${t('Sonucu kopyala')}</button><button class="dugme" data-yeni>${t('Tekrar çöz')}</button><a href="#${k.id}">${t('Biyografisini oku')}</a></div><p class="durum" id="t-durum" role="status"></p></div></div>`;
- }
- if(odak)o.querySelector('h2').focus({preventScroll:true});
+ const o=$('testalan'),n=tst.length;
+ if(n<test.length){
+  const s=test[n],sira=tstSira[n]||=kar([0,1,2,3,4,5]);
+  o.innerHTML=`<div class="soru"><div class="ust">${n?'<button class="cik" data-geri>'+t('Önceki soru')+'</button>':'<a class="back" href="#oyunlar">'+t('Oyunlara dön')+'</a>'}<span>${t('Soru {0} / {1}',n+1,test.length)}</span></div><div class="bar" aria-hidden="true">${test.map((_,i)=>`<i class="${i<n?'d':i===n?'s':''}"></i>`).join('')}</div><h2 tabindex="-1">${t(s[0])}</h2><div class="sec">${sira.map(i=>`<button data-c="${i}"${tstEski[n]===i?' class="secili" aria-pressed="true"':''}>${t(s[1][i])}</button>`).join('')}</div></div>`;
+ }else o.innerHTML=testSonuc();
+ if(odak){o.querySelector('h2').focus({preventScroll:true});const y=o.getBoundingClientRect().top;if(y<70||y>innerHeight*.5)o.scrollIntoView({block:'start'})}
 };
 $('testalan').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;
- if('c'in b.dataset){tst.push(+b.dataset.c);if(tst.length===test.length){sakla('test-bitti',1);rozetBak()}testCiz(true)}
- else if('paylas'in b.dataset)paylas({ust:t('Hangi manifest kızısın?'),uye:kizlar[b.dataset.paylas],alt:t('Peki sen hangisisin?'),ad:'manifest-test'})
- else if('geri'in b.dataset){tst.pop();testCiz(true)}
- else if('yeni'in b.dataset){tst=[];testCiz(true)}
+ if('c'in b.dataset){
+  // Hızlı çift dokunuş sıradaki soruyu cevaplamasın
+  if(e.timeStamp-tstAn<350)return;tstAn=e.timeStamp;
+  tstEski[tst.length]=+b.dataset.c;tst.push(+b.dataset.c);testSakla();if(tst.length===test.length){sakla('test-bitti',1);rozetBak()}testCiz(true)}
+ else if('paylas'in b.dataset)paylas({ust:t('Hangi manifest kızısın?'),uye:kizlar[b.dataset.paylas],alt:t(KISILIK.uye[b.dataset.paylas].ad),ad:'manifest-test'})
+ else if('geri'in b.dataset){tstEski[tst.length-1]=tst.pop();testSakla();testCiz(true)}
+ else if('yeni'in b.dataset){tst=[];tstEski=[];tstSira=[];testSakla();testCiz(true)}
  else try{await navigator.clipboard.writeText(b.dataset.kopya);yz($('t-durum'),'Kopyalandı. İstediğin yere yapıştırabilirsin.')}catch{$('t-durum').textContent=b.dataset.kopya}
 };
 
@@ -903,7 +907,6 @@ const ac=ilk=>{
   history.replaceState(ilk?{gorulen:1}:ayni?{gorulen:1,geri:o.geri,adim:o.adim+1}:{gorulen:1,geri:sonAdres,adim:1},'')}
  eskiDurum=history.state;sonAdres=location.hash;
  if(onceki==='quiz'&&id!=='quiz'){araVer();ciz()}
- if(onceki==='test'&&id!=='test'){tst=[];testCiz()}
  if(onceki==='sureli'&&id!=='sureli')surBitir();
  if(onceki==='dans'&&id!=='dans')dans.birak();
  if(id==='galeri'&&alb!==albumId){albumId=alb;galeriCiz()}
