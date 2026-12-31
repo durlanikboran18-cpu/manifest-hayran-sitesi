@@ -616,7 +616,7 @@ const setCiz=()=>{
  const n=set.sec?.length||0;
  $('ssec').querySelectorAll('button').forEach((b,i)=>{const v=!!set.sec?.includes(aday[i]);b.setAttribute('aria-pressed',v);b.disabled=!set.son||(!v&&n>=10)});
  const l=aday.map(a=>[a,set.say(a)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,10);
- $('slist').innerHTML=l.map(([a,k])=>`<li><b>${a}</b><span>${adet(k,'kişi seçti')}</span></li>`).join('')||`<li style="display:block">${t('Henüz tahmin yok, ilk listeyi sen yap.')}</li>`;
+ $('slist').innerHTML=l.map(([a,k])=>`<li><b>${a}</b><span>${adet(k,'kişi seçti')}</span></li>`).join('')||`<li class="bos">${t('Henüz tahmin yok, ilk listeyi sen yap.')}</li>`;
  if(set.son)yz($('sdurum'),['Seçtiğin şarkı: {0} / 10.',n],n>=10?'Yenisini eklemek için birini çıkar.':'');
  if(n>=10){sakla('setlist-tam',1);rozetBak()}
 };
@@ -876,7 +876,18 @@ const uyeCiz=(k,n)=>{
 // Şarkılar tüneli sayfa ilk açıldığında kurulur
 let sarki=null;
 const SGRUP=[['Tekliler',tekli],['Manifestival',album],['Remiksler',remiks]];
-let yerler={},simdiki='ana',anadan=0,donuyor=false;
+let yerler={},simdiki='ana',anadan=0,donuyor=false,sonAdres='',eskiDurum=null;
+// Geri düğmesi gelinen sayfaya döner. Tarayıcı geçmişindeki her kayıt nereden gelindiğini (geri) ve oraya kaç adım olduğunu (adim) taşır.
+// Aynı gruptaki sayfalar arasında gezince (üyeden üyeye, bir hukuk metninden ötekine) çıkış yeri değişmez.
+const GERIGRUP=[kizlar.map(k=>k.id),['gizlilik','cerezler','kosullar','telif','guvenlik']],grubu=h=>GERIGRUP.findIndex(g=>g.includes(h.slice(1)));
+const sayfaMi=h=>{const s=h.slice(1);return s.startsWith('album-')||s.startsWith('canli-')||sayfalar.includes(s)&&!!$(s)||kizlar.some(k=>k.id===s)};
+const geriYaz=()=>{
+ const g=history.state?.geri,evde=g===undefined||!sayfaMi(g),h=location.hash,e=sayfaMi(h)?($(sayfalar.includes(h.slice(1))?h.slice(1):h.startsWith('#album-')?'galeri':h.startsWith('#canli-')?'canli':'uye')):null,b=e?.querySelector('.back');
+ if(!b||b.closest('#testalan')||b.id==='galerigeri'&&h!=='#galeri')return;
+ b.textContent=t(evde?e.id==='uye'?'Tüm kızlara dön':'Anasayfaya dön':g==='#hesap'&&!uyelik?.uye()?'Üyeliğe dön':'Geri dön')};
+// Geçmişte gelinen sayfaya döner; h verildiyse yalnız oradan gelindiyse. Olmazsa false. Çift dokunuş iki sayfa geri götürmez
+let sonGeri=0;
+const geriGit=h=>{const s=history.state;if(!s?.adim||h!==undefined&&s.geri!==h)return false;if(Date.now()-sonGeri<500)return true;sonGeri=Date.now();donuyor=true;history.go(-s.adim);return true};
 const ac=ilk=>{
  const ham=location.hash.slice(1),alb=ham.startsWith('album-')?ham.slice(6):'',mac=ham.startsWith('canli-')?ham.slice(6):'',id=alb?'galeri':mac?'canli':ham,n=kizlar.findIndex(k=>k.id===id),k=kizlar[n],u=$('uye');
  const say=sayfalar.includes(id)&&$(id);
@@ -885,7 +896,11 @@ const ac=ilk=>{
  // Ana sayfadaki tünelden açılan albüm galeriye değil, ana sayfada kalınan yere döner
  if(alb&&simdiki==='ana'&&!ilk)anadan=1;else if(!alb)anadan=0;
  if(alb&&alb===albumId)galeriCiz();
- simdiki=yeni;donuyor=false;if(!history.state)history.replaceState({gorulen:1},'');
+ simdiki=yeni;donuyor=false;if(!history.state){
+  // İlk açılışta gelinen sayfa bilinmez, geri düğmesi ana sayfaya gider
+  const o=eskiDurum,ayni=o?.adim&&grubu(sonAdres)>=0&&grubu(sonAdres)===grubu(location.hash);
+  history.replaceState(ilk?{gorulen:1}:ayni?{gorulen:1,geri:o.geri,adim:o.adim+1}:{gorulen:1,geri:sonAdres,adim:1},'')}
+ eskiDurum=history.state;sonAdres=location.hash;
  if(onceki==='quiz'&&id!=='quiz'){araVer();ciz()}
  if(onceki==='test'&&id!=='test'){tst=[];testCiz()}
  if(onceki==='sureli'&&id!=='sureli')surBitir();
@@ -901,6 +916,7 @@ const ac=ilk=>{
  onceki=id;
  $('ana').hidden=!!(k||say);u.hidden=!k;if(!k)DUNYA.birak();if(yeni==='ana')atari.ciz();
  for(const s of sayfalar)$(s).hidden=s!==id;
+ geriYaz();
  const dansta=id==='dans'&&dans.gir();
  if(id==='lig')lig?.ac();
  if(id==='klip')klip.ac();else klip.birak();
@@ -910,7 +926,7 @@ const ac=ilk=>{
  if(dansta)return;
  if(say){scrollTo({top:kal||0,behavior:'instant'});if(id==='ara'&&!ilk)$('ara-k').focus({preventScroll:true});else if(hedef&&id==='sarkilar'&&sarki.bul(hedef)){hedef='';say.querySelector('h1').focus({preventScroll:true})}else if(hedef){const e=[...say.querySelectorAll('[data-ad]')].find(e=>e.dataset.ad===hedef);hedef='';if(e){e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('bulundu');e.tabIndex=-1;e.focus({preventScroll:true});setTimeout(()=>e.classList.remove('bulundu'),2600)}}else if(!ilk)say.querySelector('h1').focus({preventScroll:true});return}
  if(!k){if(kal!==undefined)scrollTo({top:kal,behavior:'instant'});else if(id==='ana')scrollTo({top:0,behavior:'instant'});else if(id&&$(id))$(id).scrollIntoView({behavior:'instant'});return}
- uyeCiz(k,n);EFEKT.ciz();
+ uyeCiz(k,n);geriYaz();EFEKT.ciz();
  scrollTo({top:0,behavior:'instant'});
  if(!ilk)u.querySelector('h1').focus({preventScroll:true});
 };
@@ -921,7 +937,7 @@ const dilUygula=()=>{
  for(const[el,p]of canli)el.isConnected?yz(el,...p):canli.delete(el);
  if(oySon)oyCiz(oySon);if(db){duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()}
  katilCiz();setCiz();duelloCiz();soz.ciz();tunel.yaz();kaset.yaz();sarki?.yaz();harita.ciz();haftanin.ciz();mac11.ciz();klip.ciz();dans.ciz();atari.ciz();bildirim?.ciz();uyelik?.ciz();anilar&&anilar.ciz();lig?.ciz();
- const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);
+ const n=kizlar.findIndex(k=>k.id===location.hash.slice(1));if(n>=0)uyeCiz(kizlar[n],n);geriYaz();
  EFEKT.ciz();
 };
 $('dil').onchange=e=>{dil=e.target.value;sakla('dil',dil);const g=new Set((sakla('diller')||'').split(',').filter(d=>yerel[d]));g.add(dil);sakla('diller',[...g].join());dilUygula();rozetBak()};
@@ -936,7 +952,7 @@ const turne=TURNE({$,t,dil:()=>dil,adet,yaz,gunu,konser,sirada,takvim,S24,ANDROI
 const tunel=TUNEL($('hikaye'),ICERIK.durak,t);
 const kaset=KASET({$,t,konser,sarkilar:SGRUP.flatMap(([,l])=>l),sarkiAc:ad=>{hedef=ad;location.hash='sarkilar'}});
 // Üyelik veritabanı kurulana kadar blog ve hesap görünmez, konser işaretleri eski yoldan sürer
-const uyelik=DEPO.uyelikAcik?UYELIK({$,t,yerel,dil:()=>dil,adet,rozetBak,sakla}):null;
+const uyelik=DEPO.uyelikAcik?UYELIK({$,t,yerel,dil:()=>dil,adet,rozetBak,sakla,geriGit}):null;
 const anilar=uyelik&&DEPO.defterAcik&&ANILAR({$,t,yerel,dil:()=>dil,adet,aralik,konserler:[...konser.filter(k=>+gunu(k)===+bugun).map(k=>[k.gun,'',k.sehir,k.ulke,k.salon,'']),...tumGecmis],neon:ICERIK.neon,uyelik,paylas,sakla,rozetBak});
 if(!anilar)document.querySelectorAll('[data-defter]').forEach(e=>e.remove());
 if(!uyelik)document.querySelectorAll('[data-uyelik]').forEach(e=>e.remove());
@@ -953,8 +969,12 @@ else document.querySelectorAll('[data-ligvar]').forEach(e=>e.remove());
 EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>{tunel.renk?.(r);turne.renk()}});
 dilUygula();rozetBak(true);
 history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)donuyor=a.matches('.back,[data-don]')},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;donuyor=a.matches('.back,[data-don]');
+ // Albümün ve testin kendi geri düğmesi yalnız gösterdiği yere döner
+ if(a.matches('.back')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&geriGit(a.closest('#test .soru')||a.id==='galerigeri'&&location.hash!=='#galeri'?a.hash:undefined))e.preventDefault()},true);
 const sayfaAdi=()=>{const h=location.hash.slice(1);return kizlar.some(k=>k.id===h)?h:h.startsWith('album-')?'galeri':h.startsWith('canli-')?'canli':sayfalar.includes(h)&&$(h)?h:'ana'};
+// Telefonun geri hareketi sayfayı değiştirirse açık pencere yeni sayfanın üstünde kalmaz
+addEventListener('hashchange',()=>{for(const i of['menu','buyuk','kl-buyuk','kart'])if($(i)?.open)$(i).close()});
 addEventListener('hashchange',()=>EFEKT.gec(()=>ac(),sayfaAdi()));ac(true);EFEKT.basla(sayfaAdi());
 
 // Menü

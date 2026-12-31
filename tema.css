@@ -45,7 +45,7 @@
 [data-tema] :is(.shead,.bhead){background:radial-gradient(90% 130% at 12% 0,var(--bas1),var(--bas2) 48%,#0000 82%)}
 [data-tema] :is(.box,.song,.haber li,.soru,.form,.facts div,.ticket,.dogum,a.kat){border-color:var(--cizgi)}
 [data-tema] footer{background:var(--derin);border-color:var(--cizgi)}
-[data-tema] :is(.uclu article,.vkap,.kl-lamba,.kl-setler .bos,.an-liste li,.hr-balon,.hr-gorunum button,.st-gorunum,.st-liste input){background-color:var(--panel)}
+[data-tema] :is(.uclu article,.vkap,.kl-lamba,.kl-setler .bos,.an-liste li,.hr-balon,.hr-gorunum button:not([aria-pressed=true]),.st-gorunum,.st-liste input){background-color:var(--panel)}
 [data-tema] :is(.kodkutu,.gunluk li:after){background:var(--derin)}
 [data-tema] .an-ozet div{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,var(--panel)),var(--panel) 70%)}
 [data-tema] .kardes a{background:var(--panel)}
@@ -90,7 +90,7 @@
 [data-tema=gunduz]:root{--vurgu:color-mix(in srgb,var(--neon) 46%,#3b0428)}
 [data-tema=gunduz] :is(#uye,.tn-sahne,.st:not(.listede),.at-tabela,.at-mak,.ty-kutu,.ty-bilet,.podyum,#acilis,.kg-ekran){--pink:#2b1256;--soft:#522672;--yuzey:#3a1658;--panel:#3a1658;--koyu:#55276f;--wine:#f9edf3;--butter:#fff0a3;--cizgi:#ffffff2b;--vurgu:color-mix(in srgb,var(--neon) 34%,#fff)}
 [data-tema=gunduz] :is(.tn-sahne,.st:not(.listede),.ty-kutu){color:#f9edf3}
-[data-tema=gunduz] :is(.shead,.bhead,.album,.mid,footer,.hero h1,.haber li:first-child,.kalan,.izgara a,.ef-sec button,.sekme button:not([aria-pressed=true]),.arac a.hesapac,.arac select,.mn-ara,.hukuknav a,.hr-gorunum button,.hs-raf button,#menu,#sozalan button:not(.dugme,.sz-karisik),.yazidugme:hover,.am-kur b,.st.listede :is(button,input),.kst-parca.on span){color:var(--wine)}
+[data-tema=gunduz] :is(.shead,.bhead,.album,.mid,footer,.hero h1,.haber li:first-child,.kalan,.izgara a,.ef-sec button,.sekme button:not([aria-pressed=true]),.arac a.hesapac,.arac select,.mn-ara,.hukuknav a,.hr-gorunum button:not([aria-pressed=true]),.hs-raf button,#menu,#sozalan button:not(.dugme,.sz-karisik),.yazidugme:hover,.am-kur b,.st.listede :is(button,input),.kst-parca.on span){color:var(--wine)}
 [data-tema=gunduz] :is(.izgara small,.am-kur small,.hs-raf small,.hs-sira small,.kst-parca span,.kst-donem li :is(small,time),.an-liste time,.hr-form small,.hr-liste span,.st.listede .st-grup button,.st-satir div>span,.st-satir .bos,.st-son p){color:#6b4063}
 [data-tema=gunduz] :is(.kalan,.song:first-child,.haber li:first-child,.tablo .ben,.tur li.simdi,.sonuclar a:hover,.arac a:hover,.arac select){background:var(--yuzey)}
 [data-tema=gunduz] :is(.tablo .ben,.tur li.simdi,.arac select,.hs-raf button[aria-pressed=true]){background:#ffd0e0}

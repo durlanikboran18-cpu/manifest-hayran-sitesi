@@ -85,3 +85,15 @@
 @media(prefers-reduced-motion:reduce){.st *{animation:none!important}}
 .st-son{padding:32px 16px 48px;max-width:1240px;margin:0 auto}.st-son p{margin-bottom:14px;color:#ded2d9}
 .st-satir.bulundu{outline:3px solid var(--butter);outline-offset:4px;border-radius:8px}
+/* Yan tutulan telefon: üst çubuk tek sıra, yazılar solda, kapak sağda (sarki-tunel.js içindeki kisa) */
+@media(max-height:500px) and (min-aspect-ratio:4/3){
+ .st-ust{height:52px;margin-bottom:-52px;flex-wrap:nowrap;gap:12px}
+ .st-grup{order:0;width:auto;margin-inline:auto}
+ .st-sahne{min-height:0}
+ .st-ok{display:none}
+ .st-bilgi{left:max(16px,50vw - 620px);right:auto;top:52px;bottom:4px;width:44%;display:grid;align-content:center;text-align:start}
+ .st .st-bilgi h2{font-size:clamp(20px,3.6vw,34px)}
+ .st-bilgi p{margin:4px 0 10px}
+ .st-dugme{justify-content:flex-start;min-height:46px;gap:8px}.st-dugme>*{min-height:46px;padding:0 14px}.st-dugme .plk{padding-right:13px}.st .st-dugme .kapa{width:46px}
+ .st-liste{padding-top:72px}
+}

@@ -43,3 +43,5 @@
  .an-not{padding-inline:16px}.an-form{padding-inline:16px}
 }
 .an-form .islem .dugme{background:var(--hot);color:var(--hot-y);border-color:var(--hot);font-size:16px}.an-form .islem .dugme:hover{background:color-mix(in srgb,var(--hot) 82%,#000)}
+/* Tablette uzun başlık tek satıra sığmayınca soru işareti alta düşüyordu */
+@media(min-width:761px) and (max-width:1100px){.an-davet{gap:36px 32px}.an-davet h2{font-size:clamp(26px,3.6vw,38px)}}

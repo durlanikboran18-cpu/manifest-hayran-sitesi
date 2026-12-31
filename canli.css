@@ -114,3 +114,6 @@
 }
 .ef-kapali :is(.cq-buyuk,.cq-isinma i,.cq-carpis b,.cq-balon){animation:none!important}.ef-kapali .cq-balon.uc{opacity:1}
 @media(prefers-reduced-motion:reduce){#cq-alan *{animation:none!important;transition:none!important}.cq-balon.uc{opacity:1}}
+/* Gündüz temasında kutular açık renk, yazı alanı da öyle */
+[data-tema=gunduz] #cq-alan input{background:#fff;color:#2b1030;border-color:#8b7a97}
+[data-tema=gunduz] #cq-alan input:focus-visible{outline-color:#2b1030}

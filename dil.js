@@ -63,6 +63,7 @@ window.DIL={
 "Süreyi başlat":["Start the clock","Zeit starten","Lancer le chrono"],
 "Rozetler":["Badges","Abzeichen","Badges"],
 "Rozetlerine bak":["See your badges","Deine Abzeichen ansehen","Voir tes badges"],
+"Geri dön":["Go back","Zurück","Retour"],"Üyeliğe dön":["Back to sign-up","Zurück zur Anmeldung","Retour à l’inscription"],
 "Anasayfaya dön":["Back to home","Zur Startseite","Retour à l’accueil"],
 "İlk tekli “Zamansızdık”tan ilk İngilizce şarkı “Tralala”ya kadar manifest’in şarkıları.":["manifest’s songs, from the first single “Zamansızdık” to “Tralala”, their first in English.","Die Songs von manifest, von der ersten Single „Zamansızdık“ bis zu „Tralala“, dem ersten auf Englisch.","Les chansons de manifest, du premier single « Zamansızdık » à « Tralala », la première en anglais."],
 "YouTube ve Spotify bağlantıları yakında eklenecek.":["YouTube and Spotify links are coming soon.","Links zu YouTube und Spotify folgen bald.","Les liens YouTube et Spotify arrivent bientôt."],

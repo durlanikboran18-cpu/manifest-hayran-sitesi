@@ -15,20 +15,15 @@ Object.assign(window.DIL,{
 "Wer ist verantwortlich?",
 "Qui est responsable ?"
 ],
-"Bu siteyi bir hayran, kâr amacı gütmeden hazırlıyor. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) bakımından veri sorumlusu, sitenin sahibi olan bu kişidir. Bize öneri formundan “Kişisel veri başvurusu” konusunu seçerek ulaşabilirsin.": [
-"A fan makes this site without profit. That person, the site owner, is the data controller under the Turkish data protection law (KVKK, no. 6698) and the GDPR. Reach us with the ideas form, topic “Personal data request”.",
-"Ein Fan betreibt diese Seite ohne Gewinnabsicht. Diese Person ist Verantwortliche im Sinne des türkischen Datenschutzgesetzes (KVKK, Nr. 6698) und der DSGVO. Du erreichst uns über das Ideenformular mit dem Thema „Anfrage zu persönlichen Daten“.",
-"Un fan réalise ce site sans but lucratif. Cette personne est responsable du traitement au sens de la loi turque (KVKK, n° 6698) et du RGPD. Contacte-nous avec le formulaire d’idées, sujet « Demande sur mes données »."
+"Bu siteyi bir hayran, kâr amacı gütmeden hazırlıyor. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) bakımından veri sorumlusu, sitenin sahibi olan bu kişidir. Bize öneri formundan “Kişisel veri başvurusu” konusunu seçerek ulaşabilirsin. Yanıt verebilmemiz için mesajına sana ulaşabileceğimiz bir adres de yaz.": [
+"A fan makes this site without profit. That person, the site owner, is the data controller under the Turkish data protection law (KVKK, no. 6698) and the GDPR. Reach us with the ideas form, topic “Personal data request”. Add an address where we can reply.",
+"Ein Fan betreibt diese Seite ohne Gewinnabsicht. Diese Person ist Verantwortliche im Sinne des türkischen Datenschutzgesetzes (KVKK, Nr. 6698) und der DSGVO. Du erreichst uns über das Ideenformular mit dem Thema „Anfrage zu persönlichen Daten“. Gib dabei auch eine Adresse an, unter der wir dir antworten können.",
+"Un fan réalise ce site sans but lucratif. Cette personne est responsable du traitement au sens de la loi turque (KVKK, n° 6698) et du RGPD. Contacte-nous avec le formulaire d’idées, sujet « Demande sur mes données ». Indique aussi une adresse où te répondre."
 ],
 "Veri sorumlusu: Nahit Boran Durlanık": [
 "Data controller: Nahit Boran Durlanık",
 "Verantwortlich: Nahit Boran Durlanık",
 "Responsable du traitement: Nahit Boran Durlanık"
-],
-"E-posta: durlanikboran18@gmail.com": [
-"Email: durlanikboran18@gmail.com",
-"E-Mail: durlanikboran18@gmail.com",
-"E-mail: durlanikboran18@gmail.com"
 ],
 "Hangi bilgiyi, neden tutuyoruz?": [
 "What do we keep, and why?",
@@ -319,6 +314,16 @@ Object.assign(window.DIL,{
 "Last updated: 26 December 2026",
 "Zuletzt aktualisiert: 26. Dezember 2026",
 "Dernière mise à jour : 26 décembre 2026"
+],
+"Son güncelleme: 29 Aralık 2026": [
+"Last updated: 29 December 2026",
+"Zuletzt aktualisiert: 29. Dezember 2026",
+"Dernière mise à jour : 29 décembre 2026"
+],
+"Son güncelleme: 31 Aralık 2026": [
+"Last updated: 31 December 2026",
+"Zuletzt aktualisiert: 31. Dezember 2026",
+"Dernière mise à jour : 31 décembre 2026"
 ],
 "Öneri formunu aç": [
 "Open the ideas form",

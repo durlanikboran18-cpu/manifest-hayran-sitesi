@@ -69,3 +69,5 @@
 @media(max-height:480px){.ds-yapis{position:relative;top:0}.ds-ekran{max-height:82vh}}
 .ef-kapali .ds-karo [aria-current]:after{animation:none!important}
 @media(prefers-reduced-motion:reduce){.ds-karo [aria-current]:after{animation:none!important}.ds-cam img{transition:none}}
+/* Geriye yatan pistin ön kenarı genişler; tablette ekrandan taşmasın */
+@media(min-width:561px) and (max-width:1000px){.ds-karo{margin-inline:26px}}

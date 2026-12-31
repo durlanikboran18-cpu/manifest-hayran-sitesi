@@ -173,8 +173,10 @@ const hazirla=()=>{if(!yaziHazir)return;const o=Math.round(s);if(isler.length){i
 Promise.race([Promise.all(['800 40px Unbounded','800 40px Figtree'].map(f=>document.fonts.load(f,'Ağİş1'))),new Promise(r=>setTimeout(r,2500))]).then(()=>yaziHazir=true,()=>yaziHazir=true);
 
 // ---- Döngü ----
-let en=1,boy=1,son=0,kare=0,kayip=false,once=0,hiz=0,ka=0,kaV=0,aci=0,don=0,evre=0,isik=.2,fx=0,fy=0,px=0,py=0,alan=[];
-const olc=()=>{en=sahne.clientWidth;boy=sahne.clientHeight;tuval.width=Math.max(1,Math.round(en*kalite.k));tuval.height=Math.max(1,Math.round(boy*kalite.k))},kalite=AKICI.kalite(1.75,.7,olc);
+// kisa: yan tutulan telefon. Yazılar solda, kapak sağda durur; genis, sahnenin ortasını sağa kaydıran çizim eni
+const kisaEkran=matchMedia('(max-height:500px) and (min-aspect-ratio:4/3)');
+let kisa=false,genis=1,en=1,boy=1,son=0,kare=0,kayip=false,once=0,hiz=0,ka=0,kaV=0,aci=0,don=0,evre=0,isik=.2,fx=0,fy=0,px=0,py=0,alan=[];
+const olc=()=>{kisa=kisaEkran.matches;genis=kisa?1.44:1;en=sahne.clientWidth;boy=sahne.clientHeight;tuval.width=Math.max(1,Math.round(en*kalite.k));tuval.height=Math.max(1,Math.round(boy*kalite.k))},kalite=AKICI.kalite(1.75,.7,olc);
 new ResizeObserver(olc).observe(sahne);
 const yum=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const hedef=()=>Math.min(1,Math.max(0,(BAS-yol.getBoundingClientRect().top)/Math.max(1,yol.offsetHeight-sahne.offsetHeight)))*(N-1);
@@ -190,13 +192,13 @@ const adimla=(dt,an)=>{
  fx+=(px-fx)*(1-Math.exp(-dt/180));fy+=(py-fy)*(1-Math.exp(-dt/180));
 };
 const ciz=an=>{
- const zaman=an/1000%600,oran=en/boy,dik=oran<.9,i0=Math.floor(s),z=(i0+yum(.2,.8,s-i0))*ARA,ku=yum(0,.3,Math.abs(z/ARA-Math.round(z/ARA)));
+ const zaman=an/1000%600,oran=en*genis/boy,dik=oran<.9,i0=Math.floor(s),z=(i0+yum(.2,.8,s-i0))*ARA,ku=yum(0,.3,Math.abs(z/ARA-Math.round(z/ARA)));
  ilerle.style.transform=`scaleX(${(s/(N-1)).toFixed(4)})`;
  const kx=Math.sin(z*.03)*.9*ku+fx*.12,ky=1.9+Math.sin(zaman*.8)*.03,yer=dik?.1:.12,ox=FY/oran;
- gl.viewport(0,0,tuval.width,tuval.height);gl.clearColor(.022,.014,.026,1);gl.clear(gl.COLOR_BUFFER_BIT);gok(yer,oran);
+ gl.viewport(0,0,Math.round(tuval.width*genis),tuval.height);gl.clearColor(.022,.014,.026,1);gl.clear(gl.COLOR_BUFFER_BIT);gok(yer,oran);
  const ortak=v=>{gl.uniform3f(v.kam,kx,ky,z);gl.uniform3f(v.kiv,Math.cos(z*.045)*.002*ku,Math.sin(z*.05)*.05*ku,yer);gl.uniform2f(v.odak,ox,FY)};
  // Yerleşim: kapağın yarı boyu ekrana göre seçilir; dik ekranda plak yukarı, yatayda sağa çıkar
- const yh=D0/FY,A=dik?Math.min(.33*yh,.68*yh*oran):.4*yh,kk=Math.max(0,ka),oy=dik?.16:.2,kc=dik?.86:.94,cy=ky+(oy-yer)*yh;
+ const yh=D0/FY,A=dik?Math.min(.33*yh,.68*yh*oran):(kisa?.62:.4)*yh,kk=Math.max(0,ka),oy=dik?.16:kisa?-.2:.2,kc=dik?.86:.94,cy=ky+(oy-yer)*yh;
  const b1=D0+ARA,nx=dik?.3*oran/.46:Math.min(.8,oran*.68),ny=dik?.6:.3,ciftler=[];alan=[];
  for(let i=Math.min(N-1,Math.floor(z/ARA)+6);i>=0&&i*ARA+D0-z>1;i--){
   const u=i-z/ARA,yan=i%2?1:-1,g=u>=0?yum(0,1,u):yum(0,.34,-u),e=i===akt?1-g:0,ac=e*ka;
@@ -217,7 +219,7 @@ const ciz=an=>{
  gl.uniform3fv(uc.e1,eski[0]);gl.uniform3fv(uc.e2,eski[1]);gl.uniform3fv(uc.y1,yeni[0]);gl.uniform3fv(uc.y2,yeni[1]);
  const k0=Math.max(0,Math.floor(z/DZ)+2),k1=Math.min(SIRA,k0+34);aralik(ilk[k0],ilk[k1]-ilk[k0]);aralik(0,SHIZ);
  gl.useProgram(resim);gl.bindVertexArray(vaoR);
- for(const c of ciftler){nesne(c,0);const d=c.z-z,q=boy/2/d;alan.unshift({i:c.i,x:en/2+(c.x-kx)*FY*q,y:boy/2-((c.y-ky)*FY+yer*d)*q,r:c.a*FY*q,ac:c.ac})}
+ for(const c of ciftler){nesne(c,0);const d=c.z-z,q=boy/2/d;alan.unshift({i:c.i,x:en*genis/2+(c.x-kx)*FY*q,y:boy/2-((c.y-ky)*FY+yer*d)*q,r:c.a*FY*q,ac:c.ac})}
 };
 const tik=an=>{kare=0;if(!gorunur||kayip||!sahne.offsetHeight)return;if(AKICI.gecis){son=0;kare=requestAnimationFrame(tik);return}
  const dt=son?Math.min(60,Math.max(1,an-son)):16;

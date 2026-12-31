@@ -185,8 +185,13 @@ const ciz=dt=>{
  const[a,b]=yer(car),e=(G<600?.42:.56)*(k<3?.86:1);x.setTransform(o*e*Math.cos(aci),o*e*Math.sin(aci),-o*e*Math.sin(aci),o*e*Math.cos(aci),a*o,b*o);x.drawImage(araba,-150,-120);
  // Adlar arabanın üstünde kalır
  x.setTransform(o,0,0,o,0,0);x.textBaseline='middle';x.lineJoin='round';
- duraklar.forEach((d,j)=>{const[a,b]=yer([d.x,d.y]);if(a<-20||a>G+20||b<-20||b>Y-ALT()+6)return;const u=G<600?14:17,ad=t(d.k.sehir);x.font=`700 ${u}px Unbounded,sans-serif`;const w=x.measureText(ad).width;
-  let l=a-w/2,ust=b-(G<600?26:34);if(ust<14)ust=b+(G<600?26:34);l=Math.max(8,Math.min(G-w-8,l));x.strokeStyle='#070508e6';x.lineWidth=5;x.strokeText(ad,l,ust);x.fillStyle=q>=j-.02?'#fff0a3':'#fff';x.fillText(ad,l,ust)});
+ // Dar ekranda yakın şehirlerin adı üst üste binmesin: bulunulan durak önce, sonrakiler boş kalan yana (üst, alt, sağ, sol)
+ const u=G<600?14:17,uz=G<600?26:34,dolu=[],simdiki=Math.round(q);x.font=`700 ${u}px Unbounded,sans-serif`;x.strokeStyle='#070508e6';x.lineWidth=5;
+ duraklar.map((d,j)=>[d,j]).sort((c,d)=>Math.abs(c[1]-simdiki)-Math.abs(d[1]-simdiki)).forEach(([d,j])=>{const[a,b]=yer([d.x,d.y]);if(a<-20||a>G+20||b<-20||b>Y-ALT()+6)return;const ad=t(d.k.sehir),w=x.measureText(ad).width,sig=l=>Math.max(8,Math.min(G-w-8,l));
+  const adaylar=[[sig(a-w/2),b-uz],[sig(a-w/2),b+uz],[a+14,b],[a-w-14,b]],bos=([l,y])=>y>=9&&y<=Y-ALT()+20&&l>=4&&l+w<=G-4&&!dolu.some(r=>l<r[0]+r[2]+6&&l+w+6>r[0]&&Math.abs(y-r[1])<u+5);
+  // Son kullanılan yan hâlâ boşsa orada kalır, ad yol boyunca zıplamaz
+  let n=d.yan&&bos(adaylar[d.yan])?d.yan:adaylar.findIndex(bos);if(n<0)return;d.yan=n;const[l,y]=adaylar[n];dolu.push([l,y,w]);
+  x.strokeText(ad,l,y);x.fillStyle=q>=j-.02?'#fff0a3':'#fff';x.fillText(ad,l,y)});
  const f=q-i,yolda=f>.12&&f<.88,im=yolda?'y'+i:'d'+Math.round(q);
  if(im!==bilgiAn){bilgiAn=im;const B=bilgi.children;
   if(yolda){const[c,d]=[duraklar[i].k,duraklar[i+1].k];B[0].textContent=`${t(c.sehir)} – ${t(d.sehir)}`;B[1].textContent=t('Arada {0} var',gunSay(Math.round((gunu(d)-gunu(c))/864e5)))}
