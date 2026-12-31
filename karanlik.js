@@ -17,7 +17,8 @@ Object.assign(window.DIL,{
 });
 window.KARANLIK=({$,t,sakla,neon})=>{
 const SURE=3400,oda=$('galeri'),ses=$('ko-ses');
-const acik=new Set((()=>{try{return JSON.parse(sakla('karanlik'))||[]}catch{return[]}})());
+const coz=()=>{try{return JSON.parse(sakla('karanlik'))||[]}catch{return[]}},acik=new Set(coz());
+document.addEventListener('kayitgeldi',()=>{acik.clear();for(const x of coz())acik.add(x)});
 const yazdir=()=>sakla('karanlik',JSON.stringify([...acik]));
 const kac=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
 let liste=[],bilgi=null,sira=[];

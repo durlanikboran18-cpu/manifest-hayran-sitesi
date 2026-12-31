@@ -217,6 +217,7 @@ alan.addEventListener('click',e=>{
  else if('hepsi'in d){o.kip='tam';o.tur=1;o.hiz=1;altCiz();bastan()}
  else if('kart'in d)paylas({ust:t('Dans stüdyosu'),buyuk:`${o.s.b.length}/${o.s.b.length}`,alt:`${o.s.ad}: ${t('Dansın hepsini öğrendim')}`,ad:'manifest-dans'});
 });
+document.addEventListener('kayitgeldi',()=>{kayit=oku();if(!o)listeCiz()});
 return{birak,
  gir(){const i=SARKI.findIndex(s=>s.ad===istenen);istenen='';if(i>=0){ac(i);return true}don()},
  // Dil değişince video kesilmez

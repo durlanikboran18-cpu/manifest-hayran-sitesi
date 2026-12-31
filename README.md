@@ -167,3 +167,12 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - Şampiyon paketi, kazanılan haftadan sonraki hafta boyunca açıktır. Bitişi tarayıcıda (`lig-paket`) durur; `tema.js` içindeki `PAKET()` okur. Altın tema `tema.js` ve `tema.css`, günde iki kart `koleksiyon.js`, altın araba `canli.js`, ışık desenleri `isik.js` içinde. Ödüller öbür ziyaretçilerin site görünümünü değiştirmez.
 - Üst üste iki hafta elmas çerçeve, üç hafta "Efsane" (kalıcı çerçeve) verir.
 - `photos/tema/altin-*.webp`: `konser-*` manzaralarının altın tona çevrilmiş hali.
+
+## Kayıtların hesaba bağlanması (31 Aralık 2026)
+
+- `hesap-kayit.js`: rozetler, rekorlar, çözülen sorular, günün sorusu, canlı quiz galibiyetleri, dans ve ışık çubuğu kayıtları üye giriş yapınca hesapta durur ve cihazlar arasında birleşir. Sayfalar eskisi gibi `localStorage`'a yazar; eşitleme bu dosyadadır. `depo.js` içindeki `hesapKaydi` false iken hiçbiri çalışmaz.
+- Açmadan önce `veritabani/017-hesap-kayitlari.sql` ve `veritabani/018-hesap-oylari.sql` canlıya kurulmalı.
+- Yeni bir oyun ya da kalıcı kayıt eklenince adı ve birleştirme kuralı `hesap-kayit.js` içindeki `ILERLEME` listesine yazılmalı, yoksa yalnız o cihazda kalır. Kaydını bellekte tutan sayfa `kayitgeldi` olayını dinlemeli.
+- Çıkış yapınca bu kayıtlar tarayıcıdan kalkar, hesapta durur. Gönderilememiş kayıt `hesap-bekleyen:` altında o üye dönene kadar bekler.
+- `018`: her üyenin gizli oy anahtarı olur. Oylar, setlist, düello, duvar, öneri ve puan tablosu girişten sonra bu anahtarla yazılır (`depo.js` içindeki `HESAPLI`), tarayıcıdaki eski kayıtlar ilk girişte hesaba taşınır. Harita, canlı quiz ve klip gecesi tarayıcı anahtarında kalır; haritadaki şehir hesaba bağlanmamalı.
+- Cihazda kalanlar: dil, üye rengi, arka plan, efekt tercihi, bildirim aboneliği, sekme kapanınca silinen yarım oyunlar.

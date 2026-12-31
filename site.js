@@ -732,6 +732,8 @@ const puanEkle=async(id,p)=>{
  try{db=window.DEPO;ben=await db.kimlik()}catch{Object.values(kapali).forEach(f=>f());return}
  // Bir kez açılmış bölüm, sonraki yenileme başarısız olursa eldeki haliyle kalır
  const izle=(ad,f)=>{let geldi=false;db.izle(ad,v=>{geldi=true;f(v)},()=>{if(!geldi)kapali[ad]()})};
+ // Giriş ve çıkışta oy anahtarı değişir, 'benim kaydım' işaretleri yeni kimliğe göre çizilir
+ document.addEventListener('oykimligi',async()=>{ben=await db.kimlik();haftanin.yenile();duvarCiz();oneriCiz();if(puanSatir.length)tabloCiz()});
  izle('oylar',oyCiz);izle('oneriler',x=>{oneriSatir=x;oneriCiz()});izle('duvar',x=>{satir=x;duvarCiz()});izle('puanlar',x=>{puanSatir=x;tabloCiz()});
  if(!uyelik)izle('katilim',katil.gelen);izle('setlist',set.gelen);izle('duello',o=>{dSon=o;duelloCiz()});
 })();
@@ -997,6 +999,11 @@ if(!gizli.includes('lig')){lig=LIG({$,t,yerel,dil:()=>dil,adet,uyelik,paylas,sak
 else document.querySelectorAll('[data-ligvar]').forEach(e=>e.remove());
 EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>{tunel.renk?.(r);turne.renk()}});
 dilUygula();rozetBak(true);
+// Hesaptan gelen rozet, rekor ve dans kayıtları ekrana yansır; süren oyun bozulmaz
+HESAPKAYIT({uyelik,degisti:()=>{
+ for(const k in cozulen)delete cozulen[k];
+ if(!oyun||oyun.ara)ciz();if(!sur)surCiz();
+ rekorYaz();rozetCiz();gunCiz();if(!document.querySelector('.sz-cal'))soz.ciz();atari.ciz();document.dispatchEvent(new Event('kayitgeldi'));rozetBak()}});
 history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto';try{sessionStorage.setItem('kalinan',JSON.stringify([location.hash,Math.round(scrollY)]))}catch{}});
 // Yenilenen sayfa kalınan yerden açılır. İçerik sonradan uzadıkça yeniden denenir, ziyaretçi dokunursa bırakılır
 const yerineDon=()=>{
