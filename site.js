@@ -1,5 +1,6 @@
 {
 const $=i=>document.getElementById(i);
+window.YOL?.bitti();
 
 // Diller. Sayfadaki her metin Türkçe yazılır, çevirisi dil.js içinde Türkçe metnin karşısında durur: "metin":["İngilizce","Almanca","Fransızca"].
 // Çevirisi olmayan metin Türkçe görünür. {0}, {1} yerine değerler gelir.
@@ -968,14 +969,22 @@ if(!gizli.includes('lig')){lig=LIG({$,t,yerel,dil:()=>dil,adet,uyelik,paylas,sak
 else document.querySelectorAll('[data-ligvar]').forEach(e=>e.remove());
 EFEKT.kur({$,t,kizlar,konser,renkDegisti:r=>{tunel.renk?.(r);turne.renk()}});
 dilUygula();rozetBak(true);
-history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto'});
+history.scrollRestoration='manual';addEventListener('pagehide',()=>{history.scrollRestoration='auto';try{sessionStorage.setItem('kalinan',JSON.stringify([location.hash,Math.round(scrollY)]))}catch{}});
+// Yenilenen sayfa kalınan yerden açılır. İçerik sonradan uzadıkça yeniden denenir, ziyaretçi dokunursa bırakılır
+const yerineDon=()=>{
+ let k;try{k=JSON.parse(sessionStorage.getItem('kalinan'))}catch{}
+ if(!k||k[0]!==location.hash||!(k[1]>60)||!['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type))return;
+ const adres=location.hash,son=Date.now()+4000;let dur=false;const birak=()=>dur=true,olay=['wheel','touchstart','pointerdown','keydown'];
+ olay.forEach(o=>addEventListener(o,birak,{once:true,passive:true}));
+ const dene=()=>{if(dur||location.hash!==adres||Date.now()>son){olay.forEach(o=>removeEventListener(o,birak));return}
+  if(Math.abs(scrollY-k[1])>2)scrollTo({top:k[1],behavior:'instant'});setTimeout(dene,120)};dene()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;donuyor=a.matches('.back,[data-don]');
  // Albümün ve testin kendi geri düğmesi yalnız gösterdiği yere döner
  if(a.matches('.back')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&geriGit(a.closest('#test .soru')||a.id==='galerigeri'&&location.hash!=='#galeri'?a.hash:undefined))e.preventDefault()},true);
 const sayfaAdi=()=>{const h=location.hash.slice(1);return kizlar.some(k=>k.id===h)?h:h.startsWith('album-')?'galeri':h.startsWith('canli-')?'canli':sayfalar.includes(h)&&$(h)?h:'ana'};
 // Telefonun geri hareketi sayfayı değiştirirse açık pencere yeni sayfanın üstünde kalmaz
 addEventListener('hashchange',()=>{for(const i of['menu','buyuk','kl-buyuk','kart'])if($(i)?.open)$(i).close()});
-addEventListener('hashchange',()=>EFEKT.gec(()=>ac(),sayfaAdi()));ac(true);EFEKT.basla(sayfaAdi());
+addEventListener('hashchange',()=>EFEKT.gec(()=>ac(),sayfaAdi()));ac(true);yerineDon();EFEKT.basla(sayfaAdi());
 
 // Menü
 $('menuac').onclick=()=>{$('menu').showModal();document.documentElement.style.overflow='hidden'};
