@@ -16,6 +16,15 @@
 .hr-form .ikinci{justify-content:center}.hr-form .ikinci[hidden]{display:none}
 .hr-form .dugme:not(.ikinci){font-size:18px}
 .hr-form small{font-size:15px;line-height:1.45;color:#d9c8d2}
+.hr-sehirkutu{display:grid;gap:8px}.hr-sehirkutu[hidden]{display:none}
+.hr-secenek{position:relative;list-style:none;margin:0;padding:6px;max-height:290px;overflow-y:auto;overscroll-behavior:contain;border:2px solid #8b7a97;border-radius:14px;background:var(--soft)}
+.hr-secenek[hidden]{display:none}
+.hr-secenek li{display:flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:9px;cursor:pointer;overflow-wrap:anywhere}
+.hr-secenek li:is(:hover,.akt){background:var(--koyu)}
+.hr-secenek [aria-selected=true]{background:var(--hot)!important;color:var(--hot-y,#fff)}
+.hr-secenek .hr-bos{cursor:default;background:none}
+.hr-secenek [data-id=diger]{border-top:1px solid #8b7a9766;border-radius:0 0 9px 9px;font-weight:700}
+.hr-liste small{display:block;font-weight:400;font-size:15px;opacity:.8}
 .hr-liste{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 32px}
 .hr-liste li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff24}
 .hr-liste li:before{content:"";flex:none;width:6px;height:24px;border-radius:3px;background:var(--c)}
@@ -26,6 +35,7 @@
 .hr-ana .dugme{display:inline-flex;align-items:center;margin-top:22px;text-decoration:none}
 @media(max-width:900px){
 .hr-duzen,.hr-ana .in{grid-template-columns:minmax(0,1fr)}
+.hr-form{order:-1}
 .hr-kutu{height:min(116vw,560px);margin-inline:-16px}
 .hr-gorunum{left:16px}.hr-gorunum button{padding:0 13px}
 }

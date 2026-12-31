@@ -46,7 +46,9 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 ## Hayran haritası (26 Aralık 2026)
 
 - `harita.js`, `harita.css`: `#harita` sayfası ve ana sayfadaki küçük harita, çevirileri de içinde. Ziyaretçi yalnız şehrini seçer; konum izni istenmez.
-- `harita-veri.js`: kıyılar, sınırlar (Natural Earth, kamu malı) ve 223 şehir. Betikle üretilir, elle değiştirilmez. Şehir eklenirse `manifest_harita_sec` işlevindeki listeye de eklenmeli.
+- `harita-veri.js`: kıyılar, sınırlar (Natural Earth, kamu malı), 223 ana şehir ve ülke listesi. Betikle üretilir, elle değiştirilmez.
+- `sehir/xx.json`: ülkenin kalan bütün şehirleri (GeoNames, CC BY 4.0), ülke seçilince iner. Avrupa ve çevresinde nüfusu 5000, başka yerde 20000 üstü. Türkiye'de 81 il. `sehir/dunya.json`: dünya haritası.
+- `veritabani/015-harita-sehirler.sql`: her ülkenin şehrini kabul eder, yalnız kimliğin biçimini denetler.
 - `veritabani/006-harita.sql`: şehir tablosu. Beş kişiden az olan şehirde sayı dönmez, şehir oy ve duvar kayıtlarıyla eşleştirilemez.
 
 ## Efektler (26 Aralık 2026)
