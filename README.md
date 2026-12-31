@@ -25,9 +25,10 @@ Kız grubu manifest için hazırlanmış, resmî olmayan hayran sitesi. Derleme 
 - `haftanin.js`, `haftanin.css`, `veritabani/005-haftanin-sarkisi.sql`: haftanın şarkısı oylaması (`#haftanin`) ve çevirileri. Hafta pazartesi 00.00'da (Türkiye) değişir. Kazanan, `sarki-tunel.js` içinde girişteki ilk yere konur; kazanan yoksa orada oylamaya çağıran kapak durur. Düellodan ayrıdır.
 - `koleksiyon.js`, `koleksiyon-kart.js`, `koleksiyon.css`: günlük kart koleksiyonu (#koleksiyon) ve ana sayfadaki şeridi. Kayıt yalnız tarayıcıda (`kartlarim`). 24 kartın çizimi kod içinde, fotoğraf yok; çıkma oranları `koleksiyon.js` içinde `YENI` ve `PARLAK`.
 - `soz.js`: "Kim söylüyor?" oyunu. Nakaratlar (N) sorulmaz.
+- Yenilemede süren oyunlar: `site.js` içindeki `oturum('yarim-…')` kayıtları (quiz, 60 saniye, kart eşleştirme, duvar ve öneri yazıları). Sekme kapanınca silinir. Yeni oyun ya da form eklenince aynı yolla saklanmalı.
 - `erken.js`: yenilenen ya da bölüm adresiyle açılan sayfa, kod inerken ana sayfayı göstermeden kendisi görünür. `depo.js` ondan önce yüklenir (gizli sayfalar listesi). Yenilemede kalınan yer `site.js` içindeki `yerineDon` ile gelir.
 - Geri düğmesi (`.back`): `site.js` içindeki `geriYaz` ve `geriGit`. Gelinen sayfaya döner, yazısını kendisi seçer; bağlantı elle ana sayfaya çevrilmemeli. Üyeler ve hukuk metinleri kendi aralarında gezilince çıkış yeri değişmez (`GERIGRUP`).
-- `uyelik.js`: giriş, blog ve girişli konser işaretleme. `depo.js` içindeki `uyelikAcik` true olana kadar görünmez. Önce `veritabani/003-uyelik-blog.sql` çalıştırılmalı. Yarım kalan üyelik ve blog formu yalnız bellekte tutulur, form yeniden çizilince yazılanlar geri konur (`YARIM`).
+- `uyelik.js`: giriş, blog ve girişli konser işaretleme. `depo.js` içindeki `uyelikAcik` true olana kadar görünmez. Önce `veritabani/003-uyelik-blog.sql` çalıştırılmalı. Yarım kalan üyelik ve blog formu form yeniden çizilince ve sayfa yenilenince geri gelir (`YARIM`, sessionStorage). Şifre ve kurtarma alanı (`GIZLI`) kayda yazılmaz.
 - Sayfada satır içi betik yok; `index.html` başındaki içerik güvenlik kuralı yalnız sitenin kendi betiklerine izin verir.
 - `demo-bilet.html`, `demo-bilet.js`, `demo-bilet-veri.js`, `jsqr.js`: bilet okutmalı mesajlaşmanın demosu. Menüde yer almaz, ağ isteği yapmaz. `jsqr.js` dışarıdan alındı (Apache-2.0).
 

@@ -481,7 +481,7 @@ const yanlisListe=y=>y.length?`<ul class="bak">${y.map(([d,c])=>`<li><b>${t(d[0]
 const sikAd=(d,s)=>quiz[0].sorular.includes(d)?s:t(s);
 const sikler=(l,d,c)=>{const b=c!==undefined;return`<div class="sec">${l.map((s,i)=>`<button data-sik="${i}" ${b?'disabled':''} class="${b?s===d[1]?'dogru':s===c?'yanlis':'':''}">${sikAd(d,s)}${b&&s===d[1]?`<small>${t('Doğru cevap')}</small>`:b&&s===c?`<small>${t('Senin cevabın')}</small>`:''}</button>`).join('')}</div>`};
 const ciz=odak=>{
- const o=$('oyun');
+ const o=$('oyun');quizSakla();
  if(!oyun||oyun.ara){
   const y=oyun&&quiz.find(q=>q.id===oyun.id);
   o.innerHTML=`${y?`<div class="yarim"><div><h2>${t('Kaldığın yerden devam etmek ister misin?')}</h2><p>${t('{0}, soru {1} / {2}',t(y.ad),oyun.i+1,oyun.sira.length)}</p></div><div class="go"><button class="ana" data-devam>${t('Devam et')}</button><button class="yan" data-kat="${y.id}">${t('Yeniden başla')}</button></div></div><h2 class="ya">${t('Ya da bir kategori seç')}</h2>`:''}<div class="kats">${quiz.map(q=>{const e=enIyi(q.id);return`<button class="kat" data-kat="${q.id}" style="--c:${q.c};--t:${q.t}"><b>${t(q.ad)}</b><span>${t(q.alt)} ${t('{0} soru.',q.sorular.length)}</span><i>${e===null?t('Başla'):t('En iyi puanın: {0}',+e)}</i></button>`}).join('')}</div>`;return}
@@ -497,6 +497,10 @@ const ciz=odak=>{
  const pf=$('puanform');if(pf){$('p-ad').value=takma();pf.onsubmit=e=>{e.preventDefault();puanEkle(q.id,puan)}}
  if(odak){o.querySelector('h2').focus({preventScroll:true});if(o.getBoundingClientRect().top<70||o.getBoundingClientRect().top>innerHeight*.5)o.scrollIntoView({block:'start'})}
 };
+// Yenilenen sayfa aynı sorudan sürer: oyun sekme kapanana kadar durur. Sorular metinle eşlenir, soru listesi değişmişse kayıt atılır
+const oturum=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const quizSakla=()=>oturum('yarim-quiz',oyun&&{...oyun,sira:oyun.sira.map(i=>quiz.find(q=>q.id===oyun.id).sorular[i][0])});
+const ayniSik=(s,d)=>Array.isArray(s)&&s.length===d[2].length+1&&[d[1],...d[2]].every(x=>s.includes(x));
 // Quizden çıkınca: cevap verilmişse oyun yarım kalır, bitmiş ya da hiç başlanmamışsa silinir
 const araVer=()=>{
  if(!oyun)return;
@@ -504,6 +508,10 @@ const araVer=()=>{
  if(oyun.i>=oyun.sira.length||!oyun.cevap.length){if(oyun.cevap.length===oyun.sira.length){const n=oyun.cevap.filter((c,i)=>c===quiz.find(q=>q.id===oyun.id).sorular[oyun.sira[i]][1]).length;enIyi(oyun.id,n);if(!oyun.lig)lig?.bitir('quiz',n)}oyun=null}
  else oyun.ara=true;
 };
+{const v=oturum('yarim-quiz'),q=v&&quiz.find(q=>q.id===v.id);
+ if(q&&Array.isArray(v.sira)&&Array.isArray(v.sik)&&Array.isArray(v.cevap)&&v.sira.length){
+  const sira=v.sira.map(m=>q.sorular.findIndex(s=>s[0]===m));
+  if(sira.every((n,i)=>n>=0&&ayniSik(v.sik[i],q.sorular[n]))&&v.i>=0&&v.i<=sira.length&&v.cevap.length>=v.i){oyun={...v,sira};if(location.hash!=='#quiz'&&!oyun.ara)araVer()}}}
 $('oyun').onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled||b.closest('form'))return;
  if('paylas'in b.dataset){const q=quiz.find(q=>q.id===oyun.id);paylas({ust:t(q.ad),buyuk:oyun.cevap.filter((c,i)=>c===q.sorular[oyun.sira[i]][1]).length+'/'+oyun.sira.length,alt:t('Sen kaç yaparsın?'),ad:'manifest-quiz'})}
@@ -557,18 +565,22 @@ $('testalan').onclick=async e=>{
 // Kart eşleştirme
 let haf,saat;
 const rekorYaz=()=>{const r=sakla('kart-rekor');r?yz($('rekor'),['En iyi: {0} hamle',+r]):yz($('rekor'),'')};
-const hafYeni=()=>{
+// Yenilenen sayfada masa aynı kalır, süre kalınan saniyeden sürer
+const hafSakla=()=>oturum('yarim-kart',haf.bas&&haf.buldu.length<12?{k:haf.k.map(k=>k.id),acik:haf.kilit?[]:haf.acik,buldu:haf.buldu,hamle:haf.hamle,sn:hafSn()}:null);
+addEventListener('pagehide',()=>hafSakla());
+const hafYeni=eski=>{
  clearInterval(saat);haf={k:kar([...kizlar,...kizlar]),acik:[],buldu:[],hamle:0,bas:0,kilit:0};
- $('hamle').textContent=$('sure').textContent=0;yz($('hafdurum'),'');
+ if(eski?.k?.length===12&&eski.k.every(i=>kizlar.some(k=>k.id===i))&&Array.isArray(eski.buldu)&&Array.isArray(eski.acik)){haf={k:eski.k.map(i=>kizlar.find(k=>k.id===i)),acik:eski.acik.slice(0,1),buldu:eski.buldu,hamle:+eski.hamle||0,bas:Date.now()-(+eski.sn||0)*1000,kilit:0};saatKur()}
+ $('hamle').textContent=haf.hamle;$('sure').textContent=haf.bas?hafSn():0;yz($('hafdurum'),'');
  rekorYaz();
  $('hafiza').innerHTML=haf.k.map((_,i)=>`<button data-i="${i}"></button>`).join('');haf.k.forEach((_,i)=>hafKart(i));
 };
 const hafKart=i=>{const b=$('hafiza').children[i],k=haf.k[i],a=haf.acik.includes(i),e=haf.buldu.includes(i);b.className=e?'buldu':'';b.setAttribute('aria-label',a||e?k.ad:t('Kapalı kart {0}',i+1));b.innerHTML=a||e?`<img src="photos/${k.id}.webp" alt="">`:'<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 64C10 46 6 34 6 24a15 15 0 0 1 30-4 15 15 0 0 1 30 4c0 10-4 22-30 40z" fill="#ffc9dd"/></svg>'};
-const hafSn=()=>Math.floor((Date.now()-haf.bas)/1000);
+const hafSn=()=>Math.floor((Date.now()-haf.bas)/1000),saatKur=()=>{saat=setInterval(()=>{$('sure').textContent=hafSn()},1000)};
 $('hafiza').onclick=e=>{
  const b=e.target.closest('button');if(!b||haf.kilit)return;const i=+b.dataset.i;
  if(haf.acik.includes(i)||haf.buldu.includes(i))return;
- if(!haf.bas){haf.bas=Date.now();lig?.basla('kartlar');saat=setInterval(()=>{$('sure').textContent=hafSn()},1000)}
+ if(!haf.bas){haf.bas=Date.now();lig?.basla('kartlar');saatKur()}
  haf.acik.push(i);hafKart(i);
  if(haf.acik.length<2)return;
  $('hamle').textContent=++haf.hamle;const c=haf.acik,o=haf;
@@ -577,7 +589,7 @@ $('hafiza').onclick=e=>{
   if(haf.buldu.length===12){clearInterval(saat);const s=hafSn(),r=sakla('kart-rekor');$('sure').textContent=s;if(!r||haf.hamle<+r)sakla('kart-rekor',haf.hamle);rekorYaz();lig?.bitir('kartlar',haf.hamle);yz($('hafdurum'),['Tebrikler! Altı çifti {0} hamlede ve {1} saniyede buldun.',haf.hamle,s]);rozetBak()}
  }else{haf.kilit=1;setTimeout(()=>{if(haf!==o)return;haf.acik=[];haf.kilit=0;c.forEach(hafKart)},900)}
 };
-$('yenioyun').onclick=hafYeni;hafYeni();
+$('yenioyun').onclick=()=>hafYeni();hafYeni(oturum('yarim-kart'));
 
 // Galeri
 let gi=0;
@@ -787,9 +799,11 @@ $('gunalan').onclick=e=>{
 const SURE=60;
 let sur=null,surSaat;
 const surKalan=()=>Math.max(0,Math.ceil((sur.son-Date.now())/1000));
-const surBitir=()=>{clearInterval(surSaat);sur=null};
+const surBitir=()=>{clearInterval(surSaat);sur=null;oturum('yarim-sureli',null)};
+// Yenilenen sayfada tur sürer, süre bu arada da işler
+const surSakla=()=>{if(sur)oturum('yarim-sureli',{...sur,sira:sur.sira.map(d=>havuz.indexOf(d)),yanlis:sur.yanlis.map(([d,c])=>[havuz.indexOf(d),c]),ilk:sur.sira[0][0]})};
 const surCiz=odak=>{
- const o=$('suralan'),r=+sakla('sureli-rekor')||0;
+ const o=$('suralan'),r=+sakla('sureli-rekor')||0;surSakla();
  if(!sur)o.innerHTML=`<div class="soru"><h2 tabindex="-1">${t('Hazır mısın?')}</h2><p style="margin-top:14px">${t('Doğru cevap 1 puan. Yanlışta puan gitmez ama doğrusunu gösterirken süre işler.')}</p>${r?`<p style="margin-top:14px;font-weight:800">${t('Rekorun: {0} doğru',r)}</p>`:''}<div class="sonuc"><button class="ana" data-basla>${t('Süreyi başlat')}</button><a class="back" href="#oyunlar">${t('Oyunlara dön')}</a></div></div>`;
  else if(sur.bitti)o.innerHTML=`<div class="soru"><h2 tabindex="-1">${t('Süre bitti')}</h2><div class="puan">${sur.puan}</div><p>${t('60 saniyede {0} soru cevapladın, {1} tanesi doğru.',sur.cevapli,sur.puan)} ${sur.rekor?t('Yeni rekor!'):t('Rekorun: {0} doğru',r)}</p>${lig?.satir('sureli')||''}<div class="sonuc" style="justify-content:flex-start"><button class="ana" data-basla>${t('Tekrar oyna')}</button><button class="yan" data-paylas>${t('Paylaşım kartı yap')}</button></div>${yanlisListe(sur.yanlis)}</div>`;
  else{const d=sur.sira[sur.i%sur.sira.length];o.innerHTML=`<div class="soru"><div class="ust"><button class="cik" data-dur>${t('Turu bırak')}</button><span>${t('Doğru: {0}',sur.puan)}</span><span class="sayac" id="sur-sn" role="timer">${surKalan()}</span></div><h2 tabindex="-1" style="margin-top:20px">${t(d[0])}</h2>${sikler(sur.sik,d,sur.cevap)}</div>`}
@@ -808,6 +822,12 @@ $('suralan').onclick=e=>{
  else{const o=sur,d=o.sira[o.i%o.sira.length],c=o.sik[b.dataset.sik];o.cevap=c;o.cevapli++;c===d[1]?o.puan++:o.yanlis.push([d,c]);surCiz();
   setTimeout(()=>{if(sur!==o||o.bitti)return;o.i++;surSoru();surCiz(true)},c===d[1]?450:1300)}
 };
+
+{const v=oturum('yarim-sureli');
+ if(v&&location.hash==='#sureli'&&Array.isArray(v.sira)&&v.sira.length===havuz.length&&v.sira.every(i=>havuz[i])&&havuz[v.sira[0]][0]===v.ilk&&Array.isArray(v.yanlis)&&v.yanlis.every(y=>havuz[y[0]])){
+  sur={...v,sira:v.sira.map(i=>havuz[i]),yanlis:v.yanlis.map(([i,c])=>[havuz[i],c])};
+  if(!sur.bitti){if(sur.cevap!==undefined){sur.i++;surSoru()}surSaat=setInterval(surTik,200)}
+ }else oturum('yarim-sureli',null)}
 
 // Paylaşım kartı: 1080×1920 görsel. Yalnız karttaki üyenin görseli photos/ klasöründen, kart açılırken yüklenir.
 let kartVeri=null;
@@ -992,7 +1012,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 const sayfaAdi=()=>{const h=location.hash.slice(1);return kizlar.some(k=>k.id===h)?h:h.startsWith('album-')?'galeri':h.startsWith('canli-')?'canli':sayfalar.includes(h)&&$(h)?h:'ana'};
 // Telefonun geri hareketi sayfayı değiştirirse açık pencere yeni sayfanın üstünde kalmaz
 addEventListener('hashchange',()=>{for(const i of['menu','buyuk','kl-buyuk','kart'])if($(i)?.open)$(i).close()});
-addEventListener('hashchange',()=>EFEKT.gec(()=>ac(),sayfaAdi()));ac(true);yerineDon();EFEKT.basla(sayfaAdi());
+addEventListener('hashchange',()=>EFEKT.gec(()=>ac(),sayfaAdi()));ac(true);yerineDon();
+// Duvar ve öneri kutularında yarım kalan yazı da yenilemeden sonra yerinde
+{const T=['d-ad','d-mesaj','o-tur','o-metin'],v=oturum('yarim-yazi')||{};
+ for(const i of T)if(typeof v[i]==='string'&&v[i])$(i).value=v[i];
+ addEventListener('pagehide',()=>oturum('yarim-yazi',Object.fromEntries(T.map(i=>[i,$(i).value]))))}
+EFEKT.basla(sayfaAdi());
 
 // Menü
 $('menuac').onclick=()=>{$('menu').showModal();document.documentElement.style.overflow='hidden'};
